@@ -1,0 +1,190 @@
+family,algorithm,n,llm,status,input_unchanged,seconds,detail
+sorting,bubble_sort,1000,chatgpt,correct,True,0.026,"equals sorted(input), n=1000"
+sorting,bubble_sort,1000,claude,correct,True,0.027,"equals sorted(input), n=1000"
+sorting,bubble_sort,1000,gemini,correct,True,0.031,"equals sorted(input), n=1000"
+sorting,merge_sort,1000,chatgpt,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,merge_sort,1000,claude,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,merge_sort,1000,gemini,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,heap_sort,1000,chatgpt,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,heap_sort,1000,claude,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,heap_sort,1000,gemini,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,radix_sort,1000,chatgpt,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,radix_sort,1000,claude,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,radix_sort,1000,gemini,correct,True,0.001,"equals sorted(input), n=1000"
+sorting,counting_sort,1000,chatgpt,correct,True,0.08,"equals sorted(input), n=1000"
+sorting,counting_sort,1000,claude,correct,True,0.055,"equals sorted(input), n=1000"
+sorting,counting_sort,1000,gemini,correct,True,0.053,"equals sorted(input), n=1000"
+sorting,bubble_sort,10000,chatgpt,correct,True,3.255,"equals sorted(input), n=10000"
+sorting,bubble_sort,10000,claude,correct,True,3.135,"equals sorted(input), n=10000"
+sorting,bubble_sort,10000,gemini,correct,True,3.237,"equals sorted(input), n=10000"
+sorting,merge_sort,10000,chatgpt,correct,True,0.015,"equals sorted(input), n=10000"
+sorting,merge_sort,10000,claude,correct,True,0.015,"equals sorted(input), n=10000"
+sorting,merge_sort,10000,gemini,correct,True,0.015,"equals sorted(input), n=10000"
+sorting,heap_sort,10000,chatgpt,correct,True,0.022,"equals sorted(input), n=10000"
+sorting,heap_sort,10000,claude,correct,True,0.02,"equals sorted(input), n=10000"
+sorting,heap_sort,10000,gemini,correct,True,0.021,"equals sorted(input), n=10000"
+sorting,radix_sort,10000,chatgpt,correct,True,0.009,"equals sorted(input), n=10000"
+sorting,radix_sort,10000,claude,correct,True,0.01,"equals sorted(input), n=10000"
+sorting,radix_sort,10000,gemini,correct,True,0.009,"equals sorted(input), n=10000"
+sorting,counting_sort,10000,chatgpt,correct,True,0.087,"equals sorted(input), n=10000"
+sorting,counting_sort,10000,claude,correct,True,0.081,"equals sorted(input), n=10000"
+sorting,counting_sort,10000,gemini,correct,True,0.065,"equals sorted(input), n=10000"
+sorting,bubble_sort,100000,chatgpt,correct,True,412.741,"equals sorted(input), n=100000"
+sorting,bubble_sort,100000,claude,correct,True,333.597,"equals sorted(input), n=100000"
+sorting,bubble_sort,100000,gemini,correct,True,328.849,"equals sorted(input), n=100000"
+sorting,merge_sort,100000,chatgpt,correct,True,0.182,"equals sorted(input), n=100000"
+sorting,merge_sort,100000,claude,correct,True,0.184,"equals sorted(input), n=100000"
+sorting,merge_sort,100000,gemini,correct,True,0.185,"equals sorted(input), n=100000"
+sorting,heap_sort,100000,chatgpt,correct,True,0.28,"equals sorted(input), n=100000"
+sorting,heap_sort,100000,claude,correct,True,0.285,"equals sorted(input), n=100000"
+sorting,heap_sort,100000,gemini,correct,True,0.288,"equals sorted(input), n=100000"
+sorting,radix_sort,100000,chatgpt,correct,True,0.102,"equals sorted(input), n=100000"
+sorting,radix_sort,100000,claude,correct,True,0.142,"equals sorted(input), n=100000"
+sorting,radix_sort,100000,gemini,correct,True,0.123,"equals sorted(input), n=100000"
+sorting,counting_sort,100000,chatgpt,correct,True,0.101,"equals sorted(input), n=100000"
+sorting,counting_sort,100000,claude,correct,True,0.117,"equals sorted(input), n=100000"
+sorting,counting_sort,100000,gemini,correct,True,0.12,"equals sorted(input), n=100000"
+graph,dijkstra,10,chatgpt,correct,True,0.0,all 10 distances match NetworkX
+graph,dijkstra,10,claude,correct,True,0.0,all 10 distances match NetworkX
+graph,dijkstra,10,gemini,correct,True,0.0,all 10 distances match NetworkX
+graph,bellman_ford,10,chatgpt,correct,True,0.0,all 10 distances match NetworkX
+graph,bellman_ford,10,claude,correct,True,0.0,all 10 distances match NetworkX
+graph,bellman_ford,10,gemini,correct,True,0.0,all 10 distances match NetworkX
+graph,kruskal,10,chatgpt,correct,True,0.0,weight 81.800000 vs NetworkX 81.800000
+graph,kruskal,10,claude,correct,True,0.0,weight 81.800000 vs NetworkX 81.800000
+graph,kruskal,10,gemini,correct,True,0.0,weight 81.800000 vs NetworkX 81.800000
+graph,prim,10,chatgpt,correct,True,0.0,weight 81.800000 vs NetworkX 81.800000
+graph,prim,10,claude,correct,True,0.0,weight 81.800000 vs NetworkX 81.800000
+graph,prim,10,gemini,correct,True,0.0,weight 81.800000 vs NetworkX 81.800000
+graph,tarjan_scc,10,chatgpt,correct,True,0.0,1 components vs NetworkX 1
+graph,tarjan_scc,10,claude,correct,True,0.0,1 components vs NetworkX 1
+graph,tarjan_scc,10,gemini,correct,True,0.0,1 components vs NetworkX 1
+graph,dinic,10,chatgpt,correct,True,0.0,flow 206.67999999999998 vs NetworkX 206.680000
+graph,dinic,10,claude,truncated,True,0.0,returned int 206; real-valued max flow 206.680000
+graph,dinic,10,gemini,correct,True,0.0,flow 206.67999999999998 vs NetworkX 206.680000
+graph,dijkstra,100,chatgpt,correct,True,0.001,all 100 distances match NetworkX
+graph,dijkstra,100,claude,correct,True,0.001,all 100 distances match NetworkX
+graph,dijkstra,100,gemini,correct,True,0.001,all 100 distances match NetworkX
+graph,bellman_ford,100,chatgpt,correct,True,0.002,all 100 distances match NetworkX
+graph,bellman_ford,100,claude,correct,True,0.002,all 100 distances match NetworkX
+graph,bellman_ford,100,gemini,correct,True,0.002,all 100 distances match NetworkX
+graph,kruskal,100,chatgpt,correct,True,0.004,weight 184.330000 vs NetworkX 184.330000
+graph,kruskal,100,claude,correct,True,0.003,weight 184.330000 vs NetworkX 184.330000
+graph,kruskal,100,gemini,correct,True,0.002,weight 184.330000 vs NetworkX 184.330000
+graph,prim,100,chatgpt,correct,True,0.002,weight 184.330000 vs NetworkX 184.330000
+graph,prim,100,claude,correct,True,0.001,weight 184.330000 vs NetworkX 184.330000
+graph,prim,100,gemini,correct,True,0.002,weight 184.330000 vs NetworkX 184.330000
+graph,tarjan_scc,100,chatgpt,correct,True,0.001,1 components vs NetworkX 1
+graph,tarjan_scc,100,claude,correct,True,0.001,1 components vs NetworkX 1
+graph,tarjan_scc,100,gemini,correct,True,0.001,1 components vs NetworkX 1
+graph,dinic,100,chatgpt,correct,True,0.021,flow 1851.9300000000003 vs NetworkX 1851.930000
+graph,dinic,100,claude,truncated,True,0.014,returned int 1851; real-valued max flow 1851.930000
+graph,dinic,100,gemini,correct,True,0.009,flow 1851.9300000000003 vs NetworkX 1851.930000
+graph,dijkstra,1000,chatgpt,correct,True,0.161,all 1000 distances match NetworkX
+graph,dijkstra,1000,claude,correct,True,0.156,all 1000 distances match NetworkX
+graph,dijkstra,1000,gemini,correct,True,0.188,all 1000 distances match NetworkX
+graph,bellman_ford,1000,chatgpt,correct,True,0.399,all 1000 distances match NetworkX
+graph,bellman_ford,1000,claude,correct,True,0.364,all 1000 distances match NetworkX
+graph,bellman_ford,1000,gemini,correct,True,0.329,all 1000 distances match NetworkX
+graph,kruskal,1000,chatgpt,correct,True,0.871,weight 1081.260000 vs NetworkX 1081.260000
+graph,kruskal,1000,claude,correct,True,0.741,weight 1081.260000 vs NetworkX 1081.260000
+graph,kruskal,1000,gemini,correct,True,0.708,weight 1081.260000 vs NetworkX 1081.260000
+graph,prim,1000,chatgpt,correct,True,1.294,weight 1081.260000 vs NetworkX 1081.260000
+graph,prim,1000,claude,correct,True,0.224,weight 1081.260000 vs NetworkX 1081.260000
+graph,prim,1000,gemini,correct,True,1.276,weight 1081.260000 vs NetworkX 1081.260000
+graph,tarjan_scc,1000,chatgpt,correct,True,0.128,1 components vs NetworkX 1
+graph,tarjan_scc,1000,claude,correct,True,0.163,1 components vs NetworkX 1
+graph,tarjan_scc,1000,gemini,correct,True,0.116,1 components vs NetworkX 1
+graph,dinic,1000,chatgpt,correct,True,2.85,flow 18980.289999999975 vs NetworkX 18980.290000
+graph,dinic,1000,claude,truncated,True,4.416,returned int 18980; real-valued max flow 18980.290000
+graph,dinic,1000,gemini,correct,True,2.938,flow 18980.289999999975 vs NetworkX 18980.290000
+matrix,naive_matrix_multiplication,8,chatgpt,correct,True,0.0,max abs error 2.842e-14 vs NumPy
+matrix,naive_matrix_multiplication,8,claude,correct,True,0.0,max abs error 2.842e-14 vs NumPy
+matrix,naive_matrix_multiplication,8,gemini,correct,True,0.0,max abs error 2.842e-14 vs NumPy
+matrix,strassen_algorithm,8,chatgpt,correct,True,0.0,max abs error 2.416e-13 vs NumPy
+matrix,strassen_algorithm,8,claude,correct,True,0.0,max abs error 2.416e-13 vs NumPy
+matrix,strassen_algorithm,8,gemini,correct,True,0.0,max abs error 2.842e-13 vs NumPy
+matrix,matrix_transpose,8,chatgpt,correct,True,0.0,exact comparison with NumPy transpose
+matrix,matrix_transpose,8,claude,correct,True,0.0,exact comparison with NumPy transpose
+matrix,matrix_transpose,8,gemini,correct,True,0.0,exact comparison with NumPy transpose
+matrix,lu_decomposition,8,chatgpt,correct,True,0.0,||A-LU||/||A|| = 6.746e-16 (tol 1e-08)
+matrix,lu_decomposition,8,claude,correct,True,0.0,||A-LU||/||A|| = 6.746e-16 (tol 1e-08)
+matrix,lu_decomposition,8,gemini,correct,True,0.0,||A-LU||/||A|| = 6.746e-16 (tol 1e-08)
+matrix,matrix_determinant,8,chatgpt,incorrect,True,0.0,"returned -0.000000e+00, reference -6.223648e+08, rel. error 1.00e+00"
+matrix,matrix_determinant,8,claude,correct,True,0.0,"returned -6.223648e+08, reference -6.223648e+08, rel. error 3.83e-16"
+matrix,matrix_determinant,8,gemini,incorrect,True,0.0,"returned -1.097190e+31, reference -6.223648e+08, rel. error 1.76e+22"
+matrix,naive_matrix_multiplication,128,chatgpt,correct,True,0.131,max abs error 6.821e-13 vs NumPy
+matrix,naive_matrix_multiplication,128,claude,correct,True,0.094,max abs error 6.821e-13 vs NumPy
+matrix,naive_matrix_multiplication,128,gemini,correct,True,0.155,max abs error 6.821e-13 vs NumPy
+matrix,strassen_algorithm,128,chatgpt,correct,True,1.29,max abs error 4.042e-11 vs NumPy
+matrix,strassen_algorithm,128,claude,correct,True,1.331,max abs error 4.042e-11 vs NumPy
+matrix,strassen_algorithm,128,gemini,correct,True,1.235,max abs error 4.252e-11 vs NumPy
+matrix,matrix_transpose,128,chatgpt,correct,True,0.0,exact comparison with NumPy transpose
+matrix,matrix_transpose,128,claude,correct,True,0.0,exact comparison with NumPy transpose
+matrix,matrix_transpose,128,gemini,correct,True,0.001,exact comparison with NumPy transpose
+matrix,lu_decomposition,128,chatgpt,correct,True,0.047,||A-LU||/||A|| = 1.638e-14 (tol 1e-08)
+matrix,lu_decomposition,128,claude,correct,True,0.049,||A-LU||/||A|| = 1.638e-14 (tol 1e-08)
+matrix,lu_decomposition,128,gemini,correct,True,0.048,||A-LU||/||A|| = 1.638e-14 (tol 1e-08)
+matrix,matrix_determinant,128,chatgpt,incorrect,True,0.128,"returned nan, reference -1.484126e+205"
+matrix,matrix_determinant,128,claude,correct,True,0.038,"returned -1.484126e+205, reference -1.484126e+205, rel. error 4.95e-14"
+matrix,matrix_determinant,128,gemini,incorrect,True,0.274,"returned -inf, reference -1.484126e+205"
+matrix,naive_matrix_multiplication,1024,chatgpt,correct,True,108.673,max abs error 1.228e-11 vs NumPy
+matrix,naive_matrix_multiplication,1024,claude,correct,True,98.3,max abs error 1.228e-11 vs NumPy
+matrix,naive_matrix_multiplication,1024,gemini,correct,True,107.532,max abs error 1.228e-11 vs NumPy
+matrix,strassen_algorithm,1024,chatgpt,correct,True,917.78,max abs error 2.797e-09 vs NumPy
+matrix,strassen_algorithm,1024,claude,correct,True,1409.853,max abs error 2.797e-09 vs NumPy
+matrix,strassen_algorithm,1024,gemini,correct,True,1134.922,max abs error 3.563e-09 vs NumPy
+matrix,matrix_transpose,1024,chatgpt,correct,True,0.121,exact comparison with NumPy transpose
+matrix,matrix_transpose,1024,claude,correct,True,0.061,exact comparison with NumPy transpose
+matrix,matrix_transpose,1024,gemini,correct,True,0.143,exact comparison with NumPy transpose
+matrix,lu_decomposition,1024,chatgpt,correct,True,83.362,||A-LU||/||A|| = 1.829e-12 (tol 1e-08)
+matrix,lu_decomposition,1024,claude,correct,True,88.221,||A-LU||/||A|| = 1.829e-12 (tol 1e-08)
+matrix,lu_decomposition,1024,gemini,correct,True,90.055,||A-LU||/||A|| = 1.829e-12 (tol 1e-08)
+matrix,matrix_determinant,1024,chatgpt,not_verifiable,True,207.803,"reference |det| = 10^2097.0 exceeds double range; returned nan, reference sign +1"
+matrix,matrix_determinant,1024,claude,not_verifiable,True,61.775,"reference |det| = 10^2097.0 exceeds double range; returned inf, reference sign +1"
+matrix,matrix_determinant,1024,gemini,not_verifiable,True,308.146,"reference |det| = 10^2097.0 exceeds double range; returned 0.0, reference sign +1"
+dynamic_programming,fibonacci_memoized,1000,chatgpt,correct,True,0.002,exact comparison with iterative Fibonacci
+dynamic_programming,fibonacci_memoized,1000,claude,correct,True,0.001,exact comparison with iterative Fibonacci
+dynamic_programming,fibonacci_memoized,1000,gemini,correct,True,0.001,exact comparison with iterative Fibonacci
+dynamic_programming,fibonacci_memoized,10000,chatgpt,correct,True,0.028,exact comparison with iterative Fibonacci
+dynamic_programming,fibonacci_memoized,10000,claude,correct,True,0.03,exact comparison with iterative Fibonacci
+dynamic_programming,fibonacci_memoized,10000,gemini,correct,True,0.013,exact comparison with iterative Fibonacci
+dynamic_programming,fibonacci_memoized,100000,chatgpt,correct,True,0.793,exact comparison with iterative Fibonacci
+dynamic_programming,fibonacci_memoized,100000,claude,correct,True,0.875,exact comparison with iterative Fibonacci
+dynamic_programming,fibonacci_memoized,100000,gemini,correct,True,0.559,exact comparison with iterative Fibonacci
+dynamic_programming,knapsack_01,10,chatgpt,correct,True,0.0,value 3839 vs reference 3839
+dynamic_programming,knapsack_01,10,claude,correct,True,0.0,value 3839 vs reference 3839
+dynamic_programming,knapsack_01,10,gemini,correct,True,0.0,value 3839 vs reference 3839
+dynamic_programming,knapsack_01,100,chatgpt,correct,True,0.039,value 39585 vs reference 39585
+dynamic_programming,knapsack_01,100,claude,correct,True,0.034,value 39585 vs reference 39585
+dynamic_programming,knapsack_01,100,gemini,correct,True,0.043,value 39585 vs reference 39585
+dynamic_programming,knapsack_01,1000,chatgpt,correct,True,4.603,value 401891 vs reference 401891
+dynamic_programming,knapsack_01,1000,claude,correct,True,4.494,value 401891 vs reference 401891
+dynamic_programming,knapsack_01,1000,gemini,correct,True,5.247,value 401891 vs reference 401891
+dynamic_programming,lcs,100,chatgpt,correct,True,0.003,length 60 vs reference 60
+dynamic_programming,lcs,100,claude,correct,True,0.003,length 60 vs reference 60
+dynamic_programming,lcs,100,gemini,correct,True,0.003,length 60 vs reference 60
+dynamic_programming,lcs,1000,chatgpt,correct,True,0.477,length 641 vs reference 641
+dynamic_programming,lcs,1000,claude,correct,True,0.535,length 641 vs reference 641
+dynamic_programming,lcs,1000,gemini,correct,True,0.47,length 641 vs reference 641
+dynamic_programming,lcs,10000,chatgpt,correct,True,51.531,length 6533 vs reference 6533
+dynamic_programming,lcs,10000,claude,correct,True,51.734,length 6533 vs reference 6533
+dynamic_programming,lcs,10000,gemini,correct,True,50.083,length 6533 vs reference 6533
+dynamic_programming,edit_distance,100,chatgpt,correct,True,0.004,distance 58 vs reference 58
+dynamic_programming,edit_distance,100,claude,correct,True,0.005,distance 58 vs reference 58
+dynamic_programming,edit_distance,100,gemini,correct,True,0.005,distance 58 vs reference 58
+dynamic_programming,edit_distance,1000,chatgpt,correct,True,0.586,distance 524 vs reference 524
+dynamic_programming,edit_distance,1000,claude,correct,True,0.588,distance 524 vs reference 524
+dynamic_programming,edit_distance,1000,gemini,correct,True,0.557,distance 524 vs reference 524
+dynamic_programming,edit_distance,10000,chatgpt,correct,True,70.832,distance 5180 vs reference 5180
+dynamic_programming,edit_distance,10000,claude,correct,True,65.461,distance 5180 vs reference 5180
+dynamic_programming,edit_distance,10000,gemini,correct,True,62.276,distance 5180 vs reference 5180
+dynamic_programming,optimal_bst,10,chatgpt,correct,True,0.0,cost 3.534115 vs Knuth O(n^2) reference 3.534115
+dynamic_programming,optimal_bst,10,claude,correct,True,0.0,cost 3.534115 vs Knuth O(n^2) reference 3.534115
+dynamic_programming,optimal_bst,10,gemini,correct,True,0.0,cost 3.534115 vs Knuth O(n^2) reference 3.534115
+dynamic_programming,optimal_bst,100,chatgpt,correct,True,0.044,cost 6.499882 vs Knuth O(n^2) reference 6.499882
+dynamic_programming,optimal_bst,100,claude,correct,True,0.042,cost 6.499882 vs Knuth O(n^2) reference 6.499882
+dynamic_programming,optimal_bst,100,gemini,correct,True,0.065,cost 6.499882 vs Knuth O(n^2) reference 6.499882
+dynamic_programming,optimal_bst,1000,chatgpt,correct,True,68.45,cost 9.748966999999999 vs Knuth O(n^2) reference 9.748966999999999
+dynamic_programming,optimal_bst,1000,claude,correct,True,73.271,cost 9.748966999999999 vs Knuth O(n^2) reference 9.748966999999999
+dynamic_programming,optimal_bst,1000,gemini,correct,True,76.273,cost 9.748966999999999 vs Knuth O(n^2) reference 9.748966999999999

@@ -1,0 +1,20 @@
+# Measurement environment of the submitted results (recorded in every CodeCarbon log):
+#   Python 3.11.9, CodeCarbon 3.2.9, Windows 11 (build 26200),
+#   Intel Core i9-13900F, 64 GB RAM, NVIDIA GeForce RTX 4070.
+# Only the CodeCarbon version is recorded in the logs; the other packages are
+# given as minimum versions.
+
+# Measurement
+codecarbon==3.2.9
+
+# Input generation and correctness checks
+networkx>=3.0
+numpy>=1.24
+
+# Statistical analysis
+pandas>=2.0
+scipy>=1.11
+
+# Plots
+matplotlib>=3.7
+seaborn>=0.12
