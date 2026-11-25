@@ -1,0 +1,733 @@
+llm,algorithm,size,input,status,mutated,detail,reference,runtime_s
+chatgpt,fibonacci_memoized,0,n0,pass,False,,fast doubling,0.0
+claude,fibonacci_memoized,0,n0,pass,False,,fast doubling,0.0
+gemini,fibonacci_memoized,0,n0,pass,False,,fast doubling,0.0
+chatgpt,fibonacci_memoized,0,n1,pass,False,,fast doubling,0.0
+claude,fibonacci_memoized,0,n1,pass,False,,fast doubling,0.0
+gemini,fibonacci_memoized,0,n1,pass,False,,fast doubling,0.0
+chatgpt,fibonacci_memoized,0,n2,pass,False,,fast doubling,0.0
+claude,fibonacci_memoized,0,n2,pass,False,,fast doubling,0.0
+gemini,fibonacci_memoized,0,n2,pass,False,,fast doubling,0.0
+chatgpt,fibonacci_memoized,0,n10,pass,False,,fast doubling,0.0
+claude,fibonacci_memoized,0,n10,pass,False,,fast doubling,0.0
+gemini,fibonacci_memoized,0,n10,pass,False,,fast doubling,0.0
+chatgpt,fibonacci_memoized,0,n500,pass,False,,fast doubling,0.0
+claude,fibonacci_memoized,0,n500,pass,False,,fast doubling,0.0
+gemini,fibonacci_memoized,0,n500,pass,False,,fast doubling,0.0
+chatgpt,fibonacci_memoized,0,n2000,pass,False,,fast doubling,0.001
+claude,fibonacci_memoized,0,n2000,pass,False,,fast doubling,0.001
+gemini,fibonacci_memoized,0,n2000,pass,False,,fast doubling,0.001
+chatgpt,fibonacci_memoized,0,n30000,pass,False,,fast doubling,0.037
+claude,fibonacci_memoized,0,n30000,pass,False,,fast doubling,0.031
+gemini,fibonacci_memoized,0,n30000,pass,False,,fast doubling,0.031
+chatgpt,knapsack_01,0,n100_W1000_seed1,pass,False,25534 vs 25534,NumPy 1-D DP,0.012
+claude,knapsack_01,0,n100_W1000_seed1,pass,False,25534 vs 25534,NumPy 1-D DP,0.019
+gemini,knapsack_01,0,n100_W1000_seed1,pass,False,25534 vs 25534,NumPy 1-D DP,0.014
+chatgpt,knapsack_01,0,n100_W1000_seed2,pass,False,22336 vs 22336,NumPy 1-D DP,0.017
+claude,knapsack_01,0,n100_W1000_seed2,pass,False,22336 vs 22336,NumPy 1-D DP,0.016
+gemini,knapsack_01,0,n100_W1000_seed2,pass,False,22336 vs 22336,NumPy 1-D DP,0.018
+chatgpt,knapsack_01,0,n300_W3000_seed3,pass,False,71819 vs 71819,NumPy 1-D DP,0.156
+claude,knapsack_01,0,n300_W3000_seed3,pass,False,71819 vs 71819,NumPy 1-D DP,0.166
+gemini,knapsack_01,0,n300_W3000_seed3,pass,False,71819 vs 71819,NumPy 1-D DP,0.167
+chatgpt,knapsack_01,0,n1000_W10000_seed4,pass,False,268024 vs 268024,NumPy 1-D DP,2.217
+claude,knapsack_01,0,n1000_W10000_seed4,pass,False,268024 vs 268024,NumPy 1-D DP,1.764
+gemini,knapsack_01,0,n1000_W10000_seed4,pass,False,268024 vs 268024,NumPy 1-D DP,1.996
+chatgpt,lcs,0,ACGT_n1000_seed1,pass,False,641 vs 641,bit-parallel LCS,0.173
+claude,lcs,0,ACGT_n1000_seed1,pass,False,641 vs 641,bit-parallel LCS,0.174
+gemini,lcs,0,ACGT_n1000_seed1,pass,False,641 vs 641,bit-parallel LCS,0.179
+chatgpt,lcs,0,ACGT_n1000_seed2,pass,False,638 vs 638,bit-parallel LCS,0.169
+claude,lcs,0,ACGT_n1000_seed2,pass,False,638 vs 638,bit-parallel LCS,0.139
+gemini,lcs,0,ACGT_n1000_seed2,pass,False,638 vs 638,bit-parallel LCS,0.135
+chatgpt,lcs,0,ACGT_n1000_seed3,pass,False,648 vs 648,bit-parallel LCS,0.137
+claude,lcs,0,ACGT_n1000_seed3,pass,False,648 vs 648,bit-parallel LCS,0.136
+gemini,lcs,0,ACGT_n1000_seed3,pass,False,648 vs 648,bit-parallel LCS,0.135
+chatgpt,lcs,0,binary_n1000,pass,False,804 vs 804,bit-parallel LCS,0.138
+claude,lcs,0,binary_n1000,pass,False,804 vs 804,bit-parallel LCS,0.142
+gemini,lcs,0,binary_n1000,pass,False,804 vs 804,bit-parallel LCS,0.126
+chatgpt,lcs,0,alpha26_700x1000,pass,False,266 vs 266,bit-parallel LCS,0.097
+claude,lcs,0,alpha26_700x1000,pass,False,266 vs 266,bit-parallel LCS,0.096
+gemini,lcs,0,alpha26_700x1000,pass,False,266 vs 266,bit-parallel LCS,0.094
+chatgpt,lcs,0,empty_vs_abc,pass,False,0 vs 0,bit-parallel LCS,0.0
+claude,lcs,0,empty_vs_abc,pass,False,0 vs 0,bit-parallel LCS,0.0
+gemini,lcs,0,empty_vs_abc,pass,False,0 vs 0,bit-parallel LCS,0.0
+chatgpt,edit_distance,0,ACGT_n1000_seed1,pass,False,534 vs 534,bit-parallel Levenshtein,0.18
+claude,edit_distance,0,ACGT_n1000_seed1,pass,False,534 vs 534,bit-parallel Levenshtein,0.198
+gemini,edit_distance,0,ACGT_n1000_seed1,pass,False,534 vs 534,bit-parallel Levenshtein,0.175
+chatgpt,edit_distance,0,ACGT_n1000_seed2,pass,False,532 vs 532,bit-parallel Levenshtein,0.209
+claude,edit_distance,0,ACGT_n1000_seed2,pass,False,532 vs 532,bit-parallel Levenshtein,0.209
+gemini,edit_distance,0,ACGT_n1000_seed2,pass,False,532 vs 532,bit-parallel Levenshtein,0.252
+chatgpt,edit_distance,0,ACGT_n1000_seed3,pass,False,519 vs 519,bit-parallel Levenshtein,0.231
+claude,edit_distance,0,ACGT_n1000_seed3,pass,False,519 vs 519,bit-parallel Levenshtein,0.224
+gemini,edit_distance,0,ACGT_n1000_seed3,pass,False,519 vs 519,bit-parallel Levenshtein,0.218
+chatgpt,edit_distance,0,binary_n1000,pass,False,304 vs 304,bit-parallel Levenshtein,0.168
+claude,edit_distance,0,binary_n1000,pass,False,304 vs 304,bit-parallel Levenshtein,0.166
+gemini,edit_distance,0,binary_n1000,pass,False,304 vs 304,bit-parallel Levenshtein,0.165
+chatgpt,edit_distance,0,alpha26_700x1000,pass,False,820 vs 820,bit-parallel Levenshtein,0.162
+claude,edit_distance,0,alpha26_700x1000,pass,False,820 vs 820,bit-parallel Levenshtein,0.162
+gemini,edit_distance,0,alpha26_700x1000,pass,False,820 vs 820,bit-parallel Levenshtein,0.157
+chatgpt,edit_distance,0,empty_vs_abc,pass,False,3 vs 3,bit-parallel Levenshtein,0.0
+claude,edit_distance,0,empty_vs_abc,pass,False,3 vs 3,bit-parallel Levenshtein,0.0
+gemini,edit_distance,0,empty_vs_abc,pass,False,3 vs 3,bit-parallel Levenshtein,0.0
+chatgpt,optimal_bst,0,n100_seed1,pass,False,relerr=0.00e+00,Knuth O(n^2),0.013
+claude,optimal_bst,0,n100_seed1,pass,False,relerr=0.00e+00,Knuth O(n^2),0.012
+gemini,optimal_bst,0,n100_seed1,pass,False,relerr=0.00e+00,Knuth O(n^2),0.013
+chatgpt,optimal_bst,0,n100_seed2,pass,False,relerr=0.00e+00,Knuth O(n^2),0.012
+claude,optimal_bst,0,n100_seed2,pass,False,relerr=0.00e+00,Knuth O(n^2),0.013
+gemini,optimal_bst,0,n100_seed2,pass,False,relerr=0.00e+00,Knuth O(n^2),0.021
+chatgpt,optimal_bst,0,n100_seed3,pass,False,relerr=0.00e+00,Knuth O(n^2),0.012
+claude,optimal_bst,0,n100_seed3,pass,False,relerr=0.00e+00,Knuth O(n^2),0.012
+gemini,optimal_bst,0,n100_seed3,pass,False,relerr=0.00e+00,Knuth O(n^2),0.012
+chatgpt,optimal_bst,0,n300_seed1,pass,False,relerr=0.00e+00,Knuth O(n^2),0.43
+claude,optimal_bst,0,n300_seed1,pass,False,relerr=0.00e+00,Knuth O(n^2),0.444
+gemini,optimal_bst,0,n300_seed1,pass,False,relerr=0.00e+00,Knuth O(n^2),0.452
+chatgpt,optimal_bst,0,n300_seed2,pass,False,relerr=0.00e+00,Knuth O(n^2),0.44
+claude,optimal_bst,0,n300_seed2,pass,False,relerr=0.00e+00,Knuth O(n^2),0.452
+gemini,optimal_bst,0,n300_seed2,pass,False,relerr=0.00e+00,Knuth O(n^2),0.452
+chatgpt,optimal_bst,0,n300_seed3,pass,False,relerr=0.00e+00,Knuth O(n^2),0.442
+claude,optimal_bst,0,n300_seed3,pass,False,relerr=0.00e+00,Knuth O(n^2),0.45
+gemini,optimal_bst,0,n300_seed3,pass,False,relerr=0.00e+00,Knuth O(n^2),0.453
+chatgpt,dijkstra,0,V100_dense_p0.75_seed11,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+claude,dijkstra,0,V100_dense_p0.75_seed11,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+gemini,dijkstra,0,V100_dense_p0.75_seed11,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+chatgpt,dijkstra,0,V100_dense_p0.75_seed12,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+claude,dijkstra,0,V100_dense_p0.75_seed12,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+gemini,dijkstra,0,V100_dense_p0.75_seed12,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+chatgpt,dijkstra,0,V1000_dense_p0.75_seed13,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.12
+claude,dijkstra,0,V1000_dense_p0.75_seed13,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.12
+gemini,dijkstra,0,V1000_dense_p0.75_seed13,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.155
+chatgpt,dijkstra,0,V1000_sparse_connected_seed21,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+claude,dijkstra,0,V1000_sparse_connected_seed21,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+gemini,dijkstra,0,V1000_sparse_connected_seed21,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+chatgpt,dijkstra,0,V1000_sparse_connected_seed22,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+claude,dijkstra,0,V1000_sparse_connected_seed22,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+gemini,dijkstra,0,V1000_sparse_connected_seed22,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+chatgpt,dijkstra,0,V1000_directed_multiSCC_seed31,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+claude,dijkstra,0,V1000_directed_multiSCC_seed31,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+gemini,dijkstra,0,V1000_directed_multiSCC_seed31,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+chatgpt,dijkstra,0,V1000_directed_multiSCC_seed32,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+claude,dijkstra,0,V1000_directed_multiSCC_seed32,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+gemini,dijkstra,0,V1000_directed_multiSCC_seed32,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+chatgpt,bellman_ford,0,V100_dense_p0.75_seed11,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+claude,bellman_ford,0,V100_dense_p0.75_seed11,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+gemini,bellman_ford,0,V100_dense_p0.75_seed11,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+chatgpt,bellman_ford,0,V100_dense_p0.75_seed12,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+claude,bellman_ford,0,V100_dense_p0.75_seed12,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+gemini,bellman_ford,0,V100_dense_p0.75_seed12,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+chatgpt,bellman_ford,0,V1000_dense_p0.75_seed13,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.216
+claude,bellman_ford,0,V1000_dense_p0.75_seed13,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.235
+gemini,bellman_ford,0,V1000_dense_p0.75_seed13,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.258
+chatgpt,bellman_ford,0,V1000_sparse_connected_seed21,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.005
+claude,bellman_ford,0,V1000_sparse_connected_seed21,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.005
+gemini,bellman_ford,0,V1000_sparse_connected_seed21,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.005
+chatgpt,bellman_ford,0,V1000_sparse_connected_seed22,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.005
+claude,bellman_ford,0,V1000_sparse_connected_seed22,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.006
+gemini,bellman_ford,0,V1000_sparse_connected_seed22,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.006
+chatgpt,bellman_ford,0,V1000_directed_multiSCC_seed31,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+claude,bellman_ford,0,V1000_directed_multiSCC_seed31,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+gemini,bellman_ford,0,V1000_directed_multiSCC_seed31,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+chatgpt,bellman_ford,0,V1000_directed_multiSCC_seed32,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+claude,bellman_ford,0,V1000_directed_multiSCC_seed32,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+gemini,bellman_ford,0,V1000_directed_multiSCC_seed32,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+chatgpt,kruskal,0,V100_dense_p0.75_seed11,pass,False,spanning tree; weight 179.02 vs 179.02,spanning-tree certificate + SciPy MST weight,0.005
+claude,kruskal,0,V100_dense_p0.75_seed11,pass,False,spanning tree; weight 179.02 vs 179.02,spanning-tree certificate + SciPy MST weight,0.006
+gemini,kruskal,0,V100_dense_p0.75_seed11,pass,False,spanning tree; weight 179.02 vs 179.02,spanning-tree certificate + SciPy MST weight,0.003
+chatgpt,kruskal,0,V100_dense_p0.75_seed12,pass,False,spanning tree; weight 188.65 vs 188.65,spanning-tree certificate + SciPy MST weight,0.005
+claude,kruskal,0,V100_dense_p0.75_seed12,pass,False,spanning tree; weight 188.65 vs 188.65,spanning-tree certificate + SciPy MST weight,0.004
+gemini,kruskal,0,V100_dense_p0.75_seed12,pass,False,spanning tree; weight 188.65 vs 188.65,spanning-tree certificate + SciPy MST weight,0.003
+chatgpt,kruskal,0,V1000_dense_p0.75_seed13,pass,False,spanning tree; weight 1081.35 vs 1081.35,spanning-tree certificate + SciPy MST weight,0.958
+claude,kruskal,0,V1000_dense_p0.75_seed13,pass,False,spanning tree; weight 1081.35 vs 1081.35,spanning-tree certificate + SciPy MST weight,0.654
+gemini,kruskal,0,V1000_dense_p0.75_seed13,pass,False,spanning tree; weight 1081.35 vs 1081.35,spanning-tree certificate + SciPy MST weight,0.73
+chatgpt,kruskal,0,V1000_sparse_connected_seed21,pass,False,spanning tree; weight 8025.61 vs 8025.61,spanning-tree certificate + SciPy MST weight,0.006
+claude,kruskal,0,V1000_sparse_connected_seed21,pass,False,spanning tree; weight 8025.61 vs 8025.61,spanning-tree certificate + SciPy MST weight,0.006
+gemini,kruskal,0,V1000_sparse_connected_seed21,pass,False,spanning tree; weight 8025.61 vs 8025.61,spanning-tree certificate + SciPy MST weight,0.004
+chatgpt,kruskal,0,V1000_sparse_connected_seed22,pass,False,spanning tree; weight 7714.43 vs 7714.43,spanning-tree certificate + SciPy MST weight,0.006
+claude,kruskal,0,V1000_sparse_connected_seed22,pass,False,spanning tree; weight 7714.43 vs 7714.43,spanning-tree certificate + SciPy MST weight,0.006
+gemini,kruskal,0,V1000_sparse_connected_seed22,pass,False,spanning tree; weight 7714.43 vs 7714.43,spanning-tree certificate + SciPy MST weight,0.004
+chatgpt,prim,0,V100_dense_p0.75_seed11,pass,False,spanning tree; weight 179.02 vs 179.02,spanning-tree certificate + SciPy MST weight,0.002
+claude,prim,0,V100_dense_p0.75_seed11,pass,False,spanning tree; weight 179.02 vs 179.02,spanning-tree certificate + SciPy MST weight,0.001
+gemini,prim,0,V100_dense_p0.75_seed11,pass,False,spanning tree; weight 179.02 vs 179.02,spanning-tree certificate + SciPy MST weight,0.002
+chatgpt,prim,0,V100_dense_p0.75_seed12,pass,False,spanning tree; weight 188.65 vs 188.65,spanning-tree certificate + SciPy MST weight,0.002
+claude,prim,0,V100_dense_p0.75_seed12,pass,False,spanning tree; weight 188.65 vs 188.65,spanning-tree certificate + SciPy MST weight,0.001
+gemini,prim,0,V100_dense_p0.75_seed12,pass,False,spanning tree; weight 188.65 vs 188.65,spanning-tree certificate + SciPy MST weight,0.002
+chatgpt,prim,0,V1000_dense_p0.75_seed13,pass,False,spanning tree; weight 1081.35 vs 1081.35,spanning-tree certificate + SciPy MST weight,1.245
+claude,prim,0,V1000_dense_p0.75_seed13,pass,False,spanning tree; weight 1081.35 vs 1081.35,spanning-tree certificate + SciPy MST weight,0.225
+gemini,prim,0,V1000_dense_p0.75_seed13,pass,False,spanning tree; weight 1081.35 vs 1081.35,spanning-tree certificate + SciPy MST weight,1.252
+chatgpt,prim,0,V1000_sparse_connected_seed21,pass,False,spanning tree; weight 8025.61 vs 8025.61,spanning-tree certificate + SciPy MST weight,0.003
+claude,prim,0,V1000_sparse_connected_seed21,pass,False,spanning tree; weight 8025.61 vs 8025.61,spanning-tree certificate + SciPy MST weight,0.003
+gemini,prim,0,V1000_sparse_connected_seed21,pass,False,spanning tree; weight 8025.61 vs 8025.61,spanning-tree certificate + SciPy MST weight,0.003
+chatgpt,prim,0,V1000_sparse_connected_seed22,pass,False,spanning tree; weight 7714.43 vs 7714.43,spanning-tree certificate + SciPy MST weight,0.003
+claude,prim,0,V1000_sparse_connected_seed22,pass,False,spanning tree; weight 7714.43 vs 7714.43,spanning-tree certificate + SciPy MST weight,0.002
+gemini,prim,0,V1000_sparse_connected_seed22,pass,False,spanning tree; weight 7714.43 vs 7714.43,spanning-tree certificate + SciPy MST weight,0.003
+chatgpt,tarjan_scc,0,V100_dense_p0.75_seed11,pass,False,1 vs 1 components,SciPy SCC partition,0.001
+claude,tarjan_scc,0,V100_dense_p0.75_seed11,pass,False,1 vs 1 components,SciPy SCC partition,0.001
+gemini,tarjan_scc,0,V100_dense_p0.75_seed11,pass,False,1 vs 1 components,SciPy SCC partition,0.001
+chatgpt,tarjan_scc,0,V100_dense_p0.75_seed12,pass,False,1 vs 1 components,SciPy SCC partition,0.001
+claude,tarjan_scc,0,V100_dense_p0.75_seed12,pass,False,1 vs 1 components,SciPy SCC partition,0.002
+gemini,tarjan_scc,0,V100_dense_p0.75_seed12,pass,False,1 vs 1 components,SciPy SCC partition,0.002
+chatgpt,tarjan_scc,0,V1000_dense_p0.75_seed13,pass,False,1 vs 1 components,SciPy SCC partition,0.117
+claude,tarjan_scc,0,V1000_dense_p0.75_seed13,pass,False,1 vs 1 components,SciPy SCC partition,0.166
+gemini,tarjan_scc,0,V1000_dense_p0.75_seed13,pass,False,1 vs 1 components,SciPy SCC partition,0.115
+chatgpt,tarjan_scc,0,V1000_sparse_connected_seed21,pass,False,1 vs 1 components,SciPy SCC partition,0.002
+claude,tarjan_scc,0,V1000_sparse_connected_seed21,pass,False,1 vs 1 components,SciPy SCC partition,0.003
+gemini,tarjan_scc,0,V1000_sparse_connected_seed21,pass,False,1 vs 1 components,SciPy SCC partition,0.002
+chatgpt,tarjan_scc,0,V1000_sparse_connected_seed22,pass,False,1 vs 1 components,SciPy SCC partition,0.002
+claude,tarjan_scc,0,V1000_sparse_connected_seed22,pass,False,1 vs 1 components,SciPy SCC partition,0.003
+gemini,tarjan_scc,0,V1000_sparse_connected_seed22,pass,False,1 vs 1 components,SciPy SCC partition,0.002
+chatgpt,tarjan_scc,0,V1000_directed_multiSCC_seed31,pass,False,76 vs 76 components,SciPy SCC partition,0.001
+claude,tarjan_scc,0,V1000_directed_multiSCC_seed31,pass,False,76 vs 76 components,SciPy SCC partition,0.001
+gemini,tarjan_scc,0,V1000_directed_multiSCC_seed31,pass,False,76 vs 76 components,SciPy SCC partition,0.002
+chatgpt,tarjan_scc,0,V1000_directed_multiSCC_seed32,pass,False,82 vs 82 components,SciPy SCC partition,0.001
+claude,tarjan_scc,0,V1000_directed_multiSCC_seed32,pass,False,82 vs 82 components,SciPy SCC partition,0.001
+gemini,tarjan_scc,0,V1000_directed_multiSCC_seed32,pass,False,82 vs 82 components,SciPy SCC partition,0.001
+chatgpt,dinic,0,V100_dense_p0.75_seed11,pass,False,1901.0900000000004 vs 1901.09; relerr=2.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.011
+claude,dinic,0,V100_dense_p0.75_seed11,pass,False,1901 = floor(1901.09) (integer output requested by prompt); cut-cert=True,exact integerised max-flow + min-cut,0.015
+gemini,dinic,0,V100_dense_p0.75_seed11,pass,False,1901.0900000000004 vs 1901.09; relerr=2.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.008
+chatgpt,dinic,0,V100_dense_p0.75_seed12,pass,False,1805.7600000000002 vs 1805.76; relerr=1.3e-16; cut-cert=True,exact integerised max-flow + min-cut,0.01
+claude,dinic,0,V100_dense_p0.75_seed12,pass,False,1805 = floor(1805.76) (integer output requested by prompt); cut-cert=True,exact integerised max-flow + min-cut,0.013
+gemini,dinic,0,V100_dense_p0.75_seed12,pass,False,1805.7600000000002 vs 1805.76; relerr=1.3e-16; cut-cert=True,exact integerised max-flow + min-cut,0.005
+chatgpt,dinic,0,V1000_dense_p0.75_seed13,pass,False,18809.47999999999 vs 18809.48; relerr=5.8e-16; cut-cert=True,exact integerised max-flow + min-cut,2.641
+claude,dinic,0,V1000_dense_p0.75_seed13,pass,False,18809 = floor(18809.48) (integer output requested by prompt); cut-cert=True,exact integerised max-flow + min-cut,3.35
+gemini,dinic,0,V1000_dense_p0.75_seed13,pass,False,18809.47999999999 vs 18809.48; relerr=5.8e-16; cut-cert=True,exact integerised max-flow + min-cut,1.627
+chatgpt,dinic,0,V1000_sparse_connected_seed21,pass,False,185.89000000000001 vs 185.89; relerr=1.5e-16; cut-cert=True,exact integerised max-flow + min-cut,0.021
+claude,dinic,0,V1000_sparse_connected_seed21,pass,False,185 = floor(185.89) (integer output requested by prompt); cut-cert=True,exact integerised max-flow + min-cut,0.03
+gemini,dinic,0,V1000_sparse_connected_seed21,pass,False,185.89000000000001 vs 185.89; relerr=1.5e-16; cut-cert=True,exact integerised max-flow + min-cut,0.013
+chatgpt,dinic,0,V1000_sparse_connected_seed22,pass,False,143.97000000000003 vs 143.97; relerr=2.0e-16; cut-cert=True,exact integerised max-flow + min-cut,0.018
+claude,dinic,0,V1000_sparse_connected_seed22,pass,False,143 = floor(143.97) (integer output requested by prompt); cut-cert=True,exact integerised max-flow + min-cut,0.026
+gemini,dinic,0,V1000_sparse_connected_seed22,pass,False,143.97000000000003 vs 143.97; relerr=2.0e-16; cut-cert=True,exact integerised max-flow + min-cut,0.011
+chatgpt,dinic,0,V1000_directed_multiSCC_seed31,pass,False,0 vs 0.00; relerr=0.0e+00; cut-cert=True,exact integerised max-flow + min-cut,0.002
+claude,dinic,0,V1000_directed_multiSCC_seed31,pass,False,0 vs 0.00; relerr=0.0e+00; cut-cert=True,exact integerised max-flow + min-cut,0.002
+gemini,dinic,0,V1000_directed_multiSCC_seed31,pass,False,0 vs 0.00; relerr=0.0e+00; cut-cert=True,exact integerised max-flow + min-cut,0.002
+chatgpt,dinic,0,V1000_directed_multiSCC_seed32,pass,False,0 vs 0.00; relerr=0.0e+00; cut-cert=True,exact integerised max-flow + min-cut,0.002
+claude,dinic,0,V1000_directed_multiSCC_seed32,pass,False,0 vs 0.00; relerr=0.0e+00; cut-cert=True,exact integerised max-flow + min-cut,0.002
+gemini,dinic,0,V1000_directed_multiSCC_seed32,pass,False,0 vs 0.00; relerr=0.0e+00; cut-cert=True,exact integerised max-flow + min-cut,0.001
+chatgpt,naive_matrix_multiplication,0,float_n64_seed1,pass,False,rel. Frobenius err=2.1e-16,NumPy A@B,0.012
+claude,naive_matrix_multiplication,0,float_n64_seed1,pass,False,rel. Frobenius err=2.1e-16,NumPy A@B,0.013
+gemini,naive_matrix_multiplication,0,float_n64_seed1,pass,False,rel. Frobenius err=2.1e-16,NumPy A@B,0.011
+chatgpt,naive_matrix_multiplication,0,float_n64_seed2,pass,False,rel. Frobenius err=2.2e-16,NumPy A@B,0.015
+claude,naive_matrix_multiplication,0,float_n64_seed2,pass,False,rel. Frobenius err=2.2e-16,NumPy A@B,0.009
+gemini,naive_matrix_multiplication,0,float_n64_seed2,pass,False,rel. Frobenius err=2.2e-16,NumPy A@B,0.016
+chatgpt,naive_matrix_multiplication,0,float_n64_seed3,pass,False,rel. Frobenius err=2.2e-16,NumPy A@B,0.013
+claude,naive_matrix_multiplication,0,float_n64_seed3,pass,False,rel. Frobenius err=2.2e-16,NumPy A@B,0.009
+gemini,naive_matrix_multiplication,0,float_n64_seed3,pass,False,rel. Frobenius err=2.2e-16,NumPy A@B,0.012
+chatgpt,naive_matrix_multiplication,0,float_n128_seed1,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.099
+claude,naive_matrix_multiplication,0,float_n128_seed1,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.087
+gemini,naive_matrix_multiplication,0,float_n128_seed1,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.091
+chatgpt,naive_matrix_multiplication,0,float_n128_seed2,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.105
+claude,naive_matrix_multiplication,0,float_n128_seed2,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.073
+gemini,naive_matrix_multiplication,0,float_n128_seed2,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.094
+chatgpt,naive_matrix_multiplication,0,float_n128_seed3,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.103
+claude,naive_matrix_multiplication,0,float_n128_seed3,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.077
+gemini,naive_matrix_multiplication,0,float_n128_seed3,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.093
+chatgpt,naive_matrix_multiplication,0,float_rectangular,pass,False,rel. Frobenius err=1.8e-16,NumPy A@B,0.004
+claude,naive_matrix_multiplication,0,float_rectangular,pass,False,rel. Frobenius err=1.8e-16,NumPy A@B,0.003
+gemini,naive_matrix_multiplication,0,float_rectangular,pass,False,rel. Frobenius err=1.8e-16,NumPy A@B,0.005
+chatgpt,naive_matrix_multiplication,0,int_n4_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n4_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n4_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n4_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n4_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n4_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n4_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n4_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n4_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n8_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n8_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n8_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n8_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n8_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n8_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n8_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n8_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n8_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n16_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n16_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n16_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n16_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n16_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n16_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n16_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,naive_matrix_multiplication,0,int_n16_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,0,int_n16_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,0,int_n32_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.002
+claude,naive_matrix_multiplication,0,int_n32_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.004
+gemini,naive_matrix_multiplication,0,int_n32_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.002
+chatgpt,naive_matrix_multiplication,0,int_n32_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.002
+claude,naive_matrix_multiplication,0,int_n32_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.002
+gemini,naive_matrix_multiplication,0,int_n32_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.002
+chatgpt,naive_matrix_multiplication,0,int_n32_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.002
+claude,naive_matrix_multiplication,0,int_n32_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.002
+gemini,naive_matrix_multiplication,0,int_n32_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.002
+chatgpt,naive_matrix_multiplication,0,int_n64_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.018
+claude,naive_matrix_multiplication,0,int_n64_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.014
+gemini,naive_matrix_multiplication,0,int_n64_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.018
+chatgpt,naive_matrix_multiplication,0,int_n64_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.018
+claude,naive_matrix_multiplication,0,int_n64_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.017
+gemini,naive_matrix_multiplication,0,int_n64_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.018
+chatgpt,naive_matrix_multiplication,0,int_n64_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.017
+claude,naive_matrix_multiplication,0,int_n64_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.017
+gemini,naive_matrix_multiplication,0,int_n64_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.019
+chatgpt,strassen_algorithm,0,float_n64_seed1,pass,False,rel. Frobenius err=6.9e-15,NumPy A@B,0.188
+claude,strassen_algorithm,0,float_n64_seed1,pass,False,rel. Frobenius err=6.9e-15,NumPy A@B,0.203
+gemini,strassen_algorithm,0,float_n64_seed1,pass,False,rel. Frobenius err=6.9e-15,NumPy A@B,0.17
+chatgpt,strassen_algorithm,0,float_n64_seed2,pass,False,rel. Frobenius err=6.6e-15,NumPy A@B,0.186
+claude,strassen_algorithm,0,float_n64_seed2,pass,False,rel. Frobenius err=6.6e-15,NumPy A@B,0.188
+gemini,strassen_algorithm,0,float_n64_seed2,pass,False,rel. Frobenius err=6.6e-15,NumPy A@B,0.175
+chatgpt,strassen_algorithm,0,float_n64_seed3,pass,False,rel. Frobenius err=6.5e-15,NumPy A@B,0.183
+claude,strassen_algorithm,0,float_n64_seed3,pass,False,rel. Frobenius err=6.5e-15,NumPy A@B,0.202
+gemini,strassen_algorithm,0,float_n64_seed3,pass,False,rel. Frobenius err=6.4e-15,NumPy A@B,0.203
+chatgpt,strassen_algorithm,0,float_n128_seed1,pass,False,rel. Frobenius err=1.2e-14,NumPy A@B,1.279
+claude,strassen_algorithm,0,float_n128_seed1,pass,False,rel. Frobenius err=1.2e-14,NumPy A@B,1.235
+gemini,strassen_algorithm,0,float_n128_seed1,pass,False,rel. Frobenius err=1.2e-14,NumPy A@B,1.282
+chatgpt,strassen_algorithm,0,float_n128_seed2,pass,False,rel. Frobenius err=1.3e-14,NumPy A@B,1.028
+claude,strassen_algorithm,0,float_n128_seed2,pass,False,rel. Frobenius err=1.3e-14,NumPy A@B,1.046
+gemini,strassen_algorithm,0,float_n128_seed2,pass,False,rel. Frobenius err=1.3e-14,NumPy A@B,0.907
+chatgpt,strassen_algorithm,0,float_n128_seed3,pass,False,rel. Frobenius err=1.3e-14,NumPy A@B,1.41
+claude,strassen_algorithm,0,float_n128_seed3,pass,False,rel. Frobenius err=1.3e-14,NumPy A@B,1.274
+gemini,strassen_algorithm,0,float_n128_seed3,pass,False,rel. Frobenius err=1.3e-14,NumPy A@B,1.215
+chatgpt,strassen_algorithm,0,int_n4_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,strassen_algorithm,0,int_n4_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,strassen_algorithm,0,int_n4_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,strassen_algorithm,0,int_n4_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,strassen_algorithm,0,int_n4_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,strassen_algorithm,0,int_n4_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,strassen_algorithm,0,int_n4_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude,strassen_algorithm,0,int_n4_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini,strassen_algorithm,0,int_n4_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt,strassen_algorithm,0,int_n8_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+claude,strassen_algorithm,0,int_n8_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+gemini,strassen_algorithm,0,int_n8_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+chatgpt,strassen_algorithm,0,int_n8_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+claude,strassen_algorithm,0,int_n8_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+gemini,strassen_algorithm,0,int_n8_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+chatgpt,strassen_algorithm,0,int_n8_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+claude,strassen_algorithm,0,int_n8_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+gemini,strassen_algorithm,0,int_n8_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.001
+chatgpt,strassen_algorithm,0,int_n16_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.004
+claude,strassen_algorithm,0,int_n16_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.004
+gemini,strassen_algorithm,0,int_n16_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.004
+chatgpt,strassen_algorithm,0,int_n16_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.004
+claude,strassen_algorithm,0,int_n16_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.007
+gemini,strassen_algorithm,0,int_n16_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.004
+chatgpt,strassen_algorithm,0,int_n16_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.003
+claude,strassen_algorithm,0,int_n16_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.004
+gemini,strassen_algorithm,0,int_n16_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.004
+chatgpt,strassen_algorithm,0,int_n32_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.027
+claude,strassen_algorithm,0,int_n32_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.033
+gemini,strassen_algorithm,0,int_n32_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.031
+chatgpt,strassen_algorithm,0,int_n32_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.033
+claude,strassen_algorithm,0,int_n32_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.042
+gemini,strassen_algorithm,0,int_n32_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.027
+chatgpt,strassen_algorithm,0,int_n32_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.03
+claude,strassen_algorithm,0,int_n32_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.029
+gemini,strassen_algorithm,0,int_n32_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.027
+chatgpt,strassen_algorithm,0,int_n64_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.216
+claude,strassen_algorithm,0,int_n64_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.226
+gemini,strassen_algorithm,0,int_n64_seed1,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.22
+chatgpt,strassen_algorithm,0,int_n64_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.231
+claude,strassen_algorithm,0,int_n64_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.211
+gemini,strassen_algorithm,0,int_n64_seed2,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.208
+chatgpt,strassen_algorithm,0,int_n64_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.213
+claude,strassen_algorithm,0,int_n64_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.249
+gemini,strassen_algorithm,0,int_n64_seed3,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.201
+chatgpt,matrix_transpose,0,float_n64_seed1,pass,False,,exact,0.0
+claude,matrix_transpose,0,float_n64_seed1,pass,False,,exact,0.0
+gemini,matrix_transpose,0,float_n64_seed1,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,float_n64_seed2,pass,False,,exact,0.0
+claude,matrix_transpose,0,float_n64_seed2,pass,False,,exact,0.0
+gemini,matrix_transpose,0,float_n64_seed2,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,float_n64_seed3,pass,False,,exact,0.0
+claude,matrix_transpose,0,float_n64_seed3,pass,False,,exact,0.0
+gemini,matrix_transpose,0,float_n64_seed3,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,float_n128_seed1,pass,False,,exact,0.0
+claude,matrix_transpose,0,float_n128_seed1,pass,False,,exact,0.0
+gemini,matrix_transpose,0,float_n128_seed1,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,float_n128_seed2,pass,False,,exact,0.0
+claude,matrix_transpose,0,float_n128_seed2,pass,False,,exact,0.0
+gemini,matrix_transpose,0,float_n128_seed2,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,float_n128_seed3,pass,False,,exact,0.0
+claude,matrix_transpose,0,float_n128_seed3,pass,False,,exact,0.0
+gemini,matrix_transpose,0,float_n128_seed3,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,float_rectangular,pass,False,,exact,0.0
+claude,matrix_transpose,0,float_rectangular,pass,False,,exact,0.0
+gemini,matrix_transpose,0,float_rectangular,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n4_seed1,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n4_seed1,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n4_seed1,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n4_seed2,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n4_seed2,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n4_seed2,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n4_seed3,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n4_seed3,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n4_seed3,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n8_seed1,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n8_seed1,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n8_seed1,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n8_seed2,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n8_seed2,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n8_seed2,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n8_seed3,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n8_seed3,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n8_seed3,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n16_seed1,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n16_seed1,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n16_seed1,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n16_seed2,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n16_seed2,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n16_seed2,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n16_seed3,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n16_seed3,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n16_seed3,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n32_seed1,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n32_seed1,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n32_seed1,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n32_seed2,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n32_seed2,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n32_seed2,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n32_seed3,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n32_seed3,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n32_seed3,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n64_seed1,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n64_seed1,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n64_seed1,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n64_seed2,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n64_seed2,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n64_seed2,pass,False,,exact,0.0
+chatgpt,matrix_transpose,0,int_n64_seed3,pass,False,,exact,0.0
+claude,matrix_transpose,0,int_n64_seed3,pass,False,,exact,0.0
+gemini,matrix_transpose,0,int_n64_seed3,pass,False,,exact,0.0
+chatgpt,lu_decomposition,0,float_n64_seed1,pass,False,unit-lower/upper=True; residual=9.3e-14,reconstruction residual,0.005
+claude,lu_decomposition,0,float_n64_seed1,pass,False,unit-lower/upper=True; residual=9.3e-14,reconstruction residual,0.006
+gemini,lu_decomposition,0,float_n64_seed1,pass,False,unit-lower/upper=True; residual=9.3e-14,reconstruction residual,0.006
+chatgpt,lu_decomposition,0,float_n64_seed2,pass,False,unit-lower/upper=True; residual=6.0e-13,reconstruction residual,0.006
+claude,lu_decomposition,0,float_n64_seed2,pass,False,unit-lower/upper=True; residual=6.0e-13,reconstruction residual,0.006
+gemini,lu_decomposition,0,float_n64_seed2,pass,False,unit-lower/upper=True; residual=6.0e-13,reconstruction residual,0.006
+chatgpt,lu_decomposition,0,float_n64_seed3,pass,False,unit-lower/upper=True; residual=1.1e-12,reconstruction residual,0.006
+claude,lu_decomposition,0,float_n64_seed3,pass,False,unit-lower/upper=True; residual=1.1e-12,reconstruction residual,0.005
+gemini,lu_decomposition,0,float_n64_seed3,pass,False,unit-lower/upper=True; residual=1.1e-12,reconstruction residual,0.006
+chatgpt,lu_decomposition,0,float_n128_seed1,pass,False,unit-lower/upper=True; residual=7.3e-14,reconstruction residual,0.04
+claude,lu_decomposition,0,float_n128_seed1,pass,False,unit-lower/upper=True; residual=7.3e-14,reconstruction residual,0.042
+gemini,lu_decomposition,0,float_n128_seed1,pass,False,unit-lower/upper=True; residual=7.3e-14,reconstruction residual,0.041
+chatgpt,lu_decomposition,0,float_n128_seed2,pass,False,unit-lower/upper=True; residual=1.7e-13,reconstruction residual,0.038
+claude,lu_decomposition,0,float_n128_seed2,pass,False,unit-lower/upper=True; residual=1.7e-13,reconstruction residual,0.037
+gemini,lu_decomposition,0,float_n128_seed2,pass,False,unit-lower/upper=True; residual=1.7e-13,reconstruction residual,0.037
+chatgpt,lu_decomposition,0,float_n128_seed3,pass,False,unit-lower/upper=True; residual=7.9e-14,reconstruction residual,0.037
+claude,lu_decomposition,0,float_n128_seed3,pass,False,unit-lower/upper=True; residual=7.9e-14,reconstruction residual,0.041
+gemini,lu_decomposition,0,float_n128_seed3,pass,False,unit-lower/upper=True; residual=7.9e-14,reconstruction residual,0.037
+chatgpt,lu_decomposition,0,int_n4_seed1,pass,False,unit-lower/upper=True; residual=3.1e-17,reconstruction residual,0.0
+claude,lu_decomposition,0,int_n4_seed1,pass,False,unit-lower/upper=True; residual=3.1e-17,reconstruction residual,0.0
+gemini,lu_decomposition,0,int_n4_seed1,pass,False,unit-lower/upper=True; residual=3.1e-17,reconstruction residual,0.0
+chatgpt,lu_decomposition,0,int_n4_seed2,ERROR,,ZeroDivisionError: division by zero,,
+claude,lu_decomposition,0,int_n4_seed2,ERROR,,ZeroDivisionError: division by zero,,
+gemini,lu_decomposition,0,int_n4_seed2,ERROR,,ZeroDivisionError: float division by zero,,
+chatgpt,lu_decomposition,0,int_n4_seed3,pass,False,unit-lower/upper=True; residual=1.3e-16,reconstruction residual,0.0
+claude,lu_decomposition,0,int_n4_seed3,pass,False,unit-lower/upper=True; residual=1.3e-16,reconstruction residual,0.0
+gemini,lu_decomposition,0,int_n4_seed3,pass,False,unit-lower/upper=True; residual=1.3e-16,reconstruction residual,0.0
+chatgpt,lu_decomposition,0,int_n8_seed1,pass,False,unit-lower/upper=True; residual=1.3e-16,reconstruction residual,0.0
+claude,lu_decomposition,0,int_n8_seed1,pass,False,unit-lower/upper=True; residual=1.3e-16,reconstruction residual,0.0
+gemini,lu_decomposition,0,int_n8_seed1,pass,False,unit-lower/upper=True; residual=1.3e-16,reconstruction residual,0.0
+chatgpt,lu_decomposition,0,int_n8_seed2,pass,False,unit-lower/upper=True; residual=5.9e-15,reconstruction residual,0.0
+claude,lu_decomposition,0,int_n8_seed2,pass,False,unit-lower/upper=True; residual=5.9e-15,reconstruction residual,0.0
+gemini,lu_decomposition,0,int_n8_seed2,pass,False,unit-lower/upper=True; residual=5.9e-15,reconstruction residual,0.0
+chatgpt,lu_decomposition,0,int_n8_seed3,pass,False,unit-lower/upper=True; residual=2.4e-16,reconstruction residual,0.0
+claude,lu_decomposition,0,int_n8_seed3,pass,False,unit-lower/upper=True; residual=2.4e-16,reconstruction residual,0.0
+gemini,lu_decomposition,0,int_n8_seed3,pass,False,unit-lower/upper=True; residual=2.4e-16,reconstruction residual,0.0
+chatgpt,lu_decomposition,0,int_n16_seed1,pass,False,unit-lower/upper=True; residual=1.6e-15,reconstruction residual,0.0
+claude,lu_decomposition,0,int_n16_seed1,pass,False,unit-lower/upper=True; residual=1.6e-15,reconstruction residual,0.0
+gemini,lu_decomposition,0,int_n16_seed1,pass,False,unit-lower/upper=True; residual=1.6e-15,reconstruction residual,0.0
+chatgpt,lu_decomposition,0,int_n16_seed2,pass,False,unit-lower/upper=True; residual=1.0e-15,reconstruction residual,0.0
+claude,lu_decomposition,0,int_n16_seed2,pass,False,unit-lower/upper=True; residual=1.0e-15,reconstruction residual,0.0
+gemini,lu_decomposition,0,int_n16_seed2,pass,False,unit-lower/upper=True; residual=1.0e-15,reconstruction residual,0.0
+chatgpt,lu_decomposition,0,int_n16_seed3,pass,False,unit-lower/upper=True; residual=1.9e-15,reconstruction residual,0.0
+claude,lu_decomposition,0,int_n16_seed3,pass,False,unit-lower/upper=True; residual=1.9e-15,reconstruction residual,0.0
+gemini,lu_decomposition,0,int_n16_seed3,pass,False,unit-lower/upper=True; residual=1.9e-15,reconstruction residual,0.0
+chatgpt,lu_decomposition,0,int_n32_seed1,pass,False,unit-lower/upper=True; residual=3.8e-15,reconstruction residual,0.001
+claude,lu_decomposition,0,int_n32_seed1,pass,False,unit-lower/upper=True; residual=3.8e-15,reconstruction residual,0.001
+gemini,lu_decomposition,0,int_n32_seed1,pass,False,unit-lower/upper=True; residual=3.8e-15,reconstruction residual,0.001
+chatgpt,lu_decomposition,0,int_n32_seed2,pass,False,unit-lower/upper=True; residual=3.0e-15,reconstruction residual,0.001
+claude,lu_decomposition,0,int_n32_seed2,pass,False,unit-lower/upper=True; residual=3.0e-15,reconstruction residual,0.001
+gemini,lu_decomposition,0,int_n32_seed2,pass,False,unit-lower/upper=True; residual=3.0e-15,reconstruction residual,0.001
+chatgpt,lu_decomposition,0,int_n32_seed3,pass,False,unit-lower/upper=True; residual=2.4e-15,reconstruction residual,0.001
+claude,lu_decomposition,0,int_n32_seed3,pass,False,unit-lower/upper=True; residual=2.4e-15,reconstruction residual,0.001
+gemini,lu_decomposition,0,int_n32_seed3,pass,False,unit-lower/upper=True; residual=2.4e-15,reconstruction residual,0.001
+chatgpt,lu_decomposition,0,int_n64_seed1,pass,False,unit-lower/upper=True; residual=1.7e-14,reconstruction residual,0.005
+claude,lu_decomposition,0,int_n64_seed1,pass,False,unit-lower/upper=True; residual=1.7e-14,reconstruction residual,0.004
+gemini,lu_decomposition,0,int_n64_seed1,pass,False,unit-lower/upper=True; residual=1.7e-14,reconstruction residual,0.004
+chatgpt,lu_decomposition,0,int_n64_seed2,pass,False,unit-lower/upper=True; residual=1.5e-14,reconstruction residual,0.004
+claude,lu_decomposition,0,int_n64_seed2,pass,False,unit-lower/upper=True; residual=1.5e-14,reconstruction residual,0.004
+gemini,lu_decomposition,0,int_n64_seed2,pass,False,unit-lower/upper=True; residual=1.5e-14,reconstruction residual,0.004
+chatgpt,lu_decomposition,0,int_n64_seed3,pass,False,unit-lower/upper=True; residual=1.8e-14,reconstruction residual,0.004
+claude,lu_decomposition,0,int_n64_seed3,pass,False,unit-lower/upper=True; residual=1.8e-14,reconstruction residual,0.005
+gemini,lu_decomposition,0,int_n64_seed3,pass,False,unit-lower/upper=True; residual=1.8e-14,reconstruction residual,0.004
+chatgpt,matrix_determinant,0,float_n64_seed1,FAIL,False,out=nan; ref=2.6583e+91,NumPy slogdet,0.01
+claude,matrix_determinant,0,float_n64_seed1,pass,False,out=2.658304e+91; ref=2.658304e+91; |dlog|=1.1e-13,NumPy slogdet,0.003
+gemini,matrix_determinant,0,float_n64_seed1,FAIL,False,out=-inf; ref=2.6583e+91,NumPy slogdet,0.019
+chatgpt,matrix_determinant,0,float_n64_seed2,FAIL,False,out=nan; ref=-2.6262e+92,NumPy slogdet,0.009
+claude,matrix_determinant,0,float_n64_seed2,pass,False,out=-2.626179e+92; ref=-2.626179e+92; |dlog|=2.8e-14,NumPy slogdet,0.003
+gemini,matrix_determinant,0,float_n64_seed2,FAIL,False,out=inf; ref=-2.6262e+92,NumPy slogdet,0.019
+chatgpt,matrix_determinant,0,float_n64_seed3,FAIL,False,out=nan; ref=-9.0817e+91,NumPy slogdet,0.01
+claude,matrix_determinant,0,float_n64_seed3,pass,False,out=-9.081734e+91; ref=-9.081734e+91; |dlog|=5.7e-14,NumPy slogdet,0.004
+gemini,matrix_determinant,0,float_n64_seed3,FAIL,False,out=inf; ref=-9.0817e+91,NumPy slogdet,0.022
+chatgpt,matrix_determinant,0,float_n128_seed1,FAIL,False,out=nan; ref=7.8032e+203,NumPy slogdet,0.075
+claude,matrix_determinant,0,float_n128_seed1,pass,False,out=7.803170e+203; ref=7.803170e+203; |dlog|=1.1e-13,NumPy slogdet,0.023
+gemini,matrix_determinant,0,float_n128_seed1,FAIL,False,out=-inf; ref=7.8032e+203,NumPy slogdet,0.144
+chatgpt,matrix_determinant,0,float_n128_seed2,FAIL,False,out=nan; ref=3.8919e+202,NumPy slogdet,0.079
+claude,matrix_determinant,0,float_n128_seed2,pass,False,out=3.891925e+202; ref=3.891925e+202; |dlog|=0.0e+00,NumPy slogdet,0.022
+gemini,matrix_determinant,0,float_n128_seed2,FAIL,False,out=-inf; ref=3.8919e+202,NumPy slogdet,0.155
+chatgpt,matrix_determinant,0,float_n128_seed3,FAIL,False,out=nan; ref=6.1638e+204,NumPy slogdet,0.086
+claude,matrix_determinant,0,float_n128_seed3,pass,False,out=6.163795e+204; ref=6.163795e+204; |dlog|=1.1e-13,NumPy slogdet,0.024
+gemini,matrix_determinant,0,float_n128_seed3,FAIL,False,out=inf; ref=6.1638e+204,NumPy slogdet,0.149
+chatgpt,matrix_determinant,0,int_n4_seed1,FAIL,False,215 vs 786,exact Bareiss (integer input),0.0
+claude,matrix_determinant,0,int_n4_seed1,pass,False,786 vs 786,exact Bareiss (integer input),0.0
+gemini,matrix_determinant,0,int_n4_seed1,pass,False,786 vs 786,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n4_seed2,FAIL,False,104 vs 236,exact Bareiss (integer input),0.0
+claude,matrix_determinant,0,int_n4_seed2,pass,False,236 vs 236,exact Bareiss (integer input),0.0
+gemini,matrix_determinant,0,int_n4_seed2,pass,False,236 vs 236,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n4_seed3,FAIL,False,25 vs 1320,exact Bareiss (integer input),0.0
+claude,matrix_determinant,0,int_n4_seed3,pass,False,1320 vs 1320,exact Bareiss (integer input),0.0
+gemini,matrix_determinant,0,int_n4_seed3,pass,False,1320 vs 1320,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n8_seed1,FAIL,False,-130528776 vs -20214740,exact Bareiss (integer input),0.0
+claude,matrix_determinant,0,int_n8_seed1,pass,False,-20214740 vs -20214740,exact Bareiss (integer input),0.001
+gemini,matrix_determinant,0,int_n8_seed1,pass,False,-20214740 vs -20214740,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n8_seed2,FAIL,False,93417336240768726431828562198734317923383066684236806335317343886107973709712982222341131608894810234197 vs -39909192,exact Bareiss (integer input),0.0
+claude,matrix_determinant,0,int_n8_seed2,pass,False,-39909192 vs -39909192,exact Bareiss (integer input),0.0
+gemini,matrix_determinant,0,int_n8_seed2,pass,False,-39909192 vs -39909192,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n8_seed3,FAIL,False,-185093564710261311998147681408885264371749749670918624477515545889194617316066689965033057714956082675458126399720537803217583338546308555458047176425641830180820049934993697161841732995778223082694533381983501900 vs -228205060,exact Bareiss (integer input),0.0
+claude,matrix_determinant,0,int_n8_seed3,pass,False,-228205060 vs -228205060,exact Bareiss (integer input),0.0
+gemini,matrix_determinant,0,int_n8_seed3,pass,False,-228205060 vs -228205060,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n16_seed1,FAIL,False,1 vs -1281872203926722094,exact Bareiss (integer input),55.818
+claude,matrix_determinant,0,int_n16_seed1,pass,False,-1281872203926722094 vs -1281872203926722094,exact Bareiss (integer input),0.0
+gemini,matrix_determinant,0,int_n16_seed1,pass,False,-1281872203926722094 vs -1281872203926722094,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n16_seed2,TIMEOUT,,no result within 90 s,,
+claude,matrix_determinant,0,int_n16_seed2,pass,False,979487029570074861 vs 979487029570074861,exact Bareiss (integer input),0.0
+gemini,matrix_determinant,0,int_n16_seed2,pass,False,979487029570074861 vs 979487029570074861,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n16_seed3,TIMEOUT,,no result within 30 s,,
+claude,matrix_determinant,0,int_n16_seed3,pass,False,229246868931466532 vs 229246868931466532,exact Bareiss (integer input),0.0
+gemini,matrix_determinant,0,int_n16_seed3,pass,False,229246868931466532 vs 229246868931466532,exact Bareiss (integer input),0.0
+chatgpt,matrix_determinant,0,int_n32_seed1,TIMEOUT,,no result within 30 s,,
+claude,matrix_determinant,0,int_n32_seed1,pass,False,-21787357475180931601766843780547653045106 vs -21787357475180931601766843780547653045106,exact Bareiss (integer input),0.003
+gemini,matrix_determinant,0,int_n32_seed1,pass,False,-21787357475180931601766843780547653045106 vs -21787357475180931601766843780547653045106,exact Bareiss (integer input),0.003
+chatgpt,matrix_determinant,0,int_n32_seed2,TIMEOUT,,no result within 30 s,,
+claude,matrix_determinant,0,int_n32_seed2,pass,False,2403518116888006484827225916441101298535 vs 2403518116888006484827225916441101298535,exact Bareiss (integer input),0.024
+gemini,matrix_determinant,0,int_n32_seed2,pass,False,2403518116888006484827225916441101298535 vs 2403518116888006484827225916441101298535,exact Bareiss (integer input),0.004
+chatgpt,matrix_determinant,0,int_n32_seed3,TIMEOUT,,no result within 30 s,,
+claude,matrix_determinant,0,int_n32_seed3,pass,False,-315963538987441505054257732863351382940127 vs -315963538987441505054257732863351382940127,exact Bareiss (integer input),0.021
+gemini,matrix_determinant,0,int_n32_seed3,pass,False,-315963538987441505054257732863351382940127 vs -315963538987441505054257732863351382940127,exact Bareiss (integer input),0.004
+chatgpt,matrix_determinant,0,int_n64_seed1,TIMEOUT,,no result within 30 s,,
+claude,matrix_determinant,0,int_n64_seed1,TIMEOUT,,no result within 30 s,,
+gemini,matrix_determinant,0,int_n64_seed1,pass,False,-28031952946089824392830419279405055030622304614165611497127615514855183940112571806238403552 vs -28031952946089824392830419279405055030622304614165611497127615514855183940112571806238403552,exact Bareiss (integer input),0.085
+chatgpt,matrix_determinant,0,int_n64_seed2,TIMEOUT,,no result within 30 s,,
+claude,matrix_determinant,0,int_n64_seed2,TIMEOUT,,no result within 30 s,,
+gemini,matrix_determinant,0,int_n64_seed2,pass,False,-7668487783891061955508961524699676224316627039875103856477103733713614472671051192064483390 vs -7668487783891061955508961524699676224316627039875103856477103733713614472671051192064483390,exact Bareiss (integer input),0.067
+chatgpt,matrix_determinant,0,int_n64_seed3,TIMEOUT,,no result within 30 s,,
+claude,matrix_determinant,0,int_n64_seed3,TIMEOUT,,no result within 30 s,,
+gemini,matrix_determinant,0,int_n64_seed3,pass,False,-3443490158494959562563106061639709905167479973692480803844424097817277512788882789430234598 vs -3443490158494959562563106061639709905167479973692480803844424097817277512788882789430234598,exact Bareiss (integer input),0.068
+chatgpt,bubble_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.027
+claude,bubble_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.027
+gemini,bubble_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.028
+chatgpt,bubble_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.028
+claude,bubble_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.027
+gemini,bubble_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.028
+chatgpt,bubble_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.027
+claude,bubble_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.027
+gemini,bubble_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.027
+chatgpt,bubble_sort,0,n1000_sorted,pass,False,,equals sorted(),0.0
+claude,bubble_sort,0,n1000_sorted,pass,False,,equals sorted(),0.0
+gemini,bubble_sort,0,n1000_sorted,pass,False,,equals sorted(),0.0
+chatgpt,bubble_sort,0,n1000_reversed,pass,False,,equals sorted(),0.035
+claude,bubble_sort,0,n1000_reversed,pass,False,,equals sorted(),0.027
+gemini,bubble_sort,0,n1000_reversed,pass,False,,equals sorted(),0.027
+chatgpt,bubble_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.02
+claude,bubble_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.02
+gemini,bubble_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.02
+chatgpt,bubble_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.021
+claude,bubble_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.021
+gemini,bubble_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.021
+chatgpt,bubble_sort,0,n10000_random_seed1,pass,False,,equals sorted(),2.617
+claude,bubble_sort,0,n10000_random_seed1,pass,False,,equals sorted(),2.919
+gemini,bubble_sort,0,n10000_random_seed1,pass,False,,equals sorted(),3.014
+chatgpt,bubble_sort,0,n10000_random_seed2,pass,False,,equals sorted(),3.04
+claude,bubble_sort,0,n10000_random_seed2,pass,False,,equals sorted(),2.937
+gemini,bubble_sort,0,n10000_random_seed2,pass,False,,equals sorted(),3.073
+chatgpt,bubble_sort,0,n10000_random_seed3,pass,False,,equals sorted(),2.959
+claude,bubble_sort,0,n10000_random_seed3,pass,False,,equals sorted(),3.144
+gemini,bubble_sort,0,n10000_random_seed3,pass,False,,equals sorted(),2.883
+chatgpt,bubble_sort,0,n10000_sorted,pass,False,,equals sorted(),0.0
+claude,bubble_sort,0,n10000_sorted,pass,False,,equals sorted(),0.0
+gemini,bubble_sort,0,n10000_sorted,pass,False,,equals sorted(),0.0
+chatgpt,bubble_sort,0,n10000_reversed,pass,False,,equals sorted(),4.242
+claude,bubble_sort,0,n10000_reversed,pass,False,,equals sorted(),4.243
+gemini,bubble_sort,0,n10000_reversed,pass,False,,equals sorted(),4.124
+chatgpt,bubble_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),2.941
+claude,bubble_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),2.723
+gemini,bubble_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),2.768
+chatgpt,bubble_sort,0,n10000_signed_wide,pass,False,,equals sorted(),2.715
+claude,bubble_sort,0,n10000_signed_wide,pass,False,,equals sorted(),3.197
+gemini,bubble_sort,0,n10000_signed_wide,pass,False,,equals sorted(),3.207
+chatgpt,merge_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.001
+claude,merge_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.001
+gemini,merge_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.001
+chatgpt,merge_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+claude,merge_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+gemini,merge_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+chatgpt,merge_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+claude,merge_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+gemini,merge_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+chatgpt,merge_sort,0,n1000_sorted,pass,False,,equals sorted(),0.001
+claude,merge_sort,0,n1000_sorted,pass,False,,equals sorted(),0.001
+gemini,merge_sort,0,n1000_sorted,pass,False,,equals sorted(),0.001
+chatgpt,merge_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+claude,merge_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+gemini,merge_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+chatgpt,merge_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.001
+claude,merge_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.001
+gemini,merge_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.001
+chatgpt,merge_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+claude,merge_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+gemini,merge_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+chatgpt,merge_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.013
+claude,merge_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.013
+gemini,merge_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.011
+chatgpt,merge_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.011
+claude,merge_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.011
+gemini,merge_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.011
+chatgpt,merge_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.013
+claude,merge_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.011
+gemini,merge_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.011
+chatgpt,merge_sort,0,n10000_sorted,pass,False,,equals sorted(),0.007
+claude,merge_sort,0,n10000_sorted,pass,False,,equals sorted(),0.007
+gemini,merge_sort,0,n10000_sorted,pass,False,,equals sorted(),0.007
+chatgpt,merge_sort,0,n10000_reversed,pass,False,,equals sorted(),0.008
+claude,merge_sort,0,n10000_reversed,pass,False,,equals sorted(),0.008
+gemini,merge_sort,0,n10000_reversed,pass,False,,equals sorted(),0.008
+chatgpt,merge_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.01
+claude,merge_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.01
+gemini,merge_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.013
+chatgpt,merge_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.011
+claude,merge_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.011
+gemini,merge_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.013
+chatgpt,heap_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.001
+claude,heap_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.002
+gemini,heap_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.001
+chatgpt,heap_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+claude,heap_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+gemini,heap_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+chatgpt,heap_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+claude,heap_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+gemini,heap_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+chatgpt,heap_sort,0,n1000_sorted,pass,False,,equals sorted(),0.001
+claude,heap_sort,0,n1000_sorted,pass,False,,equals sorted(),0.001
+gemini,heap_sort,0,n1000_sorted,pass,False,,equals sorted(),0.002
+chatgpt,heap_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+claude,heap_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+gemini,heap_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+chatgpt,heap_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.001
+claude,heap_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.001
+gemini,heap_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.001
+chatgpt,heap_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+claude,heap_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+gemini,heap_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+chatgpt,heap_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.02
+claude,heap_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.027
+gemini,heap_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.019
+chatgpt,heap_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.02
+claude,heap_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.019
+gemini,heap_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.019
+chatgpt,heap_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.019
+claude,heap_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.019
+gemini,heap_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.021
+chatgpt,heap_sort,0,n10000_sorted,pass,False,,equals sorted(),0.02
+claude,heap_sort,0,n10000_sorted,pass,False,,equals sorted(),0.02
+gemini,heap_sort,0,n10000_sorted,pass,False,,equals sorted(),0.02
+chatgpt,heap_sort,0,n10000_reversed,pass,False,,equals sorted(),0.018
+claude,heap_sort,0,n10000_reversed,pass,False,,equals sorted(),0.018
+gemini,heap_sort,0,n10000_reversed,pass,False,,equals sorted(),0.017
+chatgpt,heap_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.018
+claude,heap_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.018
+gemini,heap_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.018
+chatgpt,heap_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.02
+claude,heap_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.02
+gemini,heap_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.019
+chatgpt,radix_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.001
+claude,radix_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.001
+gemini,radix_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.001
+chatgpt,radix_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+claude,radix_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+gemini,radix_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.001
+chatgpt,radix_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+claude,radix_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+gemini,radix_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.001
+chatgpt,radix_sort,0,n1000_sorted,pass,False,,equals sorted(),0.001
+claude,radix_sort,0,n1000_sorted,pass,False,,equals sorted(),0.001
+gemini,radix_sort,0,n1000_sorted,pass,False,,equals sorted(),0.001
+chatgpt,radix_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+claude,radix_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+gemini,radix_sort,0,n1000_reversed,pass,False,,equals sorted(),0.001
+chatgpt,radix_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.0
+claude,radix_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.0
+gemini,radix_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.0
+chatgpt,radix_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+claude,radix_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+gemini,radix_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.001
+chatgpt,radix_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.008
+claude,radix_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.009
+gemini,radix_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.009
+chatgpt,radix_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.008
+claude,radix_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.009
+gemini,radix_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.009
+chatgpt,radix_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.008
+claude,radix_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.012
+gemini,radix_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.009
+chatgpt,radix_sort,0,n10000_sorted,pass,False,,equals sorted(),0.008
+claude,radix_sort,0,n10000_sorted,pass,False,,equals sorted(),0.009
+gemini,radix_sort,0,n10000_sorted,pass,False,,equals sorted(),0.009
+chatgpt,radix_sort,0,n10000_reversed,pass,False,,equals sorted(),0.008
+claude,radix_sort,0,n10000_reversed,pass,False,,equals sorted(),0.009
+gemini,radix_sort,0,n10000_reversed,pass,False,,equals sorted(),0.009
+chatgpt,radix_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.004
+claude,radix_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.004
+gemini,radix_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.004
+chatgpt,radix_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.009
+claude,radix_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.009
+gemini,radix_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.009
+chatgpt,counting_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.089
+claude,counting_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.064
+gemini,counting_sort,0,n1000_random_seed1,pass,False,,equals sorted(),0.063
+chatgpt,counting_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.087
+claude,counting_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.061
+gemini,counting_sort,0,n1000_random_seed2,pass,False,,equals sorted(),0.069
+chatgpt,counting_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.092
+claude,counting_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.063
+gemini,counting_sort,0,n1000_random_seed3,pass,False,,equals sorted(),0.066
+chatgpt,counting_sort,0,n1000_sorted,pass,False,,equals sorted(),0.075
+claude,counting_sort,0,n1000_sorted,pass,False,,equals sorted(),0.053
+gemini,counting_sort,0,n1000_sorted,pass,False,,equals sorted(),0.058
+chatgpt,counting_sort,0,n1000_reversed,pass,False,,equals sorted(),0.096
+claude,counting_sort,0,n1000_reversed,pass,False,,equals sorted(),0.057
+gemini,counting_sort,0,n1000_reversed,pass,False,,equals sorted(),0.052
+chatgpt,counting_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.0
+claude,counting_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.0
+gemini,counting_sort,0,n1000_duplicates_0-100,pass,False,,equals sorted(),0.0
+chatgpt,counting_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.149
+claude,counting_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.107
+gemini,counting_sort,0,n1000_signed_wide,pass,False,,equals sorted(),0.104
+chatgpt,counting_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.07
+claude,counting_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.073
+gemini,counting_sort,0,n10000_random_seed1,pass,False,,equals sorted(),0.07
+chatgpt,counting_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.092
+claude,counting_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.082
+gemini,counting_sort,0,n10000_random_seed2,pass,False,,equals sorted(),0.078
+chatgpt,counting_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.101
+claude,counting_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.073
+gemini,counting_sort,0,n10000_random_seed3,pass,False,,equals sorted(),0.075
+chatgpt,counting_sort,0,n10000_sorted,pass,False,,equals sorted(),0.091
+claude,counting_sort,0,n10000_sorted,pass,False,,equals sorted(),0.072
+gemini,counting_sort,0,n10000_sorted,pass,False,,equals sorted(),0.076
+chatgpt,counting_sort,0,n10000_reversed,pass,False,,equals sorted(),0.091
+claude,counting_sort,0,n10000_reversed,pass,False,,equals sorted(),0.078
+gemini,counting_sort,0,n10000_reversed,pass,False,,equals sorted(),0.075
+chatgpt,counting_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.001
+claude,counting_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.001
+gemini,counting_sort,0,n10000_duplicates_0-100,pass,False,,equals sorted(),0.001
+chatgpt,counting_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.186
+claude,counting_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.153
+gemini,counting_sort,0,n10000_signed_wide,pass,False,,equals sorted(),0.144

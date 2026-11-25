@@ -1,0 +1,186 @@
+pass         chatgpt                  fibonacci_memoized           1000    benchmark                        
+pass         claude                   fibonacci_memoized           1000    benchmark                        
+pass         gemini                   fibonacci_memoized           1000    benchmark                        
+pass         chatgpt                  fibonacci_memoized           10000   benchmark                        
+pass         claude                   fibonacci_memoized           10000   benchmark                        
+pass         gemini                   fibonacci_memoized           10000   benchmark                        
+pass         chatgpt                  fibonacci_memoized           100000  benchmark                        
+pass         claude                   fibonacci_memoized           100000  benchmark                        
+pass         gemini                   fibonacci_memoized           100000  benchmark                        
+pass         chatgpt                  knapsack_01                  10      benchmark                        3839 vs 3839
+pass         claude                   knapsack_01                  10      benchmark                        3839 vs 3839
+pass         gemini                   knapsack_01                  10      benchmark                        3839 vs 3839
+pass         chatgpt                  knapsack_01                  100     benchmark                        39585 vs 39585
+pass         claude                   knapsack_01                  100     benchmark                        39585 vs 39585
+pass         gemini                   knapsack_01                  100     benchmark                        39585 vs 39585
+pass         chatgpt                  knapsack_01                  1000    benchmark                        401891 vs 401891
+pass         claude                   knapsack_01                  1000    benchmark                        401891 vs 401891
+pass         gemini                   knapsack_01                  1000    benchmark                        401891 vs 401891
+pass         chatgpt                  lcs                          100     benchmark                        60 vs 60
+pass         claude                   lcs                          100     benchmark                        60 vs 60
+pass         gemini                   lcs                          100     benchmark                        60 vs 60
+pass         chatgpt                  lcs                          1000    benchmark                        641 vs 641
+pass         claude                   lcs                          1000    benchmark                        641 vs 641
+pass         gemini                   lcs                          1000    benchmark                        641 vs 641
+pass         chatgpt                  lcs                          10000   benchmark                        6533 vs 6533
+pass         claude                   lcs                          10000   benchmark                        6533 vs 6533
+pass         gemini                   lcs                          10000   benchmark                        6533 vs 6533
+pass         chatgpt                  edit_distance                100     benchmark                        58 vs 58
+pass         claude                   edit_distance                100     benchmark                        58 vs 58
+pass         gemini                   edit_distance                100     benchmark                        58 vs 58
+pass         chatgpt                  edit_distance                1000    benchmark                        524 vs 524
+pass         claude                   edit_distance                1000    benchmark                        524 vs 524
+pass         gemini                   edit_distance                1000    benchmark                        524 vs 524
+pass         chatgpt                  edit_distance                10000   benchmark                        5180 vs 5180
+pass         claude                   edit_distance                10000   benchmark                        5180 vs 5180
+pass         gemini                   edit_distance                10000   benchmark                        5180 vs 5180
+pass         chatgpt                  optimal_bst                  10      benchmark                        relerr=0.00e+00
+pass         claude                   optimal_bst                  10      benchmark                        relerr=0.00e+00
+pass         gemini                   optimal_bst                  10      benchmark                        relerr=0.00e+00
+pass         chatgpt                  optimal_bst                  100     benchmark                        relerr=0.00e+00
+pass         claude                   optimal_bst                  100     benchmark                        relerr=0.00e+00
+pass         gemini                   optimal_bst                  100     benchmark                        relerr=0.00e+00
+pass         chatgpt                  optimal_bst                  1000    benchmark                        relerr=0.00e+00
+pass         claude                   optimal_bst                  1000    benchmark                        relerr=0.00e+00
+pass         gemini                   optimal_bst                  1000    benchmark                        relerr=0.00e+00
+pass         chatgpt                  dijkstra                     10      benchmark                        max relerr=0.0e+00
+pass         claude                   dijkstra                     10      benchmark                        max relerr=0.0e+00
+pass         gemini                   dijkstra                     10      benchmark                        max relerr=0.0e+00
+pass         chatgpt                  dijkstra                     100     benchmark                        max relerr=0.0e+00
+pass         claude                   dijkstra                     100     benchmark                        max relerr=0.0e+00
+pass         gemini                   dijkstra                     100     benchmark                        max relerr=0.0e+00
+pass         chatgpt                  dijkstra                     1000    benchmark                        max relerr=0.0e+00
+pass         claude                   dijkstra                     1000    benchmark                        max relerr=0.0e+00
+pass         gemini                   dijkstra                     1000    benchmark                        max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 10      benchmark                        max relerr=0.0e+00
+pass         claude                   bellman_ford                 10      benchmark                        max relerr=0.0e+00
+pass         gemini                   bellman_ford                 10      benchmark                        max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 100     benchmark                        max relerr=0.0e+00
+pass         claude                   bellman_ford                 100     benchmark                        max relerr=0.0e+00
+pass         gemini                   bellman_ford                 100     benchmark                        max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 1000    benchmark                        max relerr=0.0e+00
+pass         claude                   bellman_ford                 1000    benchmark                        max relerr=0.0e+00
+pass         gemini                   bellman_ford                 1000    benchmark                        max relerr=0.0e+00
+pass         chatgpt                  kruskal                      10      benchmark                        spanning tree; weight 81.80 vs 81.80
+pass         claude                   kruskal                      10      benchmark                        spanning tree; weight 81.80 vs 81.80
+pass         gemini                   kruskal                      10      benchmark                        spanning tree; weight 81.80 vs 81.80
+pass         chatgpt                  kruskal                      100     benchmark                        spanning tree; weight 184.33 vs 184.33
+pass         claude                   kruskal                      100     benchmark                        spanning tree; weight 184.33 vs 184.33
+pass         gemini                   kruskal                      100     benchmark                        spanning tree; weight 184.33 vs 184.33
+pass         chatgpt                  kruskal                      1000    benchmark                        spanning tree; weight 1081.26 vs 1081.26
+pass         claude                   kruskal                      1000    benchmark                        spanning tree; weight 1081.26 vs 1081.26
+pass         gemini                   kruskal                      1000    benchmark                        spanning tree; weight 1081.26 vs 1081.26
+pass         chatgpt                  prim                         10      benchmark                        spanning tree; weight 81.80 vs 81.80
+pass         claude                   prim                         10      benchmark                        spanning tree; weight 81.80 vs 81.80
+pass         gemini                   prim                         10      benchmark                        spanning tree; weight 81.80 vs 81.80
+pass         chatgpt                  prim                         100     benchmark                        spanning tree; weight 184.33 vs 184.33
+pass         claude                   prim                         100     benchmark                        spanning tree; weight 184.33 vs 184.33
+pass         gemini                   prim                         100     benchmark                        spanning tree; weight 184.33 vs 184.33
+pass         chatgpt                  prim                         1000    benchmark                        spanning tree; weight 1081.26 vs 1081.26
+pass         claude                   prim                         1000    benchmark                        spanning tree; weight 1081.26 vs 1081.26
+pass         gemini                   prim                         1000    benchmark                        spanning tree; weight 1081.26 vs 1081.26
+pass         chatgpt                  tarjan_scc                   10      benchmark                        1 vs 1 components
+pass         claude                   tarjan_scc                   10      benchmark                        1 vs 1 components
+pass         gemini                   tarjan_scc                   10      benchmark                        1 vs 1 components
+pass         chatgpt                  tarjan_scc                   100     benchmark                        1 vs 1 components
+pass         claude                   tarjan_scc                   100     benchmark                        1 vs 1 components
+pass         gemini                   tarjan_scc                   100     benchmark                        1 vs 1 components
+pass         chatgpt                  tarjan_scc                   1000    benchmark                        1 vs 1 components
+pass         claude                   tarjan_scc                   1000    benchmark                        1 vs 1 components
+pass         gemini                   tarjan_scc                   1000    benchmark                        1 vs 1 components
+pass         chatgpt                  dinic                        10      benchmark                        206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True
+pass         claude                   dinic                        10      benchmark                        206 = floor(206.68) (integer output requested by prompt); cut-cert=True
+pass         gemini                   dinic                        10      benchmark                        206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True
+pass         chatgpt                  dinic                        100     benchmark                        1851.9300000000003 vs 1851.93; relerr=1.2e-16; cut-cert=True
+pass         claude                   dinic                        100     benchmark                        1851 = floor(1851.93) (integer output requested by prompt); cut-cert=True
+pass         gemini                   dinic                        100     benchmark                        1851.9300000000003 vs 1851.93; relerr=1.2e-16; cut-cert=True
+pass         chatgpt                  dinic                        1000    benchmark                        18980.289999999975 vs 18980.29; relerr=1.3e-15; cut-cert=True
+pass         claude                   dinic                        1000    benchmark                        18980 = floor(18980.29) (integer output requested by prompt); cut-cert=True
+pass         gemini                   dinic                        1000    benchmark                        18980.289999999975 vs 18980.29; relerr=1.3e-15; cut-cert=True
+pass         chatgpt                  naive_matrix_multiplication  8       benchmark                        rel. Frobenius err=9.8e-17
+pass         claude                   naive_matrix_multiplication  8       benchmark                        rel. Frobenius err=9.8e-17
+pass         gemini                   naive_matrix_multiplication  8       benchmark                        rel. Frobenius err=9.8e-17
+pass         chatgpt                  naive_matrix_multiplication  128     benchmark                        rel. Frobenius err=2.6e-16
+pass         claude                   naive_matrix_multiplication  128     benchmark                        rel. Frobenius err=2.6e-16
+pass         gemini                   naive_matrix_multiplication  128     benchmark                        rel. Frobenius err=2.6e-16
+pass         chatgpt                  naive_matrix_multiplication  1024    benchmark                        rel. Frobenius err=1.1e-15
+pass         claude                   naive_matrix_multiplication  1024    benchmark                        rel. Frobenius err=1.1e-15
+pass         gemini                   naive_matrix_multiplication  1024    benchmark                        rel. Frobenius err=1.1e-15
+pass         chatgpt                  strassen_algorithm           8       benchmark                        rel. Frobenius err=7.5e-16
+pass         claude                   strassen_algorithm           8       benchmark                        rel. Frobenius err=7.5e-16
+pass         gemini                   strassen_algorithm           8       benchmark                        rel. Frobenius err=8.0e-16
+pass         chatgpt                  strassen_algorithm           128     benchmark                        rel. Frobenius err=1.2e-14
+pass         claude                   strassen_algorithm           128     benchmark                        rel. Frobenius err=1.2e-14
+pass         gemini                   strassen_algorithm           128     benchmark                        rel. Frobenius err=1.2e-14
+pass         chatgpt                  matrix_transpose             8       benchmark                        
+pass         claude                   matrix_transpose             8       benchmark                        
+pass         gemini                   matrix_transpose             8       benchmark                        
+pass         chatgpt                  matrix_transpose             128     benchmark                        
+pass         claude                   matrix_transpose             128     benchmark                        
+pass         gemini                   matrix_transpose             128     benchmark                        
+pass         chatgpt                  matrix_transpose             1024    benchmark                        
+pass         claude                   matrix_transpose             1024    benchmark                        
+pass         gemini                   matrix_transpose             1024    benchmark                        
+pass         chatgpt                  lu_decomposition             8       benchmark                        unit-lower/upper=True; residual=6.7e-16
+pass         claude                   lu_decomposition             8       benchmark                        unit-lower/upper=True; residual=6.7e-16
+pass         gemini                   lu_decomposition             8       benchmark                        unit-lower/upper=True; residual=6.7e-16
+pass         chatgpt                  lu_decomposition             128     benchmark                        unit-lower/upper=True; residual=1.6e-14
+pass         claude                   lu_decomposition             128     benchmark                        unit-lower/upper=True; residual=1.6e-14
+pass         gemini                   lu_decomposition             128     benchmark                        unit-lower/upper=True; residual=1.6e-14
+pass         chatgpt                  lu_decomposition             1024    benchmark                        unit-lower/upper=True; residual=1.8e-12
+pass         claude                   lu_decomposition             1024    benchmark                        unit-lower/upper=True; residual=1.8e-12
+pass         gemini                   lu_decomposition             1024    benchmark                        unit-lower/upper=True; residual=1.8e-12
+FAIL         chatgpt                  matrix_determinant           8       benchmark                        out=-0.0; ref=-6.2236e+08
+pass         claude                   matrix_determinant           8       benchmark                        out=-6.223648e+08; ref=-6.223648e+08; |dlog|=0.0e+00
+FAIL         gemini                   matrix_determinant           8       benchmark                        out=-1.097190e+31; ref=-6.223648e+08; |dlog|=5.1e+01
+FAIL         chatgpt                  matrix_determinant           128     benchmark                        out=nan; ref=-1.4841e+205
+pass         claude                   matrix_determinant           128     benchmark                        out=-1.484126e+205; ref=-1.484126e+205; |dlog|=5.7e-14
+FAIL         gemini                   matrix_determinant           128     benchmark                        out=-inf; ref=-1.4841e+205
+unverifiable chatgpt                  matrix_determinant           1024    benchmark                        out=nan; ref sign=+1, log10|det|=2097.0 (not representable)
+unverifiable claude                   matrix_determinant           1024    benchmark                        out=inf; ref sign=+1, log10|det|=2097.0 (not representable)
+unverifiable gemini                   matrix_determinant           1024    benchmark                        out=0.0; ref sign=+1, log10|det|=2097.0 (not representable)
+pass         chatgpt                  bubble_sort                  1000    benchmark                        
+pass         claude                   bubble_sort                  1000    benchmark                        
+pass         gemini                   bubble_sort                  1000    benchmark                        
+pass         chatgpt                  bubble_sort                  10000   benchmark                        
+pass         claude                   bubble_sort                  10000   benchmark                        
+pass         gemini                   bubble_sort                  10000   benchmark                        
+pass         chatgpt                  merge_sort                   1000    benchmark                        
+pass         claude                   merge_sort                   1000    benchmark                        
+pass         gemini                   merge_sort                   1000    benchmark                        
+pass         chatgpt                  merge_sort                   10000   benchmark                        
+pass         claude                   merge_sort                   10000   benchmark                        
+pass         gemini                   merge_sort                   10000   benchmark                        
+pass         chatgpt                  merge_sort                   100000  benchmark                        
+pass         claude                   merge_sort                   100000  benchmark                        
+pass         gemini                   merge_sort                   100000  benchmark                        
+pass         chatgpt                  heap_sort                    1000    benchmark                        
+pass         claude                   heap_sort                    1000    benchmark                        
+pass         gemini                   heap_sort                    1000    benchmark                        
+pass         chatgpt                  heap_sort                    10000   benchmark                        
+pass         claude                   heap_sort                    10000   benchmark                        
+pass         gemini                   heap_sort                    10000   benchmark                        
+pass         chatgpt                  heap_sort                    100000  benchmark                        
+pass         claude                   heap_sort                    100000  benchmark                        
+pass         gemini                   heap_sort                    100000  benchmark                        
+pass         chatgpt                  radix_sort                   1000    benchmark                        
+pass         claude                   radix_sort                   1000    benchmark                        
+pass         gemini                   radix_sort                   1000    benchmark                        
+pass         chatgpt                  radix_sort                   10000   benchmark                        
+pass         claude                   radix_sort                   10000   benchmark                        
+pass         gemini                   radix_sort                   10000   benchmark                        
+pass         chatgpt                  radix_sort                   100000  benchmark                        
+pass         claude                   radix_sort                   100000  benchmark                        
+pass         gemini                   radix_sort                   100000  benchmark                        
+pass         chatgpt                  counting_sort                1000    benchmark                        
+pass         claude                   counting_sort                1000    benchmark                        
+pass         gemini                   counting_sort                1000    benchmark                        
+pass         chatgpt                  counting_sort                10000   benchmark                        
+pass         claude                   counting_sort                10000   benchmark                        
+pass         gemini                   counting_sort                10000   benchmark                        
+pass         chatgpt                  counting_sort                100000  benchmark                        
+pass         claude                   counting_sort                100000  benchmark                        
+pass         gemini                   counting_sort                100000  benchmark                        
+pass         chatgpt                  bubble_sort                  100000  benchmark                        
+pass         claude                   bubble_sort                  100000  benchmark                        
+pass         gemini                   bubble_sort                  100000  benchmark                        

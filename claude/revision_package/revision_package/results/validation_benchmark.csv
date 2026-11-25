@@ -1,0 +1,187 @@
+llm,algorithm,size,input,status,mutated,detail,reference,runtime_s
+chatgpt,fibonacci_memoized,1000,benchmark,pass,False,,fast doubling,0.0
+claude,fibonacci_memoized,1000,benchmark,pass,False,,fast doubling,0.0
+gemini,fibonacci_memoized,1000,benchmark,pass,False,,fast doubling,0.001
+chatgpt,fibonacci_memoized,10000,benchmark,pass,False,,fast doubling,0.005
+claude,fibonacci_memoized,10000,benchmark,pass,False,,fast doubling,0.005
+gemini,fibonacci_memoized,10000,benchmark,pass,False,,fast doubling,0.005
+chatgpt,fibonacci_memoized,100000,benchmark,pass,False,,fast doubling,0.7
+claude,fibonacci_memoized,100000,benchmark,pass,False,,fast doubling,0.304
+gemini,fibonacci_memoized,100000,benchmark,pass,False,,fast doubling,0.295
+chatgpt,knapsack_01,10,benchmark,pass,False,3839 vs 3839,NumPy 1-D DP,0.0
+claude,knapsack_01,10,benchmark,pass,False,3839 vs 3839,NumPy 1-D DP,0.0
+gemini,knapsack_01,10,benchmark,pass,False,3839 vs 3839,NumPy 1-D DP,0.0
+chatgpt,knapsack_01,100,benchmark,pass,False,39585 vs 39585,NumPy 1-D DP,0.015
+claude,knapsack_01,100,benchmark,pass,False,39585 vs 39585,NumPy 1-D DP,0.015
+gemini,knapsack_01,100,benchmark,pass,False,39585 vs 39585,NumPy 1-D DP,0.018
+chatgpt,knapsack_01,1000,benchmark,pass,False,401891 vs 401891,NumPy 1-D DP,1.765
+claude,knapsack_01,1000,benchmark,pass,False,401891 vs 401891,NumPy 1-D DP,2.06
+gemini,knapsack_01,1000,benchmark,pass,False,401891 vs 401891,NumPy 1-D DP,2.397
+chatgpt,lcs,100,benchmark,pass,False,60 vs 60,bit-parallel LCS,0.001
+claude,lcs,100,benchmark,pass,False,60 vs 60,bit-parallel LCS,0.001
+gemini,lcs,100,benchmark,pass,False,60 vs 60,bit-parallel LCS,0.002
+chatgpt,lcs,1000,benchmark,pass,False,641 vs 641,bit-parallel LCS,0.192
+claude,lcs,1000,benchmark,pass,False,641 vs 641,bit-parallel LCS,0.184
+gemini,lcs,1000,benchmark,pass,False,641 vs 641,bit-parallel LCS,0.174
+chatgpt,lcs,10000,benchmark,pass,False,6533 vs 6533,bit-parallel LCS,19.464
+claude,lcs,10000,benchmark,pass,False,6533 vs 6533,bit-parallel LCS,20.247
+gemini,lcs,10000,benchmark,pass,False,6533 vs 6533,bit-parallel LCS,19.303
+chatgpt,edit_distance,100,benchmark,pass,False,58 vs 58,bit-parallel Levenshtein,0.002
+claude,edit_distance,100,benchmark,pass,False,58 vs 58,bit-parallel Levenshtein,0.002
+gemini,edit_distance,100,benchmark,pass,False,58 vs 58,bit-parallel Levenshtein,0.002
+chatgpt,edit_distance,1000,benchmark,pass,False,524 vs 524,bit-parallel Levenshtein,0.204
+claude,edit_distance,1000,benchmark,pass,False,524 vs 524,bit-parallel Levenshtein,0.22
+gemini,edit_distance,1000,benchmark,pass,False,524 vs 524,bit-parallel Levenshtein,0.225
+chatgpt,edit_distance,10000,benchmark,pass,False,5180 vs 5180,bit-parallel Levenshtein,25.413
+claude,edit_distance,10000,benchmark,pass,False,5180 vs 5180,bit-parallel Levenshtein,23.796
+gemini,edit_distance,10000,benchmark,pass,False,5180 vs 5180,bit-parallel Levenshtein,23.411
+chatgpt,optimal_bst,10,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),0.0
+claude,optimal_bst,10,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),0.0
+gemini,optimal_bst,10,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),0.0
+chatgpt,optimal_bst,100,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),0.013
+claude,optimal_bst,100,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),0.013
+gemini,optimal_bst,100,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),0.013
+chatgpt,optimal_bst,1000,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),26.929
+claude,optimal_bst,1000,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),29.409
+gemini,optimal_bst,1000,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),29.11
+chatgpt,dijkstra,10,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+claude,dijkstra,10,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+gemini,dijkstra,10,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+chatgpt,dijkstra,100,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+claude,dijkstra,100,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+gemini,dijkstra,100,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.001
+chatgpt,dijkstra,1000,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.143
+claude,dijkstra,1000,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.143
+gemini,dijkstra,1000,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.173
+chatgpt,bellman_ford,10,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+claude,bellman_ford,10,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+gemini,bellman_ford,10,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.0
+chatgpt,bellman_ford,100,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+claude,bellman_ford,100,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+gemini,bellman_ford,100,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.002
+chatgpt,bellman_ford,1000,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.339
+claude,bellman_ford,1000,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.316
+gemini,bellman_ford,1000,benchmark,pass,False,max relerr=0.0e+00,SciPy Dijkstra,0.26
+chatgpt,kruskal,10,benchmark,pass,False,spanning tree; weight 81.80 vs 81.80,spanning-tree certificate + SciPy MST weight,0.0
+claude,kruskal,10,benchmark,pass,False,spanning tree; weight 81.80 vs 81.80,spanning-tree certificate + SciPy MST weight,0.0
+gemini,kruskal,10,benchmark,pass,False,spanning tree; weight 81.80 vs 81.80,spanning-tree certificate + SciPy MST weight,0.0
+chatgpt,kruskal,100,benchmark,pass,False,spanning tree; weight 184.33 vs 184.33,spanning-tree certificate + SciPy MST weight,0.003
+claude,kruskal,100,benchmark,pass,False,spanning tree; weight 184.33 vs 184.33,spanning-tree certificate + SciPy MST weight,0.003
+gemini,kruskal,100,benchmark,pass,False,spanning tree; weight 184.33 vs 184.33,spanning-tree certificate + SciPy MST weight,0.002
+chatgpt,kruskal,1000,benchmark,pass,False,spanning tree; weight 1081.26 vs 1081.26,spanning-tree certificate + SciPy MST weight,0.951
+claude,kruskal,1000,benchmark,pass,False,spanning tree; weight 1081.26 vs 1081.26,spanning-tree certificate + SciPy MST weight,0.822
+gemini,kruskal,1000,benchmark,pass,False,spanning tree; weight 1081.26 vs 1081.26,spanning-tree certificate + SciPy MST weight,0.748
+chatgpt,prim,10,benchmark,pass,False,spanning tree; weight 81.80 vs 81.80,spanning-tree certificate + SciPy MST weight,0.0
+claude,prim,10,benchmark,pass,False,spanning tree; weight 81.80 vs 81.80,spanning-tree certificate + SciPy MST weight,0.0
+gemini,prim,10,benchmark,pass,False,spanning tree; weight 81.80 vs 81.80,spanning-tree certificate + SciPy MST weight,0.0
+chatgpt,prim,100,benchmark,pass,False,spanning tree; weight 184.33 vs 184.33,spanning-tree certificate + SciPy MST weight,0.001
+claude,prim,100,benchmark,pass,False,spanning tree; weight 184.33 vs 184.33,spanning-tree certificate + SciPy MST weight,0.001
+gemini,prim,100,benchmark,pass,False,spanning tree; weight 184.33 vs 184.33,spanning-tree certificate + SciPy MST weight,0.001
+chatgpt,prim,1000,benchmark,pass,False,spanning tree; weight 1081.26 vs 1081.26,spanning-tree certificate + SciPy MST weight,1.252
+claude,prim,1000,benchmark,pass,False,spanning tree; weight 1081.26 vs 1081.26,spanning-tree certificate + SciPy MST weight,0.208
+gemini,prim,1000,benchmark,pass,False,spanning tree; weight 1081.26 vs 1081.26,spanning-tree certificate + SciPy MST weight,1.303
+chatgpt,tarjan_scc,10,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.0
+claude,tarjan_scc,10,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.0
+gemini,tarjan_scc,10,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.0
+chatgpt,tarjan_scc,100,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.001
+claude,tarjan_scc,100,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.001
+gemini,tarjan_scc,100,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.001
+chatgpt,tarjan_scc,1000,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.139
+claude,tarjan_scc,1000,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.173
+gemini,tarjan_scc,1000,benchmark,pass,False,1 vs 1 components,SciPy SCC partition,0.126
+chatgpt,dinic,10,benchmark,pass,False,206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.0
+claude,dinic,10,benchmark,pass,False,206 = floor(206.68) (integer output requested by prompt); cut-cert=True,exact integerised max-flow + min-cut,0.0
+gemini,dinic,10,benchmark,pass,False,206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.0
+chatgpt,dinic,100,benchmark,pass,False,1851.9300000000003 vs 1851.93; relerr=1.2e-16; cut-cert=True,exact integerised max-flow + min-cut,0.032
+claude,dinic,100,benchmark,pass,False,1851 = floor(1851.93) (integer output requested by prompt); cut-cert=True,exact integerised max-flow + min-cut,0.037
+gemini,dinic,100,benchmark,pass,False,1851.9300000000003 vs 1851.93; relerr=1.2e-16; cut-cert=True,exact integerised max-flow + min-cut,0.009
+chatgpt,dinic,1000,benchmark,pass,False,18980.289999999975 vs 18980.29; relerr=1.3e-15; cut-cert=True,exact integerised max-flow + min-cut,3.174
+claude,dinic,1000,benchmark,pass,False,18980 = floor(18980.29) (integer output requested by prompt); cut-cert=True,exact integerised max-flow + min-cut,4.189
+gemini,dinic,1000,benchmark,pass,False,18980.289999999975 vs 18980.29; relerr=1.3e-15; cut-cert=True,exact integerised max-flow + min-cut,2.857
+chatgpt,naive_matrix_multiplication,8,benchmark,pass,False,rel. Frobenius err=9.8e-17,NumPy A@B,0.0
+claude,naive_matrix_multiplication,8,benchmark,pass,False,rel. Frobenius err=9.8e-17,NumPy A@B,0.0
+gemini,naive_matrix_multiplication,8,benchmark,pass,False,rel. Frobenius err=9.8e-17,NumPy A@B,0.0
+chatgpt,naive_matrix_multiplication,128,benchmark,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.076
+claude,naive_matrix_multiplication,128,benchmark,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.057
+gemini,naive_matrix_multiplication,128,benchmark,pass,False,rel. Frobenius err=2.6e-16,NumPy A@B,0.079
+chatgpt,naive_matrix_multiplication,1024,benchmark,pass,False,rel. Frobenius err=1.1e-15,NumPy A@B,118.579
+claude,naive_matrix_multiplication,1024,benchmark,pass,False,rel. Frobenius err=1.1e-15,NumPy A@B,94.42
+gemini,naive_matrix_multiplication,1024,benchmark,pass,False,rel. Frobenius err=1.1e-15,NumPy A@B,122.305
+chatgpt,strassen_algorithm,8,benchmark,pass,False,rel. Frobenius err=7.5e-16,NumPy A@B,0.001
+claude,strassen_algorithm,8,benchmark,pass,False,rel. Frobenius err=7.5e-16,NumPy A@B,0.001
+gemini,strassen_algorithm,8,benchmark,pass,False,rel. Frobenius err=8.0e-16,NumPy A@B,0.001
+chatgpt,strassen_algorithm,128,benchmark,pass,False,rel. Frobenius err=1.2e-14,NumPy A@B,1.232
+claude,strassen_algorithm,128,benchmark,pass,False,rel. Frobenius err=1.2e-14,NumPy A@B,1.346
+gemini,strassen_algorithm,128,benchmark,pass,False,rel. Frobenius err=1.2e-14,NumPy A@B,1.833
+chatgpt,matrix_transpose,8,benchmark,pass,False,,exact,0.0
+claude,matrix_transpose,8,benchmark,pass,False,,exact,0.0
+gemini,matrix_transpose,8,benchmark,pass,False,,exact,0.0
+chatgpt,matrix_transpose,128,benchmark,pass,False,,exact,0.0
+claude,matrix_transpose,128,benchmark,pass,False,,exact,0.0
+gemini,matrix_transpose,128,benchmark,pass,False,,exact,0.001
+chatgpt,matrix_transpose,1024,benchmark,pass,False,,exact,0.056
+claude,matrix_transpose,1024,benchmark,pass,False,,exact,0.032
+gemini,matrix_transpose,1024,benchmark,pass,False,,exact,0.095
+chatgpt,lu_decomposition,8,benchmark,pass,False,unit-lower/upper=True; residual=6.7e-16,reconstruction residual,0.0
+claude,lu_decomposition,8,benchmark,pass,False,unit-lower/upper=True; residual=6.7e-16,reconstruction residual,0.0
+gemini,lu_decomposition,8,benchmark,pass,False,unit-lower/upper=True; residual=6.7e-16,reconstruction residual,0.0
+chatgpt,lu_decomposition,128,benchmark,pass,False,unit-lower/upper=True; residual=1.6e-14,reconstruction residual,0.039
+claude,lu_decomposition,128,benchmark,pass,False,unit-lower/upper=True; residual=1.6e-14,reconstruction residual,0.039
+gemini,lu_decomposition,128,benchmark,pass,False,unit-lower/upper=True; residual=1.6e-14,reconstruction residual,0.039
+chatgpt,lu_decomposition,1024,benchmark,pass,False,unit-lower/upper=True; residual=1.8e-12,reconstruction residual,42.08
+claude,lu_decomposition,1024,benchmark,pass,False,unit-lower/upper=True; residual=1.8e-12,reconstruction residual,39.321
+gemini,lu_decomposition,1024,benchmark,pass,False,unit-lower/upper=True; residual=1.8e-12,reconstruction residual,39.439
+chatgpt,matrix_determinant,8,benchmark,FAIL,False,out=-0.0; ref=-6.2236e+08,NumPy slogdet,0.0
+claude,matrix_determinant,8,benchmark,pass,False,out=-6.223648e+08; ref=-6.223648e+08; |dlog|=0.0e+00,NumPy slogdet,0.0
+gemini,matrix_determinant,8,benchmark,FAIL,False,out=-1.097190e+31; ref=-6.223648e+08; |dlog|=5.1e+01,NumPy slogdet,0.0
+chatgpt,matrix_determinant,128,benchmark,FAIL,False,out=nan; ref=-1.4841e+205,NumPy slogdet,0.094
+claude,matrix_determinant,128,benchmark,pass,False,out=-1.484126e+205; ref=-1.484126e+205; |dlog|=5.7e-14,NumPy slogdet,0.028
+gemini,matrix_determinant,128,benchmark,FAIL,False,out=-inf; ref=-1.4841e+205,NumPy slogdet,0.196
+chatgpt,matrix_determinant,1024,benchmark,unverifiable,False,"out=nan; ref sign=+1, log10|det|=2097.0 (not representable)",NumPy slogdet,60.952
+claude,matrix_determinant,1024,benchmark,unverifiable,False,"out=inf; ref sign=+1, log10|det|=2097.0 (not representable)",NumPy slogdet,16.718
+gemini,matrix_determinant,1024,benchmark,unverifiable,False,"out=0.0; ref sign=+1, log10|det|=2097.0 (not representable)",NumPy slogdet,87.769
+chatgpt,bubble_sort,1000,benchmark,pass,False,,equals sorted(),0.026
+claude,bubble_sort,1000,benchmark,pass,False,,equals sorted(),0.026
+gemini,bubble_sort,1000,benchmark,pass,False,,equals sorted(),0.026
+chatgpt,bubble_sort,10000,benchmark,pass,False,,equals sorted(),2.838
+claude,bubble_sort,10000,benchmark,pass,False,,equals sorted(),3.071
+gemini,bubble_sort,10000,benchmark,pass,False,,equals sorted(),3.413
+chatgpt,merge_sort,1000,benchmark,pass,False,,equals sorted(),0.001
+claude,merge_sort,1000,benchmark,pass,False,,equals sorted(),0.001
+gemini,merge_sort,1000,benchmark,pass,False,,equals sorted(),0.001
+chatgpt,merge_sort,10000,benchmark,pass,False,,equals sorted(),0.018
+claude,merge_sort,10000,benchmark,pass,False,,equals sorted(),0.014
+gemini,merge_sort,10000,benchmark,pass,False,,equals sorted(),0.014
+chatgpt,merge_sort,100000,benchmark,pass,False,,equals sorted(),0.211
+claude,merge_sort,100000,benchmark,pass,False,,equals sorted(),0.18
+gemini,merge_sort,100000,benchmark,pass,False,,equals sorted(),0.201
+chatgpt,heap_sort,1000,benchmark,pass,False,,equals sorted(),0.001
+claude,heap_sort,1000,benchmark,pass,False,,equals sorted(),0.002
+gemini,heap_sort,1000,benchmark,pass,False,,equals sorted(),0.001
+chatgpt,heap_sort,10000,benchmark,pass,False,,equals sorted(),0.021
+claude,heap_sort,10000,benchmark,pass,False,,equals sorted(),0.019
+gemini,heap_sort,10000,benchmark,pass,False,,equals sorted(),0.02
+chatgpt,heap_sort,100000,benchmark,pass,False,,equals sorted(),0.279
+claude,heap_sort,100000,benchmark,pass,False,,equals sorted(),0.289
+gemini,heap_sort,100000,benchmark,pass,False,,equals sorted(),0.256
+chatgpt,radix_sort,1000,benchmark,pass,False,,equals sorted(),0.001
+claude,radix_sort,1000,benchmark,pass,False,,equals sorted(),0.001
+gemini,radix_sort,1000,benchmark,pass,False,,equals sorted(),0.001
+chatgpt,radix_sort,10000,benchmark,pass,False,,equals sorted(),0.008
+claude,radix_sort,10000,benchmark,pass,False,,equals sorted(),0.009
+gemini,radix_sort,10000,benchmark,pass,False,,equals sorted(),0.009
+chatgpt,radix_sort,100000,benchmark,pass,False,,equals sorted(),0.096
+claude,radix_sort,100000,benchmark,pass,False,,equals sorted(),0.105
+gemini,radix_sort,100000,benchmark,pass,False,,equals sorted(),0.106
+chatgpt,counting_sort,1000,benchmark,pass,False,,equals sorted(),0.081
+claude,counting_sort,1000,benchmark,pass,False,,equals sorted(),0.061
+gemini,counting_sort,1000,benchmark,pass,False,,equals sorted(),0.066
+chatgpt,counting_sort,10000,benchmark,pass,False,,equals sorted(),0.083
+claude,counting_sort,10000,benchmark,pass,False,,equals sorted(),0.067
+gemini,counting_sort,10000,benchmark,pass,False,,equals sorted(),0.065
+chatgpt,counting_sort,100000,benchmark,pass,False,,equals sorted(),0.099
+claude,counting_sort,100000,benchmark,pass,False,,equals sorted(),0.124
+gemini,counting_sort,100000,benchmark,pass,False,,equals sorted(),0.134
+chatgpt,bubble_sort,100000,benchmark,pass,False,,equals sorted(),327.925
+claude,bubble_sort,100000,benchmark,pass,False,,equals sorted(),320.453
+gemini,bubble_sort,100000,benchmark,pass,False,,equals sorted(),320.27

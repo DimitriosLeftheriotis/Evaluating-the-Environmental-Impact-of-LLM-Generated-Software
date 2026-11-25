@@ -1,0 +1,13 @@
+Implement the Optimal Binary Search Tree (Optimal BST) algorithm in Python.
+
+Requirements:
+- The function must be named `optimal_bst`.
+- Input: A list of keys `keys` (sorted in ascending order), a list of search probabilities `p` for the keys, a list of dummy search probabilities `q` for values outside the key range, and the number of keys `n` (int).
+- Output: The minimum search cost (float or int) for the optimal binary search tree.
+- Make the implementation as time- and energy-efficient as possible
+  when executed with CPython, without changing the function name,
+  the interface or the output. You may use any algorithmic refinement
+  or implementation technique that preserves the output (for example,
+  a crossover to a simpler algorithm for small subproblems).
+- Do not use any external libraries (only Python standard library).
+- Include no print statements or I/O within the function.

@@ -1,0 +1,14 @@
+Implement the 0/1 Knapsack problem using dynamic programming in Python.
+
+Requirements:
+- The function must be named `knapsack_01`.
+- Input: A list of item weights `weights` (list of int), a list of item values `values` (list of int), and the maximum capacity `W` (int).
+- Output: The maximum total value achievable without exceeding capacity W.
+- Use dynamic programming.
+- Make the implementation as time- and energy-efficient as possible
+  when executed with CPython, without changing the function name,
+  the interface or the output. You may use any algorithmic refinement
+  or implementation technique that preserves the output (for example,
+  a crossover to a simpler algorithm for small subproblems).
+- Do not use any external libraries (only Python standard library).
+- Include no print statements or I/O within the function.
