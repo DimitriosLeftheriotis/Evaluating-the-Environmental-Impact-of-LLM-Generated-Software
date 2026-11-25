@@ -18,3 +18,8 @@ scipy>=1.11
 # Plots
 matplotlib>=3.7
 seaborn>=0.12
+
+# Control experiments (revision R1, Section 3.8)
+psutil
+# Optional, Windows only: RAPL package power via LibreHardwareMonitor (WMI)
+wmi; sys_platform == "win32"

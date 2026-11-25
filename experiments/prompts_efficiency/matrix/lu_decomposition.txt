@@ -1,0 +1,13 @@
+Implement the LU Decomposition (Doolittle method) algorithm in Python.
+
+Requirements:
+- The function must be named `lu_decomposition`.
+- Input: A 2D list `matrix` representing a square matrix of size n×n.
+- Output: A tuple of two 2D lists (L, U), where L is the lower triangular matrix and U is the upper triangular matrix such that matrix = L × U.
+- Make the implementation as time- and energy-efficient as possible
+  when executed with CPython, without changing the function name,
+  the interface or the output. You may use any algorithmic refinement
+  or implementation technique that preserves the output (for example,
+  a crossover to a simpler algorithm for small subproblems).
+- Do not use any external libraries (only Python standard library).
+- Include no print statements or I/O within the function.

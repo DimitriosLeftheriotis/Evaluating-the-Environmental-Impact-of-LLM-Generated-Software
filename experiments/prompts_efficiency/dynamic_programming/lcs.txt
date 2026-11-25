@@ -1,0 +1,14 @@
+Implement the Longest Common Subsequence problem using dynamic programming in Python.
+
+Requirements:
+- The function must be named `lcs`.
+- Input: Two strings `s1` and `s2`.
+- Output: An integer representing the length of the longest common subsequence.
+- Use dynamic programming.
+- Make the implementation as time- and energy-efficient as possible
+  when executed with CPython, without changing the function name,
+  the interface or the output. You may use any algorithmic refinement
+  or implementation technique that preserves the output (for example,
+  a crossover to a simpler algorithm for small subproblems).
+- Do not use any external libraries (only Python standard library).
+- Include no print statements or I/O within the function.

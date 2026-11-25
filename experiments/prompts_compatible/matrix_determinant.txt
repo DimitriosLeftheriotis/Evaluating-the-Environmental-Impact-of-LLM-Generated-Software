@@ -1,0 +1,8 @@
+Implement the matrix determinant using Gaussian elimination with partial pivoting in Python.
+
+Requirements:
+- The function must be named `matrix_determinant`.
+- Input: A 2D list `matrix` of floats representing a square matrix of size n x n.
+- Output: A tuple (sign, logabsdet), where sign is 1.0, -1.0 or 0.0 and logabsdet is the natural logarithm of the absolute value of the determinant (-inf if the matrix is singular).
+- Do not use any external libraries (only Python standard library).
+- Include no print statements or I/O within the function.

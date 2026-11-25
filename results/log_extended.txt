@@ -1,0 +1,733 @@
+pass         chatgpt                  fibonacci_memoized           0       n0                               
+pass         claude                   fibonacci_memoized           0       n0                               
+pass         gemini                   fibonacci_memoized           0       n0                               
+pass         chatgpt                  fibonacci_memoized           0       n1                               
+pass         claude                   fibonacci_memoized           0       n1                               
+pass         gemini                   fibonacci_memoized           0       n1                               
+pass         chatgpt                  fibonacci_memoized           0       n2                               
+pass         claude                   fibonacci_memoized           0       n2                               
+pass         gemini                   fibonacci_memoized           0       n2                               
+pass         chatgpt                  fibonacci_memoized           0       n10                              
+pass         claude                   fibonacci_memoized           0       n10                              
+pass         gemini                   fibonacci_memoized           0       n10                              
+pass         chatgpt                  fibonacci_memoized           0       n500                             
+pass         claude                   fibonacci_memoized           0       n500                             
+pass         gemini                   fibonacci_memoized           0       n500                             
+pass         chatgpt                  fibonacci_memoized           0       n2000                            
+pass         claude                   fibonacci_memoized           0       n2000                            
+pass         gemini                   fibonacci_memoized           0       n2000                            
+pass         chatgpt                  fibonacci_memoized           0       n30000                           
+pass         claude                   fibonacci_memoized           0       n30000                           
+pass         gemini                   fibonacci_memoized           0       n30000                           
+pass         chatgpt                  knapsack_01                  0       n100_W1000_seed1                 25534 vs 25534
+pass         claude                   knapsack_01                  0       n100_W1000_seed1                 25534 vs 25534
+pass         gemini                   knapsack_01                  0       n100_W1000_seed1                 25534 vs 25534
+pass         chatgpt                  knapsack_01                  0       n100_W1000_seed2                 22336 vs 22336
+pass         claude                   knapsack_01                  0       n100_W1000_seed2                 22336 vs 22336
+pass         gemini                   knapsack_01                  0       n100_W1000_seed2                 22336 vs 22336
+pass         chatgpt                  knapsack_01                  0       n300_W3000_seed3                 71819 vs 71819
+pass         claude                   knapsack_01                  0       n300_W3000_seed3                 71819 vs 71819
+pass         gemini                   knapsack_01                  0       n300_W3000_seed3                 71819 vs 71819
+pass         chatgpt                  knapsack_01                  0       n1000_W10000_seed4               268024 vs 268024
+pass         claude                   knapsack_01                  0       n1000_W10000_seed4               268024 vs 268024
+pass         gemini                   knapsack_01                  0       n1000_W10000_seed4               268024 vs 268024
+pass         chatgpt                  lcs                          0       ACGT_n1000_seed1                 641 vs 641
+pass         claude                   lcs                          0       ACGT_n1000_seed1                 641 vs 641
+pass         gemini                   lcs                          0       ACGT_n1000_seed1                 641 vs 641
+pass         chatgpt                  lcs                          0       ACGT_n1000_seed2                 638 vs 638
+pass         claude                   lcs                          0       ACGT_n1000_seed2                 638 vs 638
+pass         gemini                   lcs                          0       ACGT_n1000_seed2                 638 vs 638
+pass         chatgpt                  lcs                          0       ACGT_n1000_seed3                 648 vs 648
+pass         claude                   lcs                          0       ACGT_n1000_seed3                 648 vs 648
+pass         gemini                   lcs                          0       ACGT_n1000_seed3                 648 vs 648
+pass         chatgpt                  lcs                          0       binary_n1000                     804 vs 804
+pass         claude                   lcs                          0       binary_n1000                     804 vs 804
+pass         gemini                   lcs                          0       binary_n1000                     804 vs 804
+pass         chatgpt                  lcs                          0       alpha26_700x1000                 266 vs 266
+pass         claude                   lcs                          0       alpha26_700x1000                 266 vs 266
+pass         gemini                   lcs                          0       alpha26_700x1000                 266 vs 266
+pass         chatgpt                  lcs                          0       empty_vs_abc                     0 vs 0
+pass         claude                   lcs                          0       empty_vs_abc                     0 vs 0
+pass         gemini                   lcs                          0       empty_vs_abc                     0 vs 0
+pass         chatgpt                  edit_distance                0       ACGT_n1000_seed1                 534 vs 534
+pass         claude                   edit_distance                0       ACGT_n1000_seed1                 534 vs 534
+pass         gemini                   edit_distance                0       ACGT_n1000_seed1                 534 vs 534
+pass         chatgpt                  edit_distance                0       ACGT_n1000_seed2                 532 vs 532
+pass         claude                   edit_distance                0       ACGT_n1000_seed2                 532 vs 532
+pass         gemini                   edit_distance                0       ACGT_n1000_seed2                 532 vs 532
+pass         chatgpt                  edit_distance                0       ACGT_n1000_seed3                 519 vs 519
+pass         claude                   edit_distance                0       ACGT_n1000_seed3                 519 vs 519
+pass         gemini                   edit_distance                0       ACGT_n1000_seed3                 519 vs 519
+pass         chatgpt                  edit_distance                0       binary_n1000                     304 vs 304
+pass         claude                   edit_distance                0       binary_n1000                     304 vs 304
+pass         gemini                   edit_distance                0       binary_n1000                     304 vs 304
+pass         chatgpt                  edit_distance                0       alpha26_700x1000                 820 vs 820
+pass         claude                   edit_distance                0       alpha26_700x1000                 820 vs 820
+pass         gemini                   edit_distance                0       alpha26_700x1000                 820 vs 820
+pass         chatgpt                  edit_distance                0       empty_vs_abc                     3 vs 3
+pass         claude                   edit_distance                0       empty_vs_abc                     3 vs 3
+pass         gemini                   edit_distance                0       empty_vs_abc                     3 vs 3
+pass         chatgpt                  optimal_bst                  0       n100_seed1                       relerr=0.00e+00
+pass         claude                   optimal_bst                  0       n100_seed1                       relerr=0.00e+00
+pass         gemini                   optimal_bst                  0       n100_seed1                       relerr=0.00e+00
+pass         chatgpt                  optimal_bst                  0       n100_seed2                       relerr=0.00e+00
+pass         claude                   optimal_bst                  0       n100_seed2                       relerr=0.00e+00
+pass         gemini                   optimal_bst                  0       n100_seed2                       relerr=0.00e+00
+pass         chatgpt                  optimal_bst                  0       n100_seed3                       relerr=0.00e+00
+pass         claude                   optimal_bst                  0       n100_seed3                       relerr=0.00e+00
+pass         gemini                   optimal_bst                  0       n100_seed3                       relerr=0.00e+00
+pass         chatgpt                  optimal_bst                  0       n300_seed1                       relerr=0.00e+00
+pass         claude                   optimal_bst                  0       n300_seed1                       relerr=0.00e+00
+pass         gemini                   optimal_bst                  0       n300_seed1                       relerr=0.00e+00
+pass         chatgpt                  optimal_bst                  0       n300_seed2                       relerr=0.00e+00
+pass         claude                   optimal_bst                  0       n300_seed2                       relerr=0.00e+00
+pass         gemini                   optimal_bst                  0       n300_seed2                       relerr=0.00e+00
+pass         chatgpt                  optimal_bst                  0       n300_seed3                       relerr=0.00e+00
+pass         claude                   optimal_bst                  0       n300_seed3                       relerr=0.00e+00
+pass         gemini                   optimal_bst                  0       n300_seed3                       relerr=0.00e+00
+pass         chatgpt                  dijkstra                     0       V100_dense_p0.75_seed11          max relerr=0.0e+00
+pass         claude                   dijkstra                     0       V100_dense_p0.75_seed11          max relerr=0.0e+00
+pass         gemini                   dijkstra                     0       V100_dense_p0.75_seed11          max relerr=0.0e+00
+pass         chatgpt                  dijkstra                     0       V100_dense_p0.75_seed12          max relerr=0.0e+00
+pass         claude                   dijkstra                     0       V100_dense_p0.75_seed12          max relerr=0.0e+00
+pass         gemini                   dijkstra                     0       V100_dense_p0.75_seed12          max relerr=0.0e+00
+pass         chatgpt                  dijkstra                     0       V1000_dense_p0.75_seed13         max relerr=0.0e+00
+pass         claude                   dijkstra                     0       V1000_dense_p0.75_seed13         max relerr=0.0e+00
+pass         gemini                   dijkstra                     0       V1000_dense_p0.75_seed13         max relerr=0.0e+00
+pass         chatgpt                  dijkstra                     0       V1000_sparse_connected_seed21    max relerr=0.0e+00
+pass         claude                   dijkstra                     0       V1000_sparse_connected_seed21    max relerr=0.0e+00
+pass         gemini                   dijkstra                     0       V1000_sparse_connected_seed21    max relerr=0.0e+00
+pass         chatgpt                  dijkstra                     0       V1000_sparse_connected_seed22    max relerr=0.0e+00
+pass         claude                   dijkstra                     0       V1000_sparse_connected_seed22    max relerr=0.0e+00
+pass         gemini                   dijkstra                     0       V1000_sparse_connected_seed22    max relerr=0.0e+00
+pass         chatgpt                  dijkstra                     0       V1000_directed_multiSCC_seed31   max relerr=0.0e+00
+pass         claude                   dijkstra                     0       V1000_directed_multiSCC_seed31   max relerr=0.0e+00
+pass         gemini                   dijkstra                     0       V1000_directed_multiSCC_seed31   max relerr=0.0e+00
+pass         chatgpt                  dijkstra                     0       V1000_directed_multiSCC_seed32   max relerr=0.0e+00
+pass         claude                   dijkstra                     0       V1000_directed_multiSCC_seed32   max relerr=0.0e+00
+pass         gemini                   dijkstra                     0       V1000_directed_multiSCC_seed32   max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 0       V100_dense_p0.75_seed11          max relerr=0.0e+00
+pass         claude                   bellman_ford                 0       V100_dense_p0.75_seed11          max relerr=0.0e+00
+pass         gemini                   bellman_ford                 0       V100_dense_p0.75_seed11          max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 0       V100_dense_p0.75_seed12          max relerr=0.0e+00
+pass         claude                   bellman_ford                 0       V100_dense_p0.75_seed12          max relerr=0.0e+00
+pass         gemini                   bellman_ford                 0       V100_dense_p0.75_seed12          max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 0       V1000_dense_p0.75_seed13         max relerr=0.0e+00
+pass         claude                   bellman_ford                 0       V1000_dense_p0.75_seed13         max relerr=0.0e+00
+pass         gemini                   bellman_ford                 0       V1000_dense_p0.75_seed13         max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 0       V1000_sparse_connected_seed21    max relerr=0.0e+00
+pass         claude                   bellman_ford                 0       V1000_sparse_connected_seed21    max relerr=0.0e+00
+pass         gemini                   bellman_ford                 0       V1000_sparse_connected_seed21    max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 0       V1000_sparse_connected_seed22    max relerr=0.0e+00
+pass         claude                   bellman_ford                 0       V1000_sparse_connected_seed22    max relerr=0.0e+00
+pass         gemini                   bellman_ford                 0       V1000_sparse_connected_seed22    max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 0       V1000_directed_multiSCC_seed31   max relerr=0.0e+00
+pass         claude                   bellman_ford                 0       V1000_directed_multiSCC_seed31   max relerr=0.0e+00
+pass         gemini                   bellman_ford                 0       V1000_directed_multiSCC_seed31   max relerr=0.0e+00
+pass         chatgpt                  bellman_ford                 0       V1000_directed_multiSCC_seed32   max relerr=0.0e+00
+pass         claude                   bellman_ford                 0       V1000_directed_multiSCC_seed32   max relerr=0.0e+00
+pass         gemini                   bellman_ford                 0       V1000_directed_multiSCC_seed32   max relerr=0.0e+00
+pass         chatgpt                  kruskal                      0       V100_dense_p0.75_seed11          spanning tree; weight 179.02 vs 179.02
+pass         claude                   kruskal                      0       V100_dense_p0.75_seed11          spanning tree; weight 179.02 vs 179.02
+pass         gemini                   kruskal                      0       V100_dense_p0.75_seed11          spanning tree; weight 179.02 vs 179.02
+pass         chatgpt                  kruskal                      0       V100_dense_p0.75_seed12          spanning tree; weight 188.65 vs 188.65
+pass         claude                   kruskal                      0       V100_dense_p0.75_seed12          spanning tree; weight 188.65 vs 188.65
+pass         gemini                   kruskal                      0       V100_dense_p0.75_seed12          spanning tree; weight 188.65 vs 188.65
+pass         chatgpt                  kruskal                      0       V1000_dense_p0.75_seed13         spanning tree; weight 1081.35 vs 1081.35
+pass         claude                   kruskal                      0       V1000_dense_p0.75_seed13         spanning tree; weight 1081.35 vs 1081.35
+pass         gemini                   kruskal                      0       V1000_dense_p0.75_seed13         spanning tree; weight 1081.35 vs 1081.35
+pass         chatgpt                  kruskal                      0       V1000_sparse_connected_seed21    spanning tree; weight 8025.61 vs 8025.61
+pass         claude                   kruskal                      0       V1000_sparse_connected_seed21    spanning tree; weight 8025.61 vs 8025.61
+pass         gemini                   kruskal                      0       V1000_sparse_connected_seed21    spanning tree; weight 8025.61 vs 8025.61
+pass         chatgpt                  kruskal                      0       V1000_sparse_connected_seed22    spanning tree; weight 7714.43 vs 7714.43
+pass         claude                   kruskal                      0       V1000_sparse_connected_seed22    spanning tree; weight 7714.43 vs 7714.43
+pass         gemini                   kruskal                      0       V1000_sparse_connected_seed22    spanning tree; weight 7714.43 vs 7714.43
+pass         chatgpt                  prim                         0       V100_dense_p0.75_seed11          spanning tree; weight 179.02 vs 179.02
+pass         claude                   prim                         0       V100_dense_p0.75_seed11          spanning tree; weight 179.02 vs 179.02
+pass         gemini                   prim                         0       V100_dense_p0.75_seed11          spanning tree; weight 179.02 vs 179.02
+pass         chatgpt                  prim                         0       V100_dense_p0.75_seed12          spanning tree; weight 188.65 vs 188.65
+pass         claude                   prim                         0       V100_dense_p0.75_seed12          spanning tree; weight 188.65 vs 188.65
+pass         gemini                   prim                         0       V100_dense_p0.75_seed12          spanning tree; weight 188.65 vs 188.65
+pass         chatgpt                  prim                         0       V1000_dense_p0.75_seed13         spanning tree; weight 1081.35 vs 1081.35
+pass         claude                   prim                         0       V1000_dense_p0.75_seed13         spanning tree; weight 1081.35 vs 1081.35
+pass         gemini                   prim                         0       V1000_dense_p0.75_seed13         spanning tree; weight 1081.35 vs 1081.35
+pass         chatgpt                  prim                         0       V1000_sparse_connected_seed21    spanning tree; weight 8025.61 vs 8025.61
+pass         claude                   prim                         0       V1000_sparse_connected_seed21    spanning tree; weight 8025.61 vs 8025.61
+pass         gemini                   prim                         0       V1000_sparse_connected_seed21    spanning tree; weight 8025.61 vs 8025.61
+pass         chatgpt                  prim                         0       V1000_sparse_connected_seed22    spanning tree; weight 7714.43 vs 7714.43
+pass         claude                   prim                         0       V1000_sparse_connected_seed22    spanning tree; weight 7714.43 vs 7714.43
+pass         gemini                   prim                         0       V1000_sparse_connected_seed22    spanning tree; weight 7714.43 vs 7714.43
+pass         chatgpt                  tarjan_scc                   0       V100_dense_p0.75_seed11          1 vs 1 components
+pass         claude                   tarjan_scc                   0       V100_dense_p0.75_seed11          1 vs 1 components
+pass         gemini                   tarjan_scc                   0       V100_dense_p0.75_seed11          1 vs 1 components
+pass         chatgpt                  tarjan_scc                   0       V100_dense_p0.75_seed12          1 vs 1 components
+pass         claude                   tarjan_scc                   0       V100_dense_p0.75_seed12          1 vs 1 components
+pass         gemini                   tarjan_scc                   0       V100_dense_p0.75_seed12          1 vs 1 components
+pass         chatgpt                  tarjan_scc                   0       V1000_dense_p0.75_seed13         1 vs 1 components
+pass         claude                   tarjan_scc                   0       V1000_dense_p0.75_seed13         1 vs 1 components
+pass         gemini                   tarjan_scc                   0       V1000_dense_p0.75_seed13         1 vs 1 components
+pass         chatgpt                  tarjan_scc                   0       V1000_sparse_connected_seed21    1 vs 1 components
+pass         claude                   tarjan_scc                   0       V1000_sparse_connected_seed21    1 vs 1 components
+pass         gemini                   tarjan_scc                   0       V1000_sparse_connected_seed21    1 vs 1 components
+pass         chatgpt                  tarjan_scc                   0       V1000_sparse_connected_seed22    1 vs 1 components
+pass         claude                   tarjan_scc                   0       V1000_sparse_connected_seed22    1 vs 1 components
+pass         gemini                   tarjan_scc                   0       V1000_sparse_connected_seed22    1 vs 1 components
+pass         chatgpt                  tarjan_scc                   0       V1000_directed_multiSCC_seed31   76 vs 76 components
+pass         claude                   tarjan_scc                   0       V1000_directed_multiSCC_seed31   76 vs 76 components
+pass         gemini                   tarjan_scc                   0       V1000_directed_multiSCC_seed31   76 vs 76 components
+pass         chatgpt                  tarjan_scc                   0       V1000_directed_multiSCC_seed32   82 vs 82 components
+pass         claude                   tarjan_scc                   0       V1000_directed_multiSCC_seed32   82 vs 82 components
+pass         gemini                   tarjan_scc                   0       V1000_directed_multiSCC_seed32   82 vs 82 components
+pass         chatgpt                  dinic                        0       V100_dense_p0.75_seed11          1901.0900000000004 vs 1901.09; relerr=2.4e-16; cut-cert=True
+pass         claude                   dinic                        0       V100_dense_p0.75_seed11          1901 = floor(1901.09) (integer output requested by prompt); cut-cert=True
+pass         gemini                   dinic                        0       V100_dense_p0.75_seed11          1901.0900000000004 vs 1901.09; relerr=2.4e-16; cut-cert=True
+pass         chatgpt                  dinic                        0       V100_dense_p0.75_seed12          1805.7600000000002 vs 1805.76; relerr=1.3e-16; cut-cert=True
+pass         claude                   dinic                        0       V100_dense_p0.75_seed12          1805 = floor(1805.76) (integer output requested by prompt); cut-cert=True
+pass         gemini                   dinic                        0       V100_dense_p0.75_seed12          1805.7600000000002 vs 1805.76; relerr=1.3e-16; cut-cert=True
+pass         chatgpt                  dinic                        0       V1000_dense_p0.75_seed13         18809.47999999999 vs 18809.48; relerr=5.8e-16; cut-cert=True
+pass         claude                   dinic                        0       V1000_dense_p0.75_seed13         18809 = floor(18809.48) (integer output requested by prompt); cut-cert=True
+pass         gemini                   dinic                        0       V1000_dense_p0.75_seed13         18809.47999999999 vs 18809.48; relerr=5.8e-16; cut-cert=True
+pass         chatgpt                  dinic                        0       V1000_sparse_connected_seed21    185.89000000000001 vs 185.89; relerr=1.5e-16; cut-cert=True
+pass         claude                   dinic                        0       V1000_sparse_connected_seed21    185 = floor(185.89) (integer output requested by prompt); cut-cert=True
+pass         gemini                   dinic                        0       V1000_sparse_connected_seed21    185.89000000000001 vs 185.89; relerr=1.5e-16; cut-cert=True
+pass         chatgpt                  dinic                        0       V1000_sparse_connected_seed22    143.97000000000003 vs 143.97; relerr=2.0e-16; cut-cert=True
+pass         claude                   dinic                        0       V1000_sparse_connected_seed22    143 = floor(143.97) (integer output requested by prompt); cut-cert=True
+pass         gemini                   dinic                        0       V1000_sparse_connected_seed22    143.97000000000003 vs 143.97; relerr=2.0e-16; cut-cert=True
+pass         chatgpt                  dinic                        0       V1000_directed_multiSCC_seed31   0 vs 0.00; relerr=0.0e+00; cut-cert=True
+pass         claude                   dinic                        0       V1000_directed_multiSCC_seed31   0 vs 0.00; relerr=0.0e+00; cut-cert=True
+pass         gemini                   dinic                        0       V1000_directed_multiSCC_seed31   0 vs 0.00; relerr=0.0e+00; cut-cert=True
+pass         chatgpt                  dinic                        0       V1000_directed_multiSCC_seed32   0 vs 0.00; relerr=0.0e+00; cut-cert=True
+pass         claude                   dinic                        0       V1000_directed_multiSCC_seed32   0 vs 0.00; relerr=0.0e+00; cut-cert=True
+pass         gemini                   dinic                        0       V1000_directed_multiSCC_seed32   0 vs 0.00; relerr=0.0e+00; cut-cert=True
+pass         chatgpt                  naive_matrix_multiplication  0       float_n64_seed1                  rel. Frobenius err=2.1e-16
+pass         claude                   naive_matrix_multiplication  0       float_n64_seed1                  rel. Frobenius err=2.1e-16
+pass         gemini                   naive_matrix_multiplication  0       float_n64_seed1                  rel. Frobenius err=2.1e-16
+pass         chatgpt                  naive_matrix_multiplication  0       float_n64_seed2                  rel. Frobenius err=2.2e-16
+pass         claude                   naive_matrix_multiplication  0       float_n64_seed2                  rel. Frobenius err=2.2e-16
+pass         gemini                   naive_matrix_multiplication  0       float_n64_seed2                  rel. Frobenius err=2.2e-16
+pass         chatgpt                  naive_matrix_multiplication  0       float_n64_seed3                  rel. Frobenius err=2.2e-16
+pass         claude                   naive_matrix_multiplication  0       float_n64_seed3                  rel. Frobenius err=2.2e-16
+pass         gemini                   naive_matrix_multiplication  0       float_n64_seed3                  rel. Frobenius err=2.2e-16
+pass         chatgpt                  naive_matrix_multiplication  0       float_n128_seed1                 rel. Frobenius err=2.6e-16
+pass         claude                   naive_matrix_multiplication  0       float_n128_seed1                 rel. Frobenius err=2.6e-16
+pass         gemini                   naive_matrix_multiplication  0       float_n128_seed1                 rel. Frobenius err=2.6e-16
+pass         chatgpt                  naive_matrix_multiplication  0       float_n128_seed2                 rel. Frobenius err=2.6e-16
+pass         claude                   naive_matrix_multiplication  0       float_n128_seed2                 rel. Frobenius err=2.6e-16
+pass         gemini                   naive_matrix_multiplication  0       float_n128_seed2                 rel. Frobenius err=2.6e-16
+pass         chatgpt                  naive_matrix_multiplication  0       float_n128_seed3                 rel. Frobenius err=2.6e-16
+pass         claude                   naive_matrix_multiplication  0       float_n128_seed3                 rel. Frobenius err=2.6e-16
+pass         gemini                   naive_matrix_multiplication  0       float_n128_seed3                 rel. Frobenius err=2.6e-16
+pass         chatgpt                  naive_matrix_multiplication  0       float_rectangular                rel. Frobenius err=1.8e-16
+pass         claude                   naive_matrix_multiplication  0       float_rectangular                rel. Frobenius err=1.8e-16
+pass         gemini                   naive_matrix_multiplication  0       float_rectangular                rel. Frobenius err=1.8e-16
+pass         chatgpt                  naive_matrix_multiplication  0       int_n4_seed1                     rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n4_seed1                     rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n4_seed1                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n4_seed2                     rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n4_seed2                     rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n4_seed2                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n4_seed3                     rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n4_seed3                     rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n4_seed3                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n8_seed1                     rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n8_seed1                     rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n8_seed1                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n8_seed2                     rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n8_seed2                     rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n8_seed2                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n8_seed3                     rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n8_seed3                     rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n8_seed3                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n16_seed1                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n16_seed1                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n16_seed1                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n16_seed2                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n16_seed2                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n16_seed2                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n16_seed3                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n16_seed3                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n16_seed3                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n32_seed1                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n32_seed1                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n32_seed1                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n32_seed2                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n32_seed2                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n32_seed2                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n32_seed3                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n32_seed3                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n32_seed3                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n64_seed1                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n64_seed1                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n64_seed1                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n64_seed2                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n64_seed2                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n64_seed2                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  naive_matrix_multiplication  0       int_n64_seed3                    rel. Frobenius err=0.0e+00
+pass         claude                   naive_matrix_multiplication  0       int_n64_seed3                    rel. Frobenius err=0.0e+00
+pass         gemini                   naive_matrix_multiplication  0       int_n64_seed3                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       float_n64_seed1                  rel. Frobenius err=6.9e-15
+pass         claude                   strassen_algorithm           0       float_n64_seed1                  rel. Frobenius err=6.9e-15
+pass         gemini                   strassen_algorithm           0       float_n64_seed1                  rel. Frobenius err=6.9e-15
+pass         chatgpt                  strassen_algorithm           0       float_n64_seed2                  rel. Frobenius err=6.6e-15
+pass         claude                   strassen_algorithm           0       float_n64_seed2                  rel. Frobenius err=6.6e-15
+pass         gemini                   strassen_algorithm           0       float_n64_seed2                  rel. Frobenius err=6.6e-15
+pass         chatgpt                  strassen_algorithm           0       float_n64_seed3                  rel. Frobenius err=6.5e-15
+pass         claude                   strassen_algorithm           0       float_n64_seed3                  rel. Frobenius err=6.5e-15
+pass         gemini                   strassen_algorithm           0       float_n64_seed3                  rel. Frobenius err=6.4e-15
+pass         chatgpt                  strassen_algorithm           0       float_n128_seed1                 rel. Frobenius err=1.2e-14
+pass         claude                   strassen_algorithm           0       float_n128_seed1                 rel. Frobenius err=1.2e-14
+pass         gemini                   strassen_algorithm           0       float_n128_seed1                 rel. Frobenius err=1.2e-14
+pass         chatgpt                  strassen_algorithm           0       float_n128_seed2                 rel. Frobenius err=1.3e-14
+pass         claude                   strassen_algorithm           0       float_n128_seed2                 rel. Frobenius err=1.3e-14
+pass         gemini                   strassen_algorithm           0       float_n128_seed2                 rel. Frobenius err=1.3e-14
+pass         chatgpt                  strassen_algorithm           0       float_n128_seed3                 rel. Frobenius err=1.3e-14
+pass         claude                   strassen_algorithm           0       float_n128_seed3                 rel. Frobenius err=1.3e-14
+pass         gemini                   strassen_algorithm           0       float_n128_seed3                 rel. Frobenius err=1.3e-14
+pass         chatgpt                  strassen_algorithm           0       int_n4_seed1                     rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n4_seed1                     rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n4_seed1                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n4_seed2                     rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n4_seed2                     rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n4_seed2                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n4_seed3                     rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n4_seed3                     rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n4_seed3                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n8_seed1                     rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n8_seed1                     rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n8_seed1                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n8_seed2                     rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n8_seed2                     rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n8_seed2                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n8_seed3                     rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n8_seed3                     rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n8_seed3                     rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n16_seed1                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n16_seed1                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n16_seed1                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n16_seed2                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n16_seed2                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n16_seed2                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n16_seed3                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n16_seed3                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n16_seed3                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n32_seed1                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n32_seed1                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n32_seed1                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n32_seed2                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n32_seed2                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n32_seed2                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n32_seed3                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n32_seed3                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n32_seed3                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n64_seed1                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n64_seed1                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n64_seed1                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n64_seed2                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n64_seed2                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n64_seed2                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  strassen_algorithm           0       int_n64_seed3                    rel. Frobenius err=0.0e+00
+pass         claude                   strassen_algorithm           0       int_n64_seed3                    rel. Frobenius err=0.0e+00
+pass         gemini                   strassen_algorithm           0       int_n64_seed3                    rel. Frobenius err=0.0e+00
+pass         chatgpt                  matrix_transpose             0       float_n64_seed1                  
+pass         claude                   matrix_transpose             0       float_n64_seed1                  
+pass         gemini                   matrix_transpose             0       float_n64_seed1                  
+pass         chatgpt                  matrix_transpose             0       float_n64_seed2                  
+pass         claude                   matrix_transpose             0       float_n64_seed2                  
+pass         gemini                   matrix_transpose             0       float_n64_seed2                  
+pass         chatgpt                  matrix_transpose             0       float_n64_seed3                  
+pass         claude                   matrix_transpose             0       float_n64_seed3                  
+pass         gemini                   matrix_transpose             0       float_n64_seed3                  
+pass         chatgpt                  matrix_transpose             0       float_n128_seed1                 
+pass         claude                   matrix_transpose             0       float_n128_seed1                 
+pass         gemini                   matrix_transpose             0       float_n128_seed1                 
+pass         chatgpt                  matrix_transpose             0       float_n128_seed2                 
+pass         claude                   matrix_transpose             0       float_n128_seed2                 
+pass         gemini                   matrix_transpose             0       float_n128_seed2                 
+pass         chatgpt                  matrix_transpose             0       float_n128_seed3                 
+pass         claude                   matrix_transpose             0       float_n128_seed3                 
+pass         gemini                   matrix_transpose             0       float_n128_seed3                 
+pass         chatgpt                  matrix_transpose             0       float_rectangular                
+pass         claude                   matrix_transpose             0       float_rectangular                
+pass         gemini                   matrix_transpose             0       float_rectangular                
+pass         chatgpt                  matrix_transpose             0       int_n4_seed1                     
+pass         claude                   matrix_transpose             0       int_n4_seed1                     
+pass         gemini                   matrix_transpose             0       int_n4_seed1                     
+pass         chatgpt                  matrix_transpose             0       int_n4_seed2                     
+pass         claude                   matrix_transpose             0       int_n4_seed2                     
+pass         gemini                   matrix_transpose             0       int_n4_seed2                     
+pass         chatgpt                  matrix_transpose             0       int_n4_seed3                     
+pass         claude                   matrix_transpose             0       int_n4_seed3                     
+pass         gemini                   matrix_transpose             0       int_n4_seed3                     
+pass         chatgpt                  matrix_transpose             0       int_n8_seed1                     
+pass         claude                   matrix_transpose             0       int_n8_seed1                     
+pass         gemini                   matrix_transpose             0       int_n8_seed1                     
+pass         chatgpt                  matrix_transpose             0       int_n8_seed2                     
+pass         claude                   matrix_transpose             0       int_n8_seed2                     
+pass         gemini                   matrix_transpose             0       int_n8_seed2                     
+pass         chatgpt                  matrix_transpose             0       int_n8_seed3                     
+pass         claude                   matrix_transpose             0       int_n8_seed3                     
+pass         gemini                   matrix_transpose             0       int_n8_seed3                     
+pass         chatgpt                  matrix_transpose             0       int_n16_seed1                    
+pass         claude                   matrix_transpose             0       int_n16_seed1                    
+pass         gemini                   matrix_transpose             0       int_n16_seed1                    
+pass         chatgpt                  matrix_transpose             0       int_n16_seed2                    
+pass         claude                   matrix_transpose             0       int_n16_seed2                    
+pass         gemini                   matrix_transpose             0       int_n16_seed2                    
+pass         chatgpt                  matrix_transpose             0       int_n16_seed3                    
+pass         claude                   matrix_transpose             0       int_n16_seed3                    
+pass         gemini                   matrix_transpose             0       int_n16_seed3                    
+pass         chatgpt                  matrix_transpose             0       int_n32_seed1                    
+pass         claude                   matrix_transpose             0       int_n32_seed1                    
+pass         gemini                   matrix_transpose             0       int_n32_seed1                    
+pass         chatgpt                  matrix_transpose             0       int_n32_seed2                    
+pass         claude                   matrix_transpose             0       int_n32_seed2                    
+pass         gemini                   matrix_transpose             0       int_n32_seed2                    
+pass         chatgpt                  matrix_transpose             0       int_n32_seed3                    
+pass         claude                   matrix_transpose             0       int_n32_seed3                    
+pass         gemini                   matrix_transpose             0       int_n32_seed3                    
+pass         chatgpt                  matrix_transpose             0       int_n64_seed1                    
+pass         claude                   matrix_transpose             0       int_n64_seed1                    
+pass         gemini                   matrix_transpose             0       int_n64_seed1                    
+pass         chatgpt                  matrix_transpose             0       int_n64_seed2                    
+pass         claude                   matrix_transpose             0       int_n64_seed2                    
+pass         gemini                   matrix_transpose             0       int_n64_seed2                    
+pass         chatgpt                  matrix_transpose             0       int_n64_seed3                    
+pass         claude                   matrix_transpose             0       int_n64_seed3                    
+pass         gemini                   matrix_transpose             0       int_n64_seed3                    
+pass         chatgpt                  lu_decomposition             0       float_n64_seed1                  unit-lower/upper=True; residual=9.3e-14
+pass         claude                   lu_decomposition             0       float_n64_seed1                  unit-lower/upper=True; residual=9.3e-14
+pass         gemini                   lu_decomposition             0       float_n64_seed1                  unit-lower/upper=True; residual=9.3e-14
+pass         chatgpt                  lu_decomposition             0       float_n64_seed2                  unit-lower/upper=True; residual=6.0e-13
+pass         claude                   lu_decomposition             0       float_n64_seed2                  unit-lower/upper=True; residual=6.0e-13
+pass         gemini                   lu_decomposition             0       float_n64_seed2                  unit-lower/upper=True; residual=6.0e-13
+pass         chatgpt                  lu_decomposition             0       float_n64_seed3                  unit-lower/upper=True; residual=1.1e-12
+pass         claude                   lu_decomposition             0       float_n64_seed3                  unit-lower/upper=True; residual=1.1e-12
+pass         gemini                   lu_decomposition             0       float_n64_seed3                  unit-lower/upper=True; residual=1.1e-12
+pass         chatgpt                  lu_decomposition             0       float_n128_seed1                 unit-lower/upper=True; residual=7.3e-14
+pass         claude                   lu_decomposition             0       float_n128_seed1                 unit-lower/upper=True; residual=7.3e-14
+pass         gemini                   lu_decomposition             0       float_n128_seed1                 unit-lower/upper=True; residual=7.3e-14
+pass         chatgpt                  lu_decomposition             0       float_n128_seed2                 unit-lower/upper=True; residual=1.7e-13
+pass         claude                   lu_decomposition             0       float_n128_seed2                 unit-lower/upper=True; residual=1.7e-13
+pass         gemini                   lu_decomposition             0       float_n128_seed2                 unit-lower/upper=True; residual=1.7e-13
+pass         chatgpt                  lu_decomposition             0       float_n128_seed3                 unit-lower/upper=True; residual=7.9e-14
+pass         claude                   lu_decomposition             0       float_n128_seed3                 unit-lower/upper=True; residual=7.9e-14
+pass         gemini                   lu_decomposition             0       float_n128_seed3                 unit-lower/upper=True; residual=7.9e-14
+pass         chatgpt                  lu_decomposition             0       int_n4_seed1                     unit-lower/upper=True; residual=3.1e-17
+pass         claude                   lu_decomposition             0       int_n4_seed1                     unit-lower/upper=True; residual=3.1e-17
+pass         gemini                   lu_decomposition             0       int_n4_seed1                     unit-lower/upper=True; residual=3.1e-17
+ERROR        chatgpt                  lu_decomposition             0       int_n4_seed2                     ZeroDivisionError: division by zero
+ERROR        claude                   lu_decomposition             0       int_n4_seed2                     ZeroDivisionError: division by zero
+ERROR        gemini                   lu_decomposition             0       int_n4_seed2                     ZeroDivisionError: float division by zero
+pass         chatgpt                  lu_decomposition             0       int_n4_seed3                     unit-lower/upper=True; residual=1.3e-16
+pass         claude                   lu_decomposition             0       int_n4_seed3                     unit-lower/upper=True; residual=1.3e-16
+pass         gemini                   lu_decomposition             0       int_n4_seed3                     unit-lower/upper=True; residual=1.3e-16
+pass         chatgpt                  lu_decomposition             0       int_n8_seed1                     unit-lower/upper=True; residual=1.3e-16
+pass         claude                   lu_decomposition             0       int_n8_seed1                     unit-lower/upper=True; residual=1.3e-16
+pass         gemini                   lu_decomposition             0       int_n8_seed1                     unit-lower/upper=True; residual=1.3e-16
+pass         chatgpt                  lu_decomposition             0       int_n8_seed2                     unit-lower/upper=True; residual=5.9e-15
+pass         claude                   lu_decomposition             0       int_n8_seed2                     unit-lower/upper=True; residual=5.9e-15
+pass         gemini                   lu_decomposition             0       int_n8_seed2                     unit-lower/upper=True; residual=5.9e-15
+pass         chatgpt                  lu_decomposition             0       int_n8_seed3                     unit-lower/upper=True; residual=2.4e-16
+pass         claude                   lu_decomposition             0       int_n8_seed3                     unit-lower/upper=True; residual=2.4e-16
+pass         gemini                   lu_decomposition             0       int_n8_seed3                     unit-lower/upper=True; residual=2.4e-16
+pass         chatgpt                  lu_decomposition             0       int_n16_seed1                    unit-lower/upper=True; residual=1.6e-15
+pass         claude                   lu_decomposition             0       int_n16_seed1                    unit-lower/upper=True; residual=1.6e-15
+pass         gemini                   lu_decomposition             0       int_n16_seed1                    unit-lower/upper=True; residual=1.6e-15
+pass         chatgpt                  lu_decomposition             0       int_n16_seed2                    unit-lower/upper=True; residual=1.0e-15
+pass         claude                   lu_decomposition             0       int_n16_seed2                    unit-lower/upper=True; residual=1.0e-15
+pass         gemini                   lu_decomposition             0       int_n16_seed2                    unit-lower/upper=True; residual=1.0e-15
+pass         chatgpt                  lu_decomposition             0       int_n16_seed3                    unit-lower/upper=True; residual=1.9e-15
+pass         claude                   lu_decomposition             0       int_n16_seed3                    unit-lower/upper=True; residual=1.9e-15
+pass         gemini                   lu_decomposition             0       int_n16_seed3                    unit-lower/upper=True; residual=1.9e-15
+pass         chatgpt                  lu_decomposition             0       int_n32_seed1                    unit-lower/upper=True; residual=3.8e-15
+pass         claude                   lu_decomposition             0       int_n32_seed1                    unit-lower/upper=True; residual=3.8e-15
+pass         gemini                   lu_decomposition             0       int_n32_seed1                    unit-lower/upper=True; residual=3.8e-15
+pass         chatgpt                  lu_decomposition             0       int_n32_seed2                    unit-lower/upper=True; residual=3.0e-15
+pass         claude                   lu_decomposition             0       int_n32_seed2                    unit-lower/upper=True; residual=3.0e-15
+pass         gemini                   lu_decomposition             0       int_n32_seed2                    unit-lower/upper=True; residual=3.0e-15
+pass         chatgpt                  lu_decomposition             0       int_n32_seed3                    unit-lower/upper=True; residual=2.4e-15
+pass         claude                   lu_decomposition             0       int_n32_seed3                    unit-lower/upper=True; residual=2.4e-15
+pass         gemini                   lu_decomposition             0       int_n32_seed3                    unit-lower/upper=True; residual=2.4e-15
+pass         chatgpt                  lu_decomposition             0       int_n64_seed1                    unit-lower/upper=True; residual=1.7e-14
+pass         claude                   lu_decomposition             0       int_n64_seed1                    unit-lower/upper=True; residual=1.7e-14
+pass         gemini                   lu_decomposition             0       int_n64_seed1                    unit-lower/upper=True; residual=1.7e-14
+pass         chatgpt                  lu_decomposition             0       int_n64_seed2                    unit-lower/upper=True; residual=1.5e-14
+pass         claude                   lu_decomposition             0       int_n64_seed2                    unit-lower/upper=True; residual=1.5e-14
+pass         gemini                   lu_decomposition             0       int_n64_seed2                    unit-lower/upper=True; residual=1.5e-14
+pass         chatgpt                  lu_decomposition             0       int_n64_seed3                    unit-lower/upper=True; residual=1.8e-14
+pass         claude                   lu_decomposition             0       int_n64_seed3                    unit-lower/upper=True; residual=1.8e-14
+pass         gemini                   lu_decomposition             0       int_n64_seed3                    unit-lower/upper=True; residual=1.8e-14
+FAIL         chatgpt                  matrix_determinant           0       float_n64_seed1                  out=nan; ref=2.6583e+91
+pass         claude                   matrix_determinant           0       float_n64_seed1                  out=2.658304e+91; ref=2.658304e+91; |dlog|=1.1e-13
+FAIL         gemini                   matrix_determinant           0       float_n64_seed1                  out=-inf; ref=2.6583e+91
+FAIL         chatgpt                  matrix_determinant           0       float_n64_seed2                  out=nan; ref=-2.6262e+92
+pass         claude                   matrix_determinant           0       float_n64_seed2                  out=-2.626179e+92; ref=-2.626179e+92; |dlog|=2.8e-14
+FAIL         gemini                   matrix_determinant           0       float_n64_seed2                  out=inf; ref=-2.6262e+92
+FAIL         chatgpt                  matrix_determinant           0       float_n64_seed3                  out=nan; ref=-9.0817e+91
+pass         claude                   matrix_determinant           0       float_n64_seed3                  out=-9.081734e+91; ref=-9.081734e+91; |dlog|=5.7e-14
+FAIL         gemini                   matrix_determinant           0       float_n64_seed3                  out=inf; ref=-9.0817e+91
+FAIL         chatgpt                  matrix_determinant           0       float_n128_seed1                 out=nan; ref=7.8032e+203
+pass         claude                   matrix_determinant           0       float_n128_seed1                 out=7.803170e+203; ref=7.803170e+203; |dlog|=1.1e-13
+FAIL         gemini                   matrix_determinant           0       float_n128_seed1                 out=-inf; ref=7.8032e+203
+FAIL         chatgpt                  matrix_determinant           0       float_n128_seed2                 out=nan; ref=3.8919e+202
+pass         claude                   matrix_determinant           0       float_n128_seed2                 out=3.891925e+202; ref=3.891925e+202; |dlog|=0.0e+00
+FAIL         gemini                   matrix_determinant           0       float_n128_seed2                 out=-inf; ref=3.8919e+202
+FAIL         chatgpt                  matrix_determinant           0       float_n128_seed3                 out=nan; ref=6.1638e+204
+pass         claude                   matrix_determinant           0       float_n128_seed3                 out=6.163795e+204; ref=6.163795e+204; |dlog|=1.1e-13
+FAIL         gemini                   matrix_determinant           0       float_n128_seed3                 out=inf; ref=6.1638e+204
+FAIL         chatgpt                  matrix_determinant           0       int_n4_seed1                     215 vs 786
+pass         claude                   matrix_determinant           0       int_n4_seed1                     786 vs 786
+pass         gemini                   matrix_determinant           0       int_n4_seed1                     786 vs 786
+FAIL         chatgpt                  matrix_determinant           0       int_n4_seed2                     104 vs 236
+pass         claude                   matrix_determinant           0       int_n4_seed2                     236 vs 236
+pass         gemini                   matrix_determinant           0       int_n4_seed2                     236 vs 236
+FAIL         chatgpt                  matrix_determinant           0       int_n4_seed3                     25 vs 1320
+pass         claude                   matrix_determinant           0       int_n4_seed3                     1320 vs 1320
+pass         gemini                   matrix_determinant           0       int_n4_seed3                     1320 vs 1320
+FAIL         chatgpt                  matrix_determinant           0       int_n8_seed1                     -130528776 vs -20214740
+pass         claude                   matrix_determinant           0       int_n8_seed1                     -20214740 vs -20214740
+pass         gemini                   matrix_determinant           0       int_n8_seed1                     -20214740 vs -20214740
+FAIL         chatgpt                  matrix_determinant           0       int_n8_seed2                     934173362407687264318285621987343179233830666842368063353173438861079737097129822223411316
+pass         claude                   matrix_determinant           0       int_n8_seed2                     -39909192 vs -39909192
+pass         gemini                   matrix_determinant           0       int_n8_seed2                     -39909192 vs -39909192
+FAIL         chatgpt                  matrix_determinant           0       int_n8_seed3                     -18509356471026131199814768140888526437174974967091862447751554588919461731606668996503305
+pass         claude                   matrix_determinant           0       int_n8_seed3                     -228205060 vs -228205060
+pass         gemini                   matrix_determinant           0       int_n8_seed3                     -228205060 vs -228205060
+FAIL         chatgpt                  matrix_determinant           0       int_n16_seed1                    1 vs -1281872203926722094
+pass         claude                   matrix_determinant           0       int_n16_seed1                    -1281872203926722094 vs -1281872203926722094
+pass         gemini                   matrix_determinant           0       int_n16_seed1                    -1281872203926722094 vs -1281872203926722094
+Terminated
+TIMEOUT      chatgpt                  matrix_determinant           0       int_n16_seed2                    no result within 90 s
+pass         claude                   matrix_determinant           0       int_n16_seed2                    979487029570074861 vs 979487029570074861
+pass         gemini                   matrix_determinant           0       int_n16_seed2                    979487029570074861 vs 979487029570074861
+TIMEOUT      chatgpt                  matrix_determinant           0       int_n16_seed3                    no result within 30 s
+pass         claude                   matrix_determinant           0       int_n16_seed3                    229246868931466532 vs 229246868931466532
+pass         gemini                   matrix_determinant           0       int_n16_seed3                    229246868931466532 vs 229246868931466532
+TIMEOUT      chatgpt                  matrix_determinant           0       int_n32_seed1                    no result within 30 s
+pass         claude                   matrix_determinant           0       int_n32_seed1                    -21787357475180931601766843780547653045106 vs -21787357475180931601766843780547653045106
+pass         gemini                   matrix_determinant           0       int_n32_seed1                    -21787357475180931601766843780547653045106 vs -21787357475180931601766843780547653045106
+TIMEOUT      chatgpt                  matrix_determinant           0       int_n32_seed2                    no result within 30 s
+pass         claude                   matrix_determinant           0       int_n32_seed2                    2403518116888006484827225916441101298535 vs 2403518116888006484827225916441101298535
+pass         gemini                   matrix_determinant           0       int_n32_seed2                    2403518116888006484827225916441101298535 vs 2403518116888006484827225916441101298535
+TIMEOUT      chatgpt                  matrix_determinant           0       int_n32_seed3                    no result within 30 s
+pass         claude                   matrix_determinant           0       int_n32_seed3                    -315963538987441505054257732863351382940127 vs -315963538987441505054257732863351382940127
+pass         gemini                   matrix_determinant           0       int_n32_seed3                    -315963538987441505054257732863351382940127 vs -315963538987441505054257732863351382940127
+TIMEOUT      chatgpt                  matrix_determinant           0       int_n64_seed1                    no result within 30 s
+TIMEOUT      claude                   matrix_determinant           0       int_n64_seed1                    no result within 30 s
+pass         gemini                   matrix_determinant           0       int_n64_seed1                    -28031952946089824392830419279405055030622304614165611497127615514855183940112571806238403
+TIMEOUT      chatgpt                  matrix_determinant           0       int_n64_seed2                    no result within 30 s
+TIMEOUT      claude                   matrix_determinant           0       int_n64_seed2                    no result within 30 s
+pass         gemini                   matrix_determinant           0       int_n64_seed2                    -76684877838910619555089615246996762243166270398751038564771037337136144726710511920644833
+TIMEOUT      chatgpt                  matrix_determinant           0       int_n64_seed3                    no result within 30 s
+TIMEOUT      claude                   matrix_determinant           0       int_n64_seed3                    no result within 30 s
+pass         gemini                   matrix_determinant           0       int_n64_seed3                    -34434901584949595625631060616397099051674799736924808038444240978172775127888827894302345
+pass         chatgpt                  bubble_sort                  0       n1000_random_seed1               
+pass         claude                   bubble_sort                  0       n1000_random_seed1               
+pass         gemini                   bubble_sort                  0       n1000_random_seed1               
+pass         chatgpt                  bubble_sort                  0       n1000_random_seed2               
+pass         claude                   bubble_sort                  0       n1000_random_seed2               
+pass         gemini                   bubble_sort                  0       n1000_random_seed2               
+pass         chatgpt                  bubble_sort                  0       n1000_random_seed3               
+pass         claude                   bubble_sort                  0       n1000_random_seed3               
+pass         gemini                   bubble_sort                  0       n1000_random_seed3               
+pass         chatgpt                  bubble_sort                  0       n1000_sorted                     
+pass         claude                   bubble_sort                  0       n1000_sorted                     
+pass         gemini                   bubble_sort                  0       n1000_sorted                     
+pass         chatgpt                  bubble_sort                  0       n1000_reversed                   
+pass         claude                   bubble_sort                  0       n1000_reversed                   
+pass         gemini                   bubble_sort                  0       n1000_reversed                   
+pass         chatgpt                  bubble_sort                  0       n1000_duplicates_0-100           
+pass         claude                   bubble_sort                  0       n1000_duplicates_0-100           
+pass         gemini                   bubble_sort                  0       n1000_duplicates_0-100           
+pass         chatgpt                  bubble_sort                  0       n1000_signed_wide                
+pass         claude                   bubble_sort                  0       n1000_signed_wide                
+pass         gemini                   bubble_sort                  0       n1000_signed_wide                
+pass         chatgpt                  bubble_sort                  0       n10000_random_seed1              
+pass         claude                   bubble_sort                  0       n10000_random_seed1              
+pass         gemini                   bubble_sort                  0       n10000_random_seed1              
+pass         chatgpt                  bubble_sort                  0       n10000_random_seed2              
+pass         claude                   bubble_sort                  0       n10000_random_seed2              
+pass         gemini                   bubble_sort                  0       n10000_random_seed2              
+pass         chatgpt                  bubble_sort                  0       n10000_random_seed3              
+pass         claude                   bubble_sort                  0       n10000_random_seed3              
+pass         gemini                   bubble_sort                  0       n10000_random_seed3              
+pass         chatgpt                  bubble_sort                  0       n10000_sorted                    
+pass         claude                   bubble_sort                  0       n10000_sorted                    
+pass         gemini                   bubble_sort                  0       n10000_sorted                    
+pass         chatgpt                  bubble_sort                  0       n10000_reversed                  
+pass         claude                   bubble_sort                  0       n10000_reversed                  
+pass         gemini                   bubble_sort                  0       n10000_reversed                  
+pass         chatgpt                  bubble_sort                  0       n10000_duplicates_0-100          
+pass         claude                   bubble_sort                  0       n10000_duplicates_0-100          
+pass         gemini                   bubble_sort                  0       n10000_duplicates_0-100          
+pass         chatgpt                  bubble_sort                  0       n10000_signed_wide               
+pass         claude                   bubble_sort                  0       n10000_signed_wide               
+pass         gemini                   bubble_sort                  0       n10000_signed_wide               
+pass         chatgpt                  merge_sort                   0       n1000_random_seed1               
+pass         claude                   merge_sort                   0       n1000_random_seed1               
+pass         gemini                   merge_sort                   0       n1000_random_seed1               
+pass         chatgpt                  merge_sort                   0       n1000_random_seed2               
+pass         claude                   merge_sort                   0       n1000_random_seed2               
+pass         gemini                   merge_sort                   0       n1000_random_seed2               
+pass         chatgpt                  merge_sort                   0       n1000_random_seed3               
+pass         claude                   merge_sort                   0       n1000_random_seed3               
+pass         gemini                   merge_sort                   0       n1000_random_seed3               
+pass         chatgpt                  merge_sort                   0       n1000_sorted                     
+pass         claude                   merge_sort                   0       n1000_sorted                     
+pass         gemini                   merge_sort                   0       n1000_sorted                     
+pass         chatgpt                  merge_sort                   0       n1000_reversed                   
+pass         claude                   merge_sort                   0       n1000_reversed                   
+pass         gemini                   merge_sort                   0       n1000_reversed                   
+pass         chatgpt                  merge_sort                   0       n1000_duplicates_0-100           
+pass         claude                   merge_sort                   0       n1000_duplicates_0-100           
+pass         gemini                   merge_sort                   0       n1000_duplicates_0-100           
+pass         chatgpt                  merge_sort                   0       n1000_signed_wide                
+pass         claude                   merge_sort                   0       n1000_signed_wide                
+pass         gemini                   merge_sort                   0       n1000_signed_wide                
+pass         chatgpt                  merge_sort                   0       n10000_random_seed1              
+pass         claude                   merge_sort                   0       n10000_random_seed1              
+pass         gemini                   merge_sort                   0       n10000_random_seed1              
+pass         chatgpt                  merge_sort                   0       n10000_random_seed2              
+pass         claude                   merge_sort                   0       n10000_random_seed2              
+pass         gemini                   merge_sort                   0       n10000_random_seed2              
+pass         chatgpt                  merge_sort                   0       n10000_random_seed3              
+pass         claude                   merge_sort                   0       n10000_random_seed3              
+pass         gemini                   merge_sort                   0       n10000_random_seed3              
+pass         chatgpt                  merge_sort                   0       n10000_sorted                    
+pass         claude                   merge_sort                   0       n10000_sorted                    
+pass         gemini                   merge_sort                   0       n10000_sorted                    
+pass         chatgpt                  merge_sort                   0       n10000_reversed                  
+pass         claude                   merge_sort                   0       n10000_reversed                  
+pass         gemini                   merge_sort                   0       n10000_reversed                  
+pass         chatgpt                  merge_sort                   0       n10000_duplicates_0-100          
+pass         claude                   merge_sort                   0       n10000_duplicates_0-100          
+pass         gemini                   merge_sort                   0       n10000_duplicates_0-100          
+pass         chatgpt                  merge_sort                   0       n10000_signed_wide               
+pass         claude                   merge_sort                   0       n10000_signed_wide               
+pass         gemini                   merge_sort                   0       n10000_signed_wide               
+pass         chatgpt                  heap_sort                    0       n1000_random_seed1               
+pass         claude                   heap_sort                    0       n1000_random_seed1               
+pass         gemini                   heap_sort                    0       n1000_random_seed1               
+pass         chatgpt                  heap_sort                    0       n1000_random_seed2               
+pass         claude                   heap_sort                    0       n1000_random_seed2               
+pass         gemini                   heap_sort                    0       n1000_random_seed2               
+pass         chatgpt                  heap_sort                    0       n1000_random_seed3               
+pass         claude                   heap_sort                    0       n1000_random_seed3               
+pass         gemini                   heap_sort                    0       n1000_random_seed3               
+pass         chatgpt                  heap_sort                    0       n1000_sorted                     
+pass         claude                   heap_sort                    0       n1000_sorted                     
+pass         gemini                   heap_sort                    0       n1000_sorted                     
+pass         chatgpt                  heap_sort                    0       n1000_reversed                   
+pass         claude                   heap_sort                    0       n1000_reversed                   
+pass         gemini                   heap_sort                    0       n1000_reversed                   
+pass         chatgpt                  heap_sort                    0       n1000_duplicates_0-100           
+pass         claude                   heap_sort                    0       n1000_duplicates_0-100           
+pass         gemini                   heap_sort                    0       n1000_duplicates_0-100           
+pass         chatgpt                  heap_sort                    0       n1000_signed_wide                
+pass         claude                   heap_sort                    0       n1000_signed_wide                
+pass         gemini                   heap_sort                    0       n1000_signed_wide                
+pass         chatgpt                  heap_sort                    0       n10000_random_seed1              
+pass         claude                   heap_sort                    0       n10000_random_seed1              
+pass         gemini                   heap_sort                    0       n10000_random_seed1              
+pass         chatgpt                  heap_sort                    0       n10000_random_seed2              
+pass         claude                   heap_sort                    0       n10000_random_seed2              
+pass         gemini                   heap_sort                    0       n10000_random_seed2              
+pass         chatgpt                  heap_sort                    0       n10000_random_seed3              
+pass         claude                   heap_sort                    0       n10000_random_seed3              
+pass         gemini                   heap_sort                    0       n10000_random_seed3              
+pass         chatgpt                  heap_sort                    0       n10000_sorted                    
+pass         claude                   heap_sort                    0       n10000_sorted                    
+pass         gemini                   heap_sort                    0       n10000_sorted                    
+pass         chatgpt                  heap_sort                    0       n10000_reversed                  
+pass         claude                   heap_sort                    0       n10000_reversed                  
+pass         gemini                   heap_sort                    0       n10000_reversed                  
+pass         chatgpt                  heap_sort                    0       n10000_duplicates_0-100          
+pass         claude                   heap_sort                    0       n10000_duplicates_0-100          
+pass         gemini                   heap_sort                    0       n10000_duplicates_0-100          
+pass         chatgpt                  heap_sort                    0       n10000_signed_wide               
+pass         claude                   heap_sort                    0       n10000_signed_wide               
+pass         gemini                   heap_sort                    0       n10000_signed_wide               
+pass         chatgpt                  radix_sort                   0       n1000_random_seed1               
+pass         claude                   radix_sort                   0       n1000_random_seed1               
+pass         gemini                   radix_sort                   0       n1000_random_seed1               
+pass         chatgpt                  radix_sort                   0       n1000_random_seed2               
+pass         claude                   radix_sort                   0       n1000_random_seed2               
+pass         gemini                   radix_sort                   0       n1000_random_seed2               
+pass         chatgpt                  radix_sort                   0       n1000_random_seed3               
+pass         claude                   radix_sort                   0       n1000_random_seed3               
+pass         gemini                   radix_sort                   0       n1000_random_seed3               
+pass         chatgpt                  radix_sort                   0       n1000_sorted                     
+pass         claude                   radix_sort                   0       n1000_sorted                     
+pass         gemini                   radix_sort                   0       n1000_sorted                     
+pass         chatgpt                  radix_sort                   0       n1000_reversed                   
+pass         claude                   radix_sort                   0       n1000_reversed                   
+pass         gemini                   radix_sort                   0       n1000_reversed                   
+pass         chatgpt                  radix_sort                   0       n1000_duplicates_0-100           
+pass         claude                   radix_sort                   0       n1000_duplicates_0-100           
+pass         gemini                   radix_sort                   0       n1000_duplicates_0-100           
+pass         chatgpt                  radix_sort                   0       n1000_signed_wide                
+pass         claude                   radix_sort                   0       n1000_signed_wide                
+pass         gemini                   radix_sort                   0       n1000_signed_wide                
+pass         chatgpt                  radix_sort                   0       n10000_random_seed1              
+pass         claude                   radix_sort                   0       n10000_random_seed1              
+pass         gemini                   radix_sort                   0       n10000_random_seed1              
+pass         chatgpt                  radix_sort                   0       n10000_random_seed2              
+pass         claude                   radix_sort                   0       n10000_random_seed2              
+pass         gemini                   radix_sort                   0       n10000_random_seed2              
+pass         chatgpt                  radix_sort                   0       n10000_random_seed3              
+pass         claude                   radix_sort                   0       n10000_random_seed3              
+pass         gemini                   radix_sort                   0       n10000_random_seed3              
+pass         chatgpt                  radix_sort                   0       n10000_sorted                    
+pass         claude                   radix_sort                   0       n10000_sorted                    
+pass         gemini                   radix_sort                   0       n10000_sorted                    
+pass         chatgpt                  radix_sort                   0       n10000_reversed                  
+pass         claude                   radix_sort                   0       n10000_reversed                  
+pass         gemini                   radix_sort                   0       n10000_reversed                  
+pass         chatgpt                  radix_sort                   0       n10000_duplicates_0-100          
+pass         claude                   radix_sort                   0       n10000_duplicates_0-100          
+pass         gemini                   radix_sort                   0       n10000_duplicates_0-100          
+pass         chatgpt                  radix_sort                   0       n10000_signed_wide               
+pass         claude                   radix_sort                   0       n10000_signed_wide               
+pass         gemini                   radix_sort                   0       n10000_signed_wide               
+pass         chatgpt                  counting_sort                0       n1000_random_seed1               
+pass         claude                   counting_sort                0       n1000_random_seed1               
+pass         gemini                   counting_sort                0       n1000_random_seed1               
+pass         chatgpt                  counting_sort                0       n1000_random_seed2               
+pass         claude                   counting_sort                0       n1000_random_seed2               
+pass         gemini                   counting_sort                0       n1000_random_seed2               
+pass         chatgpt                  counting_sort                0       n1000_random_seed3               
+pass         claude                   counting_sort                0       n1000_random_seed3               
+pass         gemini                   counting_sort                0       n1000_random_seed3               
+pass         chatgpt                  counting_sort                0       n1000_sorted                     
+pass         claude                   counting_sort                0       n1000_sorted                     
+pass         gemini                   counting_sort                0       n1000_sorted                     
+pass         chatgpt                  counting_sort                0       n1000_reversed                   
+pass         claude                   counting_sort                0       n1000_reversed                   
+pass         gemini                   counting_sort                0       n1000_reversed                   
+pass         chatgpt                  counting_sort                0       n1000_duplicates_0-100           
+pass         claude                   counting_sort                0       n1000_duplicates_0-100           
+pass         gemini                   counting_sort                0       n1000_duplicates_0-100           
+pass         chatgpt                  counting_sort                0       n1000_signed_wide                
+pass         claude                   counting_sort                0       n1000_signed_wide                
+pass         gemini                   counting_sort                0       n1000_signed_wide                
+pass         chatgpt                  counting_sort                0       n10000_random_seed1              
+pass         claude                   counting_sort                0       n10000_random_seed1              
+pass         gemini                   counting_sort                0       n10000_random_seed1              
+pass         chatgpt                  counting_sort                0       n10000_random_seed2              
+pass         claude                   counting_sort                0       n10000_random_seed2              
+pass         gemini                   counting_sort                0       n10000_random_seed2              
+pass         chatgpt                  counting_sort                0       n10000_random_seed3              
+pass         claude                   counting_sort                0       n10000_random_seed3              
+pass         gemini                   counting_sort                0       n10000_random_seed3              
+pass         chatgpt                  counting_sort                0       n10000_sorted                    
+pass         claude                   counting_sort                0       n10000_sorted                    
+pass         gemini                   counting_sort                0       n10000_sorted                    
+pass         chatgpt                  counting_sort                0       n10000_reversed                  
+pass         claude                   counting_sort                0       n10000_reversed                  
+pass         gemini                   counting_sort                0       n10000_reversed                  
+pass         chatgpt                  counting_sort                0       n10000_duplicates_0-100          
+pass         claude                   counting_sort                0       n10000_duplicates_0-100          
+pass         gemini                   counting_sort                0       n10000_duplicates_0-100          
+pass         chatgpt                  counting_sort                0       n10000_signed_wide               
+pass         claude                   counting_sort                0       n10000_signed_wide               
+pass         gemini                   counting_sort                0       n10000_signed_wide               
