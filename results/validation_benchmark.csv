@@ -185,3 +185,6 @@ gemini,counting_sort,100000,benchmark,pass,False,,equals sorted(),0.134
 chatgpt,bubble_sort,100000,benchmark,pass,False,,equals sorted(),327.925
 claude,bubble_sort,100000,benchmark,pass,False,,equals sorted(),320.453
 gemini,bubble_sort,100000,benchmark,pass,False,,equals sorted(),320.27
+chatgpt,strassen_algorithm,1024,benchmark,pass,False,rel. Frobenius err=1.0e-13,NumPy A@B,471.427
+claude,strassen_algorithm,1024,benchmark,pass,False,rel. Frobenius err=1.0e-13,NumPy A@B,458.641
+gemini,strassen_algorithm,1024,benchmark,pass,False,rel. Frobenius err=1.0e-13,NumPy A@B,428.582
