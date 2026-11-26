@@ -1,9 +1,0 @@
-llm,algorithm,size,input,status,mutated,detail,reference,runtime_s
-claude[first-generation],matrix_determinant,8,benchmark,FAIL,False,out=-inf; ref=-6.2236e+08,NumPy slogdet,0.0
-claude[first-generation],matrix_determinant,128,benchmark,TIMEOUT,,no result within 120 s,,
-chatgpt,matrix_determinant,128,benchmark[scaled],FAIL,False,out=nan; ref=-1.0000e+00,NumPy slogdet,0.09
-claude,matrix_determinant,128,benchmark[scaled],pass,False,out=-1.000000e+00; ref=-1.000000e+00; |dlog|=1.6e-14,NumPy slogdet,0.027
-gemini,matrix_determinant,128,benchmark[scaled],FAIL,False,out=-inf; ref=-1.0000e+00,NumPy slogdet,0.185
-chatgpt,matrix_determinant,1024,benchmark[scaled],FAIL,False,out=nan; ref=1.0000e+00,NumPy slogdet,65.231
-claude,matrix_determinant,1024,benchmark[scaled],pass,False,out=1.000000e+00; ref=1.000000e+00; |dlog|=3.1e-13,NumPy slogdet,17.641
-gemini,matrix_determinant,1024,benchmark[scaled],FAIL,False,out=0.0; ref=1.0000e+00,NumPy slogdet,87.532
