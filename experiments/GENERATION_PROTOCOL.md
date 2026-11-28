@@ -4,12 +4,12 @@ These generations are obtained in the public web interfaces, as the original cod
 They must be independent and unedited: a reviewer will judge experiment (d) on exactly that, and the
 replaced Claude determinant shows what happens when a generation is not documented.
 
-## What is generated (141 conversations)
+## What is generated (78 conversations)
 
 | Experiment | Prompts | Per model | Saved in |
 |---|---|---|---|
 | (d) generations | original prompts (`prompts/`) for dinic, knapsack_01, naive_matrix_multiplication, optimal_bst, lcs, bubble_sort; generations g2-g5 (g1 is the measured code) | 24 | `generated_code/<model>_g2` ... `_g5` |
-| (e) efficiency | `experiments/prompts_efficiency/` (all 21) | 21 | `generated_code/<model>_eff` |
+| (e) efficiency | `experiments/prompts_efficiency/` (all 21). **Not collected for now**; add these rows with `init --with-efficiency --force` before anything is logged | (21) | `generated_code/<model>_eff` |
 | (e) compatible | `experiments/prompts_compatible/` (Dinic with float output, determinant as (sign, logabsdet)) | 2 | `generated_code/<model>_compat` |
 
 ## Rules

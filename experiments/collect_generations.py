@@ -5,12 +5,13 @@ This helper removes the bookkeeping: it puts the next prompt on the clipboard, r
 code back from the clipboard, saves it to the right path unchanged, and logs the conversation in
 generated_code/generation_log.csv. The protocol is in experiments/GENERATION_PROTOCOL.md.
 
-    python experiments/collect_generations.py init                 # create the log (141 pending rows)
+    python experiments/collect_generations.py init                 # create the log (78 pending rows)
+    python experiments/collect_generations.py init --with-efficiency --force   # also the 63 efficiency rows
     python experiments/collect_generations.py status               # progress per model and experiment
     python experiments/collect_generations.py next --model claude  # collect pending rows one by one
 
 Rows:  (d) original prompts, 6 algorithms x generations g2..g5 (g1 = the measured code) -> <model>_g<k>/
-       (e) efficiency prompts, all 21 algorithms                                     -> <model>_eff/
+       (e) efficiency prompts, all 21 algorithms (only with --with-efficiency)       -> <model>_eff/
        (e) compatible prompts, Dinic (float output) and determinant (sign, logabsdet) -> <model>_compat/
 """
 import argparse, ast, csv, datetime, os, re, shutil, subprocess, sys, tempfile
@@ -38,7 +39,7 @@ def families():
     return fam
 
 
-def planned_rows():
+def planned_rows(with_efficiency=False):
     fam = families()
     rows = []
     for model in MODELS:
@@ -47,7 +48,7 @@ def planned_rows():
                 rows.append(dict(experiment="d", model=model, generation=g, algorithm=algo,
                                  prompt_file=f"prompts/{fam[algo]}/{algo}.txt",
                                  target_file=f"generated_code/{model}_{g}/{fam[algo]}/{algo}.py"))
-        for algo in fam:
+        for algo in (fam if with_efficiency else []):
             rows.append(dict(experiment="e", model=model, generation="eff", algorithm=algo,
                              prompt_file=f"experiments/prompts_efficiency/{fam[algo]}/{algo}.txt",
                              target_file=f"generated_code/{model}_eff/{fam[algo]}/{algo}.py"))
@@ -104,7 +105,7 @@ def extract_code(text, algo):
 def cmd_init(a):
     if LOG.exists() and not a.force:
         sys.exit(f"{LOG} already exists (use --force to overwrite it; that discards what is logged).")
-    rows = planned_rows(); write_log(rows)
+    rows = planned_rows(a.with_efficiency); write_log(rows)
     print(f"wrote {LOG.relative_to(ROOT)} with {len(rows)} pending rows")
 
 
@@ -114,6 +115,8 @@ def cmd_status(a):
     for model in MODELS:
         for exp in ("d", "e", "e-compat"):
             sel = [r for r in rows if r["model"] == model and r["experiment"] == exp]
+            if not sel:
+                continue
             print(f"{model:8s} {exp:9s} {sum(r['status'] == 'done' for r in sel):5d} {len(sel):6d}")
     print(f"total done: {sum(r['status'] == 'done' for r in rows)} / {len(rows)}")
 
@@ -179,6 +182,7 @@ def main():
     ap.add_argument("--experiment", choices=["d", "e", "e-compat"], help="restrict 'next' to one experiment")
     ap.add_argument("--ui", help="model name exactly as shown in the interface, if not the original one")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--with-efficiency", action="store_true", help="init: include the 21 efficiency prompts per model")
     a = ap.parse_args()
     if a.command == "next" and not a.model:
         ap.error("next needs --model")

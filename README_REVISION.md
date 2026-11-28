@@ -46,8 +46,9 @@ index for `--affinity` (on the i9-13900F, Windows typically numbers the P-core t
     # (d) generations k=2..5 in generated_code/<model>_g<k>/ (collect with experiments/collect_generations.py,
     #     protocol in experiments/GENERATION_PROTOCOL.md; validate with validate_all.py --suite new first)
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_g2,chatgpt_g3,chatgpt_g4,chatgpt_g5,claude,claude_g2,claude_g3,claude_g4,claude_g5,gemini,gemini_g2,gemini_g3,gemini_g4,gemini_g5 --cases dinic:1000,knapsack_01:1000,naive_matrix_multiplication:1024,optimal_bst:1000,lcs:10000,bubble_sort:10000 --out results/controls/generations.csv
-    # (e) efficiency prompts (generated_code/<model>_eff/) and compatible prompts (generated_code/<model>_compat/)
-    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --out results/controls/efficiency.csv
+    # (e) compatible prompts (generated_code/<model>_compat/). The efficiency prompts (<model>_eff/) are not
+    #     collected for now; if they are, run the first command as well.
+    # python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --out results/controls/efficiency.csv
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_compat,claude,claude_compat,gemini,gemini_compat --cases dinic:1000 --out results/controls/compat_dinic.csv
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt_compat,claude_compat,gemini_compat --cases matrix_determinant:128,matrix_determinant:1024 --out results/controls/compat_determinant.csv
     # (f) ablations
