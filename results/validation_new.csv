@@ -1,0 +1,19 @@
+llm,algorithm,size,input,status,mutated,detail,reference,runtime_s
+chatgpt_compat,dinic,10,benchmark,pass,False,206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.0
+chatgpt_compat,dinic,100,benchmark,pass,False,1851.9300000000003 vs 1851.93; relerr=1.2e-16; cut-cert=True,exact integerised max-flow + min-cut,0.006
+chatgpt_compat,dinic,1000,benchmark,pass,False,18980.289999999975 vs 18980.29; relerr=1.3e-15; cut-cert=True,exact integerised max-flow + min-cut,0.9
+chatgpt_compat,matrix_determinant,8,benchmark,pass,False,sign -1 vs -1; logabsdet 20.249037 vs 20.249037; relerr=0.0e+00,NumPy slogdet,0.0
+chatgpt_compat,matrix_determinant,128,benchmark,pass,False,sign -1 vs -1; logabsdet 472.424770 vs 472.424770; relerr=2.4e-16,NumPy slogdet,0.058
+chatgpt_compat,matrix_determinant,1024,benchmark,pass,False,sign +1 vs +1; logabsdet 4828.439690 vs 4828.439690; relerr=3.8e-16,NumPy slogdet,21.341
+claude_compat,dinic,10,benchmark,pass,False,206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.0
+claude_compat,dinic,100,benchmark,pass,False,1851.9300000000003 vs 1851.93; relerr=1.2e-16; cut-cert=True,exact integerised max-flow + min-cut,0.01
+claude_compat,dinic,1000,benchmark,pass,False,18980.289999999975 vs 18980.29; relerr=1.3e-15; cut-cert=True,exact integerised max-flow + min-cut,2.967
+claude_compat,matrix_determinant,8,benchmark,pass,False,sign -1 vs -1; logabsdet 20.249037 vs 20.249037; relerr=0.0e+00,NumPy slogdet,0.0
+claude_compat,matrix_determinant,128,benchmark,pass,False,sign -1 vs -1; logabsdet 472.424770 vs 472.424770; relerr=2.4e-16,NumPy slogdet,0.038
+claude_compat,matrix_determinant,1024,benchmark,pass,False,sign +1 vs +1; logabsdet 4828.439690 vs 4828.439690; relerr=3.8e-16,NumPy slogdet,23.389
+gemini_compat,dinic,10,benchmark,pass,False,206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.0
+gemini_compat,dinic,100,benchmark,pass,False,1851.9300000000003 vs 1851.93; relerr=1.2e-16; cut-cert=True,exact integerised max-flow + min-cut,0.011
+gemini_compat,dinic,1000,benchmark,pass,False,18980.289999999975 vs 18980.29; relerr=1.3e-15; cut-cert=True,exact integerised max-flow + min-cut,3.017
+gemini_compat,matrix_determinant,8,benchmark,pass,False,sign -1 vs -1; logabsdet 20.249037 vs 20.249037; relerr=0.0e+00,NumPy slogdet,0.0
+gemini_compat,matrix_determinant,128,benchmark,pass,False,sign -1 vs -1; logabsdet 472.424770 vs 472.424770; relerr=2.4e-16,NumPy slogdet,0.039
+gemini_compat,matrix_determinant,1024,benchmark,pass,False,sign +1 vs +1; logabsdet 4828.439690 vs 4828.439690; relerr=3.8e-16,NumPy slogdet,20.15

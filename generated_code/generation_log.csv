@@ -23,8 +23,8 @@ d,chatgpt,g2,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/chatgpt_
 d,chatgpt,g3,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/chatgpt_g3/sorting/bubble_sort.py,pending,,,,
 d,chatgpt,g4,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/chatgpt_g4/sorting/bubble_sort.py,pending,,,,
 d,chatgpt,g5,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/chatgpt_g5/sorting/bubble_sort.py,pending,,,,
-e-compat,chatgpt,compat,dinic,experiments/prompts_compatible/dinic.txt,generated_code/chatgpt_compat/graph/dinic.py,pending,,,,
-e-compat,chatgpt,compat,matrix_determinant,experiments/prompts_compatible/matrix_determinant.txt,generated_code/chatgpt_compat/matrix/matrix_determinant.py,pending,,,,
+e-compat,chatgpt,compat,dinic,experiments/prompts_compatible/dinic.txt,generated_code/chatgpt_compat/graph/dinic.py,done,GPT-4o,2026-11-28,,code supplied by the collector and saved unchanged; same model as the original generations (confirmed by the authors); conversation link not recorded
+e-compat,chatgpt,compat,matrix_determinant,experiments/prompts_compatible/matrix_determinant.txt,generated_code/chatgpt_compat/matrix/matrix_determinant.py,done,GPT-4o,2026-11-28,,code supplied by the collector and saved unchanged; same model as the original generations (confirmed by the authors); conversation link not recorded
 d,claude,g2,dinic,prompts/graph/dinic.txt,generated_code/claude_g2/graph/dinic.py,pending,,,,
 d,claude,g3,dinic,prompts/graph/dinic.txt,generated_code/claude_g3/graph/dinic.py,pending,,,,
 d,claude,g4,dinic,prompts/graph/dinic.txt,generated_code/claude_g4/graph/dinic.py,pending,,,,
@@ -49,8 +49,8 @@ d,claude,g2,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/claude_g2
 d,claude,g3,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/claude_g3/sorting/bubble_sort.py,pending,,,,
 d,claude,g4,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/claude_g4/sorting/bubble_sort.py,pending,,,,
 d,claude,g5,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/claude_g5/sorting/bubble_sort.py,pending,,,,
-e-compat,claude,compat,dinic,experiments/prompts_compatible/dinic.txt,generated_code/claude_compat/graph/dinic.py,pending,,,,
-e-compat,claude,compat,matrix_determinant,experiments/prompts_compatible/matrix_determinant.txt,generated_code/claude_compat/matrix/matrix_determinant.py,pending,,,,
+e-compat,claude,compat,dinic,experiments/prompts_compatible/dinic.txt,generated_code/claude_compat/graph/dinic.py,done,Claude Sonnet 5,2026-11-28,,code supplied by the collector and saved unchanged; same model as the original generations (confirmed by the authors); conversation link not recorded
+e-compat,claude,compat,matrix_determinant,experiments/prompts_compatible/matrix_determinant.txt,generated_code/claude_compat/matrix/matrix_determinant.py,done,Claude Sonnet 5,2026-11-28,,code supplied by the collector and saved unchanged; same model as the original generations (confirmed by the authors); conversation link not recorded
 d,gemini,g2,dinic,prompts/graph/dinic.txt,generated_code/gemini_g2/graph/dinic.py,pending,,,,
 d,gemini,g3,dinic,prompts/graph/dinic.txt,generated_code/gemini_g3/graph/dinic.py,pending,,,,
 d,gemini,g4,dinic,prompts/graph/dinic.txt,generated_code/gemini_g4/graph/dinic.py,pending,,,,
@@ -75,5 +75,5 @@ d,gemini,g2,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/gemini_g2
 d,gemini,g3,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/gemini_g3/sorting/bubble_sort.py,pending,,,,
 d,gemini,g4,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/gemini_g4/sorting/bubble_sort.py,pending,,,,
 d,gemini,g5,bubble_sort,prompts/sorting/bubble_sort.txt,generated_code/gemini_g5/sorting/bubble_sort.py,pending,,,,
-e-compat,gemini,compat,dinic,experiments/prompts_compatible/dinic.txt,generated_code/gemini_compat/graph/dinic.py,pending,,,,
-e-compat,gemini,compat,matrix_determinant,experiments/prompts_compatible/matrix_determinant.txt,generated_code/gemini_compat/matrix/matrix_determinant.py,pending,,,,
+e-compat,gemini,compat,dinic,experiments/prompts_compatible/dinic.txt,generated_code/gemini_compat/graph/dinic.py,done,Gemini 3.6 Flash,2026-11-28,,code supplied by the collector and saved unchanged; same model as the original generations (confirmed by the authors); conversation link not recorded
+e-compat,gemini,compat,matrix_determinant,experiments/prompts_compatible/matrix_determinant.txt,generated_code/gemini_compat/matrix/matrix_determinant.py,done,Gemini 3.6 Flash,2026-11-28,,code supplied by the collector and saved unchanged; same model as the original generations (confirmed by the authors); conversation link not recorded
