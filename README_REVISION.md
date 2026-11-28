@@ -43,11 +43,13 @@ index for `--affinity` (on the i9-13900F, Windows typically numbers the P-core t
     # (c) hardware cross-check: start LibreHardwareMonitor as administrator, then add --lhm --idle-s 30
     python experiments/run_controls.py blocks --blocks 5 --affinity 0 --lhm --idle-s 30 --cases lu_decomposition:1024,naive_matrix_multiplication:1024,bubble_sort:100000,lcs:10000,dinic:1000 --out results/controls/hardware.csv
     #     or, with an external wall meter: --marker-file results/controls/markers.csv
-    # (d) generations: put generations k=2..5 in generated_code/<model>_g<k>/<family>/<algo>.py
-    python experiments/run_controls.py blocks --blocks 10 --arms chatgpt,chatgpt_g2,chatgpt_g3,chatgpt_g4,chatgpt_g5,claude,claude_g2,claude_g3,claude_g4,claude_g5,gemini,gemini_g2,gemini_g3,gemini_g4,gemini_g5 --cases dinic:1000,knapsack_01:1000,naive_matrix_multiplication:1024,optimal_bst:1000,lcs:10000,bubble_sort:10000 --out results/controls/generations.csv
-    # (e) efficiency prompts: experiments/prompts_efficiency/ (and prompts_compatible/ for determinant, Dinic);
-    #     put the answers in generated_code/<model>_eff/...
-    python experiments/run_controls.py blocks --blocks 10 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --out results/controls/efficiency.csv
+    # (d) generations k=2..5 in generated_code/<model>_g<k>/ (collect with experiments/collect_generations.py,
+    #     protocol in experiments/GENERATION_PROTOCOL.md; validate with validate_all.py --suite new first)
+    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_g2,chatgpt_g3,chatgpt_g4,chatgpt_g5,claude,claude_g2,claude_g3,claude_g4,claude_g5,gemini,gemini_g2,gemini_g3,gemini_g4,gemini_g5 --cases dinic:1000,knapsack_01:1000,naive_matrix_multiplication:1024,optimal_bst:1000,lcs:10000,bubble_sort:10000 --out results/controls/generations.csv
+    # (e) efficiency prompts (generated_code/<model>_eff/) and compatible prompts (generated_code/<model>_compat/)
+    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --out results/controls/efficiency.csv
+    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_compat,claude,claude_compat,gemini,gemini_compat --cases dinic:1000 --out results/controls/compat_dinic.csv
+    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt_compat,claude_compat,gemini_compat --cases matrix_determinant:128,matrix_determinant:1024 --out results/controls/compat_determinant.csv
     # (f) ablations
     python experiments/run_controls.py ablations --blocks 10 --affinity 0 --out results/controls/ablations.csv
     python experiments/run_controls.py ablations --blocks 5 --affinity 0 --ablations strassen_cutoff --out results/controls/ablations_strassen.csv
@@ -56,8 +58,12 @@ index for `--affinity` (on the i9-13900F, Windows typically numbers the P-core t
     # analysis of any block file: block-level ratios with 95% t-intervals across blocks
     python experiments/run_controls.py analyze --inp results/controls/blocks.csv --save results/controls/blocks_effects.csv
 
-Validate every new generation first (copy the directory name into `LLMS` in validate_all.py or call
-`run_one` directly). Fill Table 17 and Section 4.11 with the results; if an experiment is not run,
+Validate every new generation before timing it:
+
+    python validation/validate_all.py --repo . --suite new      # every *_g<k>, *_eff, *_compat directory, all 3 sizes
+
+Results go to `results/validation_new.csv`; the (sign, logabsdet) determinant is checked against NumPy slogdet at
+every size, including n = 1024. Fill Table 17 and Section 4.11 with the results; if an experiment is not run,
 delete its item in Section 3.8 and Table 17 and in the response letters.
 
 ## Files

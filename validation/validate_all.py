@@ -261,6 +261,19 @@ def check(algo, args, out):
         return shape and res <= 1e-8, f"unit-lower/upper={shape}; residual={res:.1e}", "reconstruction residual"
     if algo == "matrix_determinant":
         A = args[0]
+        if isinstance(out, tuple) and len(out) == 2:
+            # (sign, logabsdet) interface of the compatible prompt (experiments/prompts_compatible/):
+            # verifiable at every size, including n = 1024 where |det| overflows double precision
+            sign, logabs = np.linalg.slogdet(np.array(A, dtype=float))
+            try:
+                s, la = float(out[0]), float(out[1])
+            except Exception:
+                return False, f"non-numeric {out!r}"[:200], "NumPy slogdet"
+            if sign == 0:
+                return s == 0.0 and la == -math.inf, f"out={out}; ref singular", "NumPy slogdet"
+            err = abs(la - logabs) / max(1.0, abs(logabs))
+            ok = s == sign and err <= 1e-8
+            return ok, f"sign {s:+.0f} vs {sign:+.0f}; logabsdet {la:.6f} vs {logabs:.6f}; relerr={err:.1e}", "NumPy slogdet"
         if all(isinstance(x, int) for row in A for x in row):
             ref = R.bareiss_det(A); return out == ref, f"{out} vs {ref}", "exact Bareiss (integer input)"
         sign, logabs = np.linalg.slogdet(np.array(A, dtype=float))
@@ -327,7 +340,10 @@ def run_one(repo, llm, algo, size, input_id, timeout, code_path=None, transform=
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
-    ap.add_argument("--suite", choices=["benchmark", "extended", "determinant"], required=True)
+    ap.add_argument("--suite", choices=["benchmark", "extended", "determinant", "new"], required=True)
+    ap.add_argument("--arms", default="",
+                    help="suite 'new': comma-separated generated_code/ subdirectories (e.g. claude_g2,gemini_eff); "
+                         "default: every directory named *_g<k>, *_eff or *_compat")
     ap.add_argument("--out", default=str(HERE.parent / "results"))
     ap.add_argument("--timeout", type=float, default=7200)
     a = ap.parse_args()
@@ -336,7 +352,22 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     out_path = Path(a.out) / f"validation_{a.suite}.csv"
     jobs = []
-    if a.suite == "benchmark":
+    if a.suite == "new":
+        # new generations for control experiments (d) and (e): every file present in each arm directory,
+        # on the measured benchmark inputs at all three sizes, before any of them is timed
+        import re
+        gc = Path(a.repo) / "generated_code"
+        arms = [x for x in a.arms.split(",") if x] or sorted(
+            p.name for p in gc.iterdir() if p.is_dir() and re.search(r"_(g\d+|eff|compat)$", p.name))
+        for arm in arms:
+            present = [(alg, s) for fam, d in SIZES.items() for alg, ss in d.items()
+                       if (gc / arm / fam / f"{alg}.py").exists() for s in ss]
+            if not present:
+                print(f"note: no implementations found in generated_code/{arm}/", flush=True)
+            for alg, s in sorted(present, key=lambda x: (x[1] >= 1024 and x[0] == "strassen_algorithm",
+                                                          x[1] >= 100000 and x[0] == "bubble_sort")):
+                jobs.append((arm, alg, s, "benchmark", a.timeout, None, ""))
+    elif a.suite == "benchmark":
         order = sorted(((alg, s) for fam in SIZES.values() for alg, ss in fam.items() for s in ss),
                        key=lambda x: (x[1] >= 1024 and x[0] == "strassen_algorithm", x[1] >= 100000 and x[0] == "bubble_sort"))
         for alg, s in order:
