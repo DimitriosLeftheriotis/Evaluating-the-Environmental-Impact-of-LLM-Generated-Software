@@ -1,3 +1,5 @@
+> **Out of date.** See `REVISION_HANDOFF.md` in the repository root for the current status.
+
 # Revision R1: what's done and what remains
 
 The folder `D:\Desktop\claude\claude` holds the **R1 revision package** for the paper, ready for resubmission. It contains the revised manuscript, the three response letters to the reviewers and the code behind the changes. Most of the work is done. What remains are 17 `\todo` markers in the `.tex` and about 23 `[AUTHORS: …]` markers in the letters, which only the authors can fill in.

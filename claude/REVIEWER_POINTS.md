@@ -1,3 +1,5 @@
+> **Out of date.** See `REVISION_HANDOFF.md` in the repository root for the current status.
+
 # Reviewer points: where each is fixed and what it fixes
 
 This lists all 24 points from the three response letters: what each reviewer asked for, where the fix is, what it fixes, and whether it's finished. **Section 3.8** is where the control experiments are described; their results go in **Table 17** and **Section 4.11**, which are still empty. Every 🟡 below is waiting on one of those runs.
