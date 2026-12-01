@@ -8,7 +8,7 @@ replaced Claude determinant shows what happens when a generation is not document
 
 | Log id | Prompts | Per model | Saved in |
 |---|---|---|---|
-| `eff` | `experiments/prompts_efficiency/` for optimal_bst, dinic, strassen_algorithm, bubble_sort only (timed at n = 1000, 1000, 1024, 100000). The other 17 efficiency prompts are not used | 4 | `generated_code/<model>_eff` |
+| `eff` | `experiments/prompts_efficiency/` for optimal_bst, dinic, strassen_algorithm, bubble_sort (timed at n = 1000, 1000, 1024, 100000) | 4 | `generated_code/<model>_eff` |
 | `compat` | `experiments/prompts_compatible/` (Dinic with float output, determinant as (sign, logabsdet)). **Done** on 28 Nov 2026 | 2 | `generated_code/<model>_compat` |
 
 The generation experiment (several generations per model with the original prompts) was dropped from the

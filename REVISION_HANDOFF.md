@@ -118,7 +118,7 @@ That is 12 conversations (4 × 3 models), already in the log as pending `eff` ro
 validated at all three sizes (`--suite new` does this automatically) but timed only at the sizes above. The
 paper justifies the choice as: the two cases where a known refinement is unused by all three implementations
 (Strassen crossover, Knuth's rule), the 1.7× Dinic spread, and the longest-running case (bubble sort). Check
-that this rationale matches yours. The other 17 efficiency prompt files stay in the repo but are unused.
+that this rationale matches yours. The other 17 efficiency prompt files were deleted on 1 Dec 2026 (recoverable from commit ad75168).
 
 **D3. Report the compatible-prompt correctness now?** **Deferred** ("another time"). All three models produce
 correct code once the prompt matches the input type. This can go into §4.1, §4.9.1 and the replies to R1.3

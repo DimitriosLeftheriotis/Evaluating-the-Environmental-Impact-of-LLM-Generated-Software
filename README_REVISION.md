@@ -76,5 +76,5 @@ delete its item in Section 3.8 and Table 17 and in the response letters.
 ## Files
 - analysis/: load_logs.py, reanalysis.py, make_figures.py, make_validation_table.py
 - validation/: validate_all.py, references.py (self-tested), first_generation/claude_matrix_determinant_v1.py
-- experiments/: run_controls.py, variants.py, prompts_efficiency/ (21 prompts), prompts_compatible/ (determinant, Dinic)
+- experiments/: run_controls.py, variants.py, prompts_efficiency/ (4 prompts: optimal_bst, dinic, strassen_algorithm, bubble_sort), prompts_compatible/ (determinant, Dinic)
 - results/: validation_*.csv and logs, stats/, figures/
