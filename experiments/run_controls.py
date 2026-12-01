@@ -23,8 +23,7 @@ Examples (run from the repository root):
   python experiments/run_controls.py blocks --blocks 5 --cases strassen_algorithm:1024 --out results/controls/blocks_strassen1024.csv
   python experiments/run_controls.py ablations --blocks 10 --affinity 0 --out results/controls/ablations.csv
   python experiments/run_controls.py blocks --blocks 10 --cases "bubble_sort:10000:n10000_sorted,bubble_sort:10000:n10000_reversed,dinic:1000:V1000_sparse_connected_seed21" --out results/controls/blocks_inputs.csv
-  python experiments/run_controls.py blocks --blocks 10 --arms chatgpt,chatgpt_g2,chatgpt_g3,chatgpt_g4,chatgpt_g5,claude,claude_g2,claude_g3,claude_g4,claude_g5,gemini,gemini_g2,gemini_g3,gemini_g4,gemini_g5 --cases dinic:1000,knapsack_01:1000 --out results/controls/generations.csv
-  python experiments/run_controls.py blocks --blocks 10 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --out results/controls/efficiency_prompts.csv
+  python experiments/run_controls.py blocks --blocks 10 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --cases optimal_bst:1000,dinic:1000,bubble_sort:100000 --out results/controls/efficiency.csv
   python experiments/run_controls.py analyze --inp results/controls/blocks.csv
 """
 import argparse, copy, csv, importlib.util, json, math, os, platform, random, subprocess, sys, threading, time, uuid
@@ -295,7 +294,7 @@ def main():
     ap.add_argument("--block", type=int); ap.add_argument("--experiment", default="blocks")
     ap.add_argument("--cases", default=",".join(f"{c}:{n}" for c, n in QUALIFIED))
     ap.add_argument("--arms", default="chatgpt,claude,gemini,control",
-                    help="generated_code/ subdirectories to compare; e.g. chatgpt,chatgpt_g2,...,chatgpt_eff; 'control' = identical-code copy")
+                    help="generated_code/ subdirectories to compare; e.g. chatgpt,chatgpt_eff,chatgpt_compat; 'control' = identical-code copy")
     ap.add_argument("--ablations", default="naive_accumulator,knapsack_hoist,dinic_representation,optimal_bst_knuth")
     ap.add_argument("--tracker", choices=["online", "offline", "none"], default="offline")
     ap.add_argument("--mps", type=float, default=15)

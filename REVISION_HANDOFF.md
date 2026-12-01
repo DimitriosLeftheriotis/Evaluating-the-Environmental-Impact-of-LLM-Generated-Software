@@ -1,7 +1,15 @@
 # R1 revision: handoff and status
 
-**Last updated:** 28 November 2026, after commit `dd5b14e` on branch `revision-reproducibility`.
+**Last updated:** 1 December 2026 (decisions D1 and D2 taken and applied; see §3 and §4b), on branch
+`revision-reproducibility`.
 **Supersedes** `claude/REVISION_STATUS.md` and `claude/REVIEWER_POINTS.md`, which are out of date.
+
+> **Lettering changed on 1 Dec 2026.** The generation experiment (old (d)) was dropped and the later items
+> moved up. The control experiments of §3.8 are now: **(a)** calibration, **(b)** randomised blocks,
+> **(c)** hardware cross-check, **(d)** efficiency-oriented prompts (4 cases) + compatible prompts,
+> **(e)** ablations, **(f)** input regimes. Old (e) → (d), old (f) → (e), old (g) → (f). The paper, the
+> letters and `README_REVISION.md` use the new letters. In `generated_code/generation_log.csv` the
+> experiment ids are `eff` and `compat` (formerly `e` and `e-compat`).
 
 This file holds everything needed to continue the revision on another computer: what each reviewer asked,
 what is done, what is left, the open decisions, and the exact commands.
@@ -26,13 +34,13 @@ because the Data Availability statement points to it.
 |---|---|
 | `Reviewer Comments.md` | The original reviewer comments (R1: 5, R2: 9, R3: 10 points) |
 | `claude/Manuscript-R1.tex` | The revised paper. Colours: red = Reviewer 1, green = Reviewer 2, blue = Reviewer 3. Open items are `\todo{...}` (magenta in the PDF) |
-| `claude/Manuscript-R1.pdf` | **Stale**: compiled before this session's edits. Recompile (e.g. Overleaf; there is no LaTeX on the laptop used so far) |
+| `claude/Manuscript-R1.pdf` | **Stale**: compiled before the 28 Nov and 1 Dec edits. Recompile (e.g. Overleaf; there is no LaTeX on the laptop used so far) |
 | `claude/Response_to_Reviewer_1/2/3.docx` | Response letters. Open items are magenta bold `[AUTHORS: ...]` |
 | `README_REVISION.md` | Every command: reanalysis, validation, control experiments |
-| `experiments/run_controls.py` | Control experiments (a)-(g) of Section 3.8 |
+| `experiments/run_controls.py` | Control experiments (a)-(f) of Section 3.8 |
 | `experiments/collect_generations.py` | Helper to collect new LLM generations (clipboard in/out, saves and logs) |
 | `experiments/GENERATION_PROTOCOL.md` | Rules for collecting generations (read before collecting) |
-| `generated_code/generation_log.csv` | Log of every new generation (78 rows: 6 done, 72 pending) |
+| `generated_code/generation_log.csv` | Log of every new generation (18 rows: 6 `compat` done, 12 `eff` pending) |
 | `validation/validate_all.py` | Correctness validation; `--suite new` validates new generations |
 | `results/validation_*.csv` | Validation results |
 | `claude/revision_package/revision_package/` | Old copy of the package from before it was integrated into the root. Do not edit; the root copies are current |
@@ -41,8 +49,8 @@ because the Data Availability statement points to it.
 
 ## 2. Status of every reviewer point
 
-✅ done · 🟡 partly done · ⬜ nothing to fix. The control experiments (a)-(g) are described in §3.8;
-their results go in Table 17 (`.tex` lines 997-1007) and §4.11.
+✅ done · 🟡 partly done · ⬜ nothing to fix. The control experiments (a)-(f) are described in §3.8;
+their results go in Table 17 (`.tex` lines 995-1005) and §4.11.
 
 ### Reviewer 1
 
@@ -50,8 +58,8 @@ their results go in Table 17 (`.tex` lines 997-1007) and §4.11.
 |---|---|---|---|---|
 | 1 | Calibrate CodeCarbon's resolution (empty/fixed workloads, several calls per interval, hardware check) | Mechanism explained: only runs > ~50 ms are metered (§4.2.4, Fig. 1) | Run **(a)** and **(c)** on the lab PC | 🟡 |
 | 2 | Session effects (identical code 22% slower in another session); randomised blocks | Gap quantified and compared with every effect (§3.3, §4.6.3, Fig. 5) | Run **(b)** | 🟡 |
-| 3 | Correctness as a condition of the comparison; compatible prompts for determinant and Dinic | All 189 measured combinations validated (Table 2: 182 pass, the 7 failures are determinants). Compatible prompts generated for all 3 models; **all 6 implementations correct at every size** (`results/validation_new.csv`) | Time the compatible implementations (run **(e)-compat**); add the correctness result to the paper (see decision D3) | 🟡 |
-| 4 | Separate generation variance from execution variance | Claims restricted to the sampled implementations. Collection tooling ready | **Decision D1**, then collect, validate, run **(d)** | 🟡 |
+| 3 | Correctness as a condition of the comparison; compatible prompts for determinant and Dinic | All 189 measured combinations validated (Table 2: 182 pass, the 7 failures are determinants). Compatible prompts generated for all 3 models; **all 6 implementations correct at every size** (`results/validation_new.csv`) | Time the compatible implementations (run **(d)-compat**); add the correctness result to the paper (**D3, deferred**) | 🟡 |
+| 4 | Separate generation variance from execution variance | Claims restricted to the sampled implementations. **D1: no generation experiment.** (d) removed from §3.8, Table 17 and the letters; the reply now says no further generations were sampled, persistence is an open question (Intro, §6) and §5.5 recommends it | — | ✅ text only |
 | 5 | CO2e covers modelled execution energy only | New title, abstract, scope paragraph | — | ✅ |
 
 ### Reviewer 2
@@ -59,13 +67,13 @@ their results go in Table 17 (`.tex` lines 997-1007) and §4.11.
 | # | Comment | Done | Still to do | Status |
 |---|---|---|---|---|
 | 1 | General summary | — | — | ⬜ |
-| 2 | Only one generation per model | As R1.4 | As R1.4. **This reviewer offered no text-only alternative** | 🟡 |
+| 2 | Only one generation per model | As R1.4 (framing only, no new generations) | — (D1). **Risk:** this reviewer offered no text-only alternative; consider adding a sentence to the reply explaining why generations were not sampled | ✅ text only |
 | 3 | Only 12 of 63 cases long enough | Limitation stated (11 of 63 qualified), mechanism explained | (a) amplification would recover more cases | 🟡 |
 | 4 | Validate with hardware measurements | Reframed as modelled energy | Run **(c)** | 🟡 |
 | 5 | Single machine, sessions, randomise order | Limitation stated, design specified | Run **(b)** | 🟡 |
 | 6 | Exclude the incorrect determinant | All rankings recomputed without it | — | ✅ |
 | 7 | Justify model selection | §2.3; `mapping2026` cited with full author list | — | ✅ |
-| 8 | Efficiency-oriented prompts | 21 prompts written (`experiments/prompts_efficiency/`) | **Decision D2** | 🟡 |
+| 8 | Efficiency-oriented prompts | **D2: 4 cases** (optimal BST n=10³, Dinic n=10³, Strassen n=1024, bubble sort n=10⁵). §3.8(d), Table 17, Appendix A and the reply rewritten; log has the 12 rows; README commands ready | Collect the 12 generations, validate, run **(d)-eff** | 🟡 |
 | 9 | Running-time differences vs real energy savings | Separated (§4.9.5, §5.1, §5.3, §5.6, §6) | — | ✅ |
 
 ### Reviewer 3
@@ -76,42 +84,45 @@ their results go in Table 17 (`.tex` lines 997-1007) and §4.11.
 | 2 | 22% gap; interleaved/randomised runs | Gap quantified | Run **(b)** | 🟡 |
 | 3 | Correctness at every size with independent references | 189/189 validated; 732 extra inputs | — | ✅ |
 | 4 | Exclude determinant, recompute, verify n=1024 | Excluded and recomputed (33 tests); provenance of Claude's replaced determinant disclosed (see §4 below); compatible determinant correct for all 3 models incl. n=1024 | Optional: reinstate the determinant using the compatible versions once timed | ✅ |
-| 5 | Conclusions about models; multiple generations | Claims restricted to sampled implementations (the reviewer's own alternative) | (d) would strengthen it | ✅ text / 🟡 data |
-| 6 | One input per size; Tarjan has one component | Correctness on many regimes; claims narrowed | Run **(g)** | 🟡 |
+| 5 | Conclusions about models; multiple generations | Claims restricted to sampled implementations (the reviewer's own alternative); reply updated for D1 | — | ✅ |
+| 6 | One input per size; Tarjan has one component | Correctness on many regimes; claims narrowed | Run **(f)** | 🟡 |
 | 7 | Significance vs reproducibility vs equivalence | Bootstrap CIs, TOST | Optional: block-based CIs after (b) | ✅ |
 | 8 | Valid case set, explicit weighting | Balanced scores, leave-one-algorithm-out | — | ✅ |
-| 9 | Ablations | Variants coded (`experiments/variants.py`) | Run **(f)** | 🟡 |
+| 9 | Ablations | Variants coded (`experiments/variants.py`) | Run **(e)** | 🟡 |
 | 10 | Released code must reproduce the analysis | Package in repo; branch pushed; Data Availability cites release `R1` | At the very end: tag `R1`, make repo public, merge to `main` (§6) | 🟡 |
 
-**Fully done: 11 of 24.** 11 of the 13 open points wait on the lab PC runs.
+**Fully done (✅/⬜): 12 of 24** (R1.4 and R2.2 closed by decision D1, text only). Of the 12 open points,
+11 wait on the lab PC runs (R2.8 also needs the 12 efficiency generations collected first) and R3.10 is the
+final release step.
 
 ---
 
-## 3. Open decisions
+## 3. Decisions
 
-**D1. Scope of experiment (d), generations** (R1.4, R2.2, R3.5). All three reviewers objected to one
-generation per model. The text already restricts claims to the sampled implementations, which satisfies R3
-and partly R1; R2 asks for data. Options:
+**D1. Generation experiment (old (d))** (R1.4, R2.2, R3.5). **Decided 1 Dec 2026: not done.** Applied
+everywhere (see §4b). The replies rest on the implementation-level framing. R3 explicitly offered that
+alternative and R1 asked for it in addition; **R2 offered no text-only alternative**, so the R2 reply is the
+weakest point. The authors may want to add one sentence there saying why no further generations were sampled
+(not added, because the reason is the authors' to state).
 
-| Option | Conversations | Notes |
+**D2. Efficiency prompts** (R2.8). **Decided 1 Dec 2026: done for 4 cases only**, each model, measured at:
+
+| Algorithm | Measured size | Prompt file |
 |---|---|---|
-| Full (what §3.8(d) now says): 6 algorithms × g2-g5 × 3 models | 72 | Full answer |
-| **Reduced (recommended)**: 3 algorithms (naive_matrix_multiplication, dinic, bubble_sort) × g2-g3 × 3 models | 18 | Minimum for estimating generation variance; answers R1 and R2 with data |
-| Skip | 0 | Delete (d) from §3.8, Table 17 row (d) and the letters |
+| optimal_bst | 1000 | `experiments/prompts_efficiency/dynamic_programming/optimal_bst.txt` |
+| dinic | 1000 | `experiments/prompts_efficiency/graph/dinic.txt` |
+| strassen_algorithm | 1024 | `experiments/prompts_efficiency/matrix/strassen_algorithm.txt` |
+| bubble_sort | 100000 | `experiments/prompts_efficiency/sorting/bubble_sort.txt` |
 
-If reduced: delete the other rows from `generated_code/generation_log.csv` (or re-create it), shorten the
-`--arms`/`--cases` of the (d) command in `README_REVISION.md`, and rewrite §3.8(d) (`.tex` line 386).
+That is 12 conversations (4 × 3 models), already in the log as pending `eff` rows. The new implementations are
+validated at all three sizes (`--suite new` does this automatically) but timed only at the sizes above. The
+paper justifies the choice as: the two cases where a known refinement is unused by all three implementations
+(Strassen crossover, Knuth's rule), the 1.7× Dinic spread, and the longest-running case (bubble sort). Check
+that this rationale matches yours. The other 17 efficiency prompt files stay in the repo but are unused.
 
-**D2. Efficiency prompts** (R2.8). Removed from the collection plan "for now". Either collect them
-(`python experiments/collect_generations.py init --with-efficiency --force` **before anything new is logged**,
-because `--force` rewrites the log; or add the 63 rows by hand) or drop the experiment. If dropped, rewrite:
-§3.8(e) (`.tex` line 388) so it covers only the compatible prompts, Table 17 row (e) (line 1005), Appendix A
-(the efficiency requirement), and the reply to R2 comment 8. The reply would then rest on the discussion of
-choices fixed by the prompts (§4.9.2, §5.3) plus the released prompts.
-
-**D3. Report the compatible-prompt correctness now?** All three models produce correct code once the prompt
-matches the input type. This can be added now to §4.1, §4.9.1 and the replies to R1.3 and R3.4 (the timing
-comparison waits for the lab PC). Not yet done.
+**D3. Report the compatible-prompt correctness now?** **Deferred** ("another time"). All three models produce
+correct code once the prompt matches the input type. This can go into §4.1, §4.9.1 and the replies to R1.3
+and R3.4 whenever convenient (the timing comparison waits for the lab PC). Not yet done.
 
 ---
 
@@ -137,18 +148,39 @@ comparison waits for the lab PC). Not yet done.
    `generated_code/<model>_compat/`. All 18 implementation-size combinations pass; no input mutation.
    Conversation links were not recorded (noted in the log).
 
+## 4b. What was done on 1 December 2026 (not at the lab PC)
+
+1. **Manuscript (`claude/Manuscript-R1.tex`)**: deleted §3.8(d) (generations) and Table 17 row (d); relabelled
+   (e)→(d), (f)→(e), (g)→(f) including every `\ref{sec:controls}(x)` cross-reference; rewrote §3.8(d) for the
+   4 efficiency cases; split Table 17's (d) into two rows (efficiency, 4 cases; compatible prompts); Appendix A
+   efficiency paragraph now names the 4 cases; Intro (RQ paragraph), §5.3 and §6 now say persistence across
+   generations is not tested and left to future work; two sentences in §5.3 now refer to the four-case
+   efficiency protocol.
+2. **Letters**: R1.4, R2.2 and R3.5 replies rewritten (no generation experiment; framing; §5.5
+   recommendation); 3 `(d)` result markers removed; R2.8 reply rewritten for the 4 cases (marker kept,
+   now row (d)); every 3.8(e/f/g) and row (e/f/g) relabelled; "multiple generations" removed from the
+   summary paragraphs. **17 → 14 markers.**
+3. **Tooling**: `collect_generations.py` now plans only `eff` (4 algorithms) and `compat` rows;
+   `init --force` re-syncs the log with the plan and **keeps rows already done** (no longer destructive);
+   `--with-efficiency` removed. Log migrated (`e-compat` → `compat`, 72 pending (d) rows removed, 12 `eff`
+   rows added). `GENERATION_PROTOCOL.md`, `README_REVISION.md` (new (d) commands, relabelled (e)/(f), lettering
+   note) and the `run_controls.py` docstring updated.
+4. **Checks run**: scripts compile; `init --force` is idempotent; `validate_all.py --suite new` has nothing
+   pending; a 2-block smoke test of `run_controls.py blocks` + `analyze` on Dinic with the `_compat` arms ran
+   end to end on the laptop (output only in a temp folder; laptop timings are **not** data).
+
 ---
 
 ## 5. Remaining work, in order
 
 ### 5.1 Before the lab PC (any computer)
 
-- [ ] Decide **D1** and **D2** (and **D3**).
-- [ ] Collect the (d) generations per D1. Either run
+- [x] Decide **D1** and **D2** (done 1 Dec 2026). **D3** deferred.
+- [ ] Collect the **12 efficiency generations** (D2). Either run
       `python experiments/collect_generations.py next --model chatgpt` (and `claude`, `gemini`; Windows only,
       uses PowerShell for the clipboard), or save each answer by hand at the path in the log's `target_file`
       column and fill the row. Rules: same model, new temporary chat per prompt, paste the prompt unchanged,
-      first answer only, keep failures.
+      first answer only, keep failures. Can be done on any computer.
 - [ ] Validate: `python validation/validate_all.py --repo . --suite new` (results append to
       `results/validation_new.csv`; already-validated rows are skipped). Commit and push.
 
@@ -161,20 +193,21 @@ comparison waits for the lab PC). Not yet done.
 - [ ] Run the control experiments (`README_REVISION.md`, Section 3), preferably over two days. Priority:
   1. **(b) randomised blocks** → R1.2, R2.5, R3.2
   2. **(c) hardware cross-check**, LibreHardwareMonitor running as administrator → R1.1, R2.4, R3.1
-  3. **(d) generations** (after 5.1) → R1.4, R2.2, R3.5
-  4. **(a) calibration**, **(e)-compat** (two commands, already in the README), **(f) ablations**, **(g) input regimes**
+  3. **(d) efficiency prompts** (after 5.1; two commands: 10 blocks of optimal BST/Dinic/bubble sort ≈ 4 h,
+     5 blocks of Strassen n=1024 ≈ 3-5 h) → R2.8
+  4. **(a) calibration**, **(d)-compat** (two commands), **(e) ablations**, **(f) input regimes**
 - [ ] Commit and push everything in `results/controls/`.
 
 ### 5.3 After the runs
 
 - [ ] Analyse each block file: `python experiments/run_controls.py analyze --inp results/controls/<file>.csv --save ...`
-- [ ] Fill Table 17 (lines 997-1007), §4.11 and the paragraph at line 986; update Abstract, §5.1 and
+- [ ] Fill Table 17 (lines 995-1005), §4.11 and the paragraph at line 984; update Abstract, §5.1 and
       Conclusions where a result changes a statement.
 - [ ] For any experiment not run: delete it from §3.8, Table 17 and the letters.
-- [ ] Fill the 17 remaining `[AUTHORS: ...]` markers (R1: 4, R2: 6, R3: 7): 14 result placeholders plus one
+- [ ] Fill the 14 remaining `[AUTHORS: ...]` markers (R1: 3, R2: 5, R3: 6): 11 result placeholders plus one
       "before sending" reminder per letter, which is simply deleted at the end.
-- [ ] If (e) is reduced to the compatible prompts (D2): update the §3.8(e) wording, which currently says the
-      efficiency implementations are "measured in the block design".
+- [ ] D3 (whenever convenient): add the compatible-prompt correctness and timing to §4.1, §4.9.1 and the
+      replies to R1.3 and R3.4.
 
 ### 5.4 Final
 
@@ -191,13 +224,13 @@ comparison waits for the lab PC). Not yet done.
 
 **`.tex` (`claude/Manuscript-R1.tex`), 13 `\todo`:**
 - line 260: CodeCarbon config file (lab PC check)
-- line 986: instruction to run the controls and update the text
-- lines 997-1007: Table 17 rows (a)×3, (b)×3, (c), (d), (e), (f), (g)
+- line 984: instruction to run the controls and update the text
+- lines 995-1005: Table 17 rows (a)×3, (b)×3, (c), (d) efficiency, (d) compatible, (e), (f)
 
-**Letters, 17 `[AUTHORS]`:** all wait on control results:
-- R1: "before sending" note; rows (a)+(c); (b); (d)
-- R2: "before sending" note; (d); (a) amplification; (c); (b); (e)
-- R3: "before sending" note; (c); (b); (d); (g); (b); (f)
+**Letters, 14 `[AUTHORS]`:** all wait on control results:
+- R1: "before sending" note; rows (a)+(c); (b)
+- R2: "before sending" note; (a) amplification; (c); (b); (d) efficiency
+- R3: "before sending" note; (c); (b); (f); (b); (e)
 
 The letters are .docx; each marker is a single magenta bold run, so it can be replaced in Word directly.
 
@@ -215,4 +248,6 @@ The letters are .docx; each marker is a single magenta bold run, so it can be re
   pinned `requirements.txt` on the lab PC.
 - That laptop's console uses code page 1253 (Greek); set `PYTHONIOENCODING=utf-8` if printing fails.
   `collect_generations.py` already handles this.
-- Line numbers above refer to commit `dd5b14e`; they shift once text is edited. Search for the marker text instead.
+- Line numbers above refer to the 1 Dec 2026 state; they shift once text is edited. Search for the marker text instead.
+- The letters were edited with `python-docx` (run-level replacements, formatting kept). Open them in Word once
+  to check that they look right.

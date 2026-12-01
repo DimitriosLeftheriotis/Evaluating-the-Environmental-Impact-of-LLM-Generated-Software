@@ -32,6 +32,10 @@ combinations were completed; re-run the benchmark suite to complete the rest and
 
 ## 3. Control experiments on the original machine (Section 3.8)
 
+Lettering follows the revised paper: (a) calibration, (b) randomised blocks, (c) hardware cross-check,
+(d) efficiency-oriented (4 cases) and compatible prompts, (e) ablations, (f) input regimes. The earlier
+generation experiment was dropped.
+
 Close all applications, use the same machine, Python and CodeCarbon version. Pick a performance-core
 index for `--affinity` (on the i9-13900F, Windows typically numbers the P-core threads first, 0-15; check in Task Manager). Run on at least two days.
 
@@ -43,25 +47,27 @@ index for `--affinity` (on the i9-13900F, Windows typically numbers the P-core t
     # (c) hardware cross-check: start LibreHardwareMonitor as administrator, then add --lhm --idle-s 30
     python experiments/run_controls.py blocks --blocks 5 --affinity 0 --lhm --idle-s 30 --cases lu_decomposition:1024,naive_matrix_multiplication:1024,bubble_sort:100000,lcs:10000,dinic:1000 --out results/controls/hardware.csv
     #     or, with an external wall meter: --marker-file results/controls/markers.csv
-    # (d) generations k=2..5 in generated_code/<model>_g<k>/ (collect with experiments/collect_generations.py,
-    #     protocol in experiments/GENERATION_PROTOCOL.md; validate with validate_all.py --suite new first)
-    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_g2,chatgpt_g3,chatgpt_g4,chatgpt_g5,claude,claude_g2,claude_g3,claude_g4,claude_g5,gemini,gemini_g2,gemini_g3,gemini_g4,gemini_g5 --cases dinic:1000,knapsack_01:1000,naive_matrix_multiplication:1024,optimal_bst:1000,lcs:10000,bubble_sort:10000 --out results/controls/generations.csv
-    # (e) compatible prompts (generated_code/<model>_compat/). The efficiency prompts (<model>_eff/) are not
-    #     collected for now; if they are, run the first command as well.
-    # python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --out results/controls/efficiency.csv
+    # (d) efficiency-oriented prompts for 4 cases (generated_code/<model>_eff/; collect with
+    #     experiments/collect_generations.py, protocol in experiments/GENERATION_PROTOCOL.md, validate with
+    #     validate_all.py --suite new first). Strassen n=1024 (~10 min per original run) in separate blocks, as in (b).
+    #     Rough cost if the efficient versions are not faster: ~25 min per block for the first command (10 blocks ~4 h),
+    #     ~35-60 min per block for the second (5 blocks ~3-5 h).
+    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --cases optimal_bst:1000,dinic:1000,bubble_sort:100000 --out results/controls/efficiency.csv
+    python experiments/run_controls.py blocks --blocks 5 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --cases strassen_algorithm:1024 --out results/controls/efficiency_strassen1024.csv
+    # (d) compatible prompts (generated_code/<model>_compat/, already collected and validated)
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_compat,claude,claude_compat,gemini,gemini_compat --cases dinic:1000 --out results/controls/compat_dinic.csv
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt_compat,claude_compat,gemini_compat --cases matrix_determinant:128,matrix_determinant:1024 --out results/controls/compat_determinant.csv
-    # (f) ablations
+    # (e) ablations
     python experiments/run_controls.py ablations --blocks 10 --affinity 0 --out results/controls/ablations.csv
     python experiments/run_controls.py ablations --blocks 5 --affinity 0 --ablations strassen_cutoff --out results/controls/ablations_strassen.csv
-    # (g) input regimes
+    # (f) input regimes
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --cases "bubble_sort:10000:n10000_sorted,bubble_sort:10000:n10000_reversed,bubble_sort:10000:n10000_duplicates_0-100,bubble_sort:10000:n10000_random_seed1,dinic:1000:V1000_sparse_connected_seed21,prim:1000:V1000_sparse_connected_seed21,tarjan_scc:1000:V1000_directed_multiSCC_seed31" --out results/controls/inputs.csv
     # analysis of any block file: block-level ratios with 95% t-intervals across blocks
     python experiments/run_controls.py analyze --inp results/controls/blocks.csv --save results/controls/blocks_effects.csv
 
 Validate every new generation before timing it:
 
-    python validation/validate_all.py --repo . --suite new      # every *_g<k>, *_eff, *_compat directory, all 3 sizes
+    python validation/validate_all.py --repo . --suite new      # every *_eff and *_compat directory, all 3 sizes
 
 Results go to `results/validation_new.csv`; the (sign, logabsdet) determinant is checked against NumPy slogdet at
 every size, including n = 1024. Fill Table 17 and Section 4.11 with the results; if an experiment is not run,

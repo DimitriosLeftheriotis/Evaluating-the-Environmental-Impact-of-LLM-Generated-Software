@@ -1,18 +1,20 @@
-"""Collect the new LLM generations for control experiments (d) and (e) of Section 3.8.
+"""Collect the new LLM generations for control experiment (d) of Section 3.8 (efficiency and compatible prompts).
 
 The generations are obtained by hand in the public web interfaces (as the original code was).
 This helper removes the bookkeeping: it puts the next prompt on the clipboard, reads the answer's
 code back from the clipboard, saves it to the right path unchanged, and logs the conversation in
 generated_code/generation_log.csv. The protocol is in experiments/GENERATION_PROTOCOL.md.
 
-    python experiments/collect_generations.py init                 # create the log (78 pending rows)
-    python experiments/collect_generations.py init --with-efficiency --force   # also the 63 efficiency rows
+    python experiments/collect_generations.py init                 # create the log (18 rows)
+    python experiments/collect_generations.py init --force         # re-sync the log with the plan (keeps done rows)
     python experiments/collect_generations.py status               # progress per model and experiment
     python experiments/collect_generations.py next --model claude  # collect pending rows one by one
 
-Rows:  (d) original prompts, 6 algorithms x generations g2..g5 (g1 = the measured code) -> <model>_g<k>/
-       (e) efficiency prompts, all 21 algorithms (only with --with-efficiency)       -> <model>_eff/
-       (e) compatible prompts, Dinic (float output) and determinant (sign, logabsdet) -> <model>_compat/
+Rows (experiment ids in the log are independent of the paper's lettering):
+       eff     efficiency prompts for optimal_bst, dinic, strassen_algorithm, bubble_sort -> <model>_eff/
+       compat  compatible prompts, Dinic (float output) and determinant (sign, logabsdet) -> <model>_compat/
+The generation experiment (several generations per model with the original prompts) was dropped from the
+revision; generated_code/<model>_g<k>/ is no longer planned.
 """
 import argparse, ast, csv, datetime, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -26,8 +28,8 @@ for _s in (sys.stdout, sys.stderr):
 LOG = ROOT / "generated_code" / "generation_log.csv"
 MODELS = ["chatgpt", "claude", "gemini"]
 UI_NAMES = {"chatgpt": "GPT-4o", "claude": "Claude Sonnet 5", "gemini": "Gemini 3.6 Flash"}   # as in Section 3.2
-D_ALGOS = ["dinic", "knapsack_01", "naive_matrix_multiplication", "optimal_bst", "lcs", "bubble_sort"]
-GENERATIONS = ["g2", "g3", "g4", "g5"]
+EFF_ALGOS = ["optimal_bst", "dinic", "strassen_algorithm", "bubble_sort"]   # measured at 1000, 1000, 1024, 100000
+EXPERIMENTS = ("eff", "compat")
 FIELDS = ["experiment", "model", "generation", "algorithm", "prompt_file", "target_file", "status",
           "model_shown_in_ui", "date_time", "conversation_link", "notes"]
 
@@ -39,21 +41,16 @@ def families():
     return fam
 
 
-def planned_rows(with_efficiency=False):
+def planned_rows():
     fam = families()
     rows = []
     for model in MODELS:
-        for algo in D_ALGOS:
-            for g in GENERATIONS:
-                rows.append(dict(experiment="d", model=model, generation=g, algorithm=algo,
-                                 prompt_file=f"prompts/{fam[algo]}/{algo}.txt",
-                                 target_file=f"generated_code/{model}_{g}/{fam[algo]}/{algo}.py"))
-        for algo in (fam if with_efficiency else []):
-            rows.append(dict(experiment="e", model=model, generation="eff", algorithm=algo,
+        for algo in EFF_ALGOS:
+            rows.append(dict(experiment="eff", model=model, generation="eff", algorithm=algo,
                              prompt_file=f"experiments/prompts_efficiency/{fam[algo]}/{algo}.txt",
                              target_file=f"generated_code/{model}_eff/{fam[algo]}/{algo}.py"))
         for algo in ("dinic", "matrix_determinant"):
-            rows.append(dict(experiment="e-compat", model=model, generation="compat", algorithm=algo,
+            rows.append(dict(experiment="compat", model=model, generation="compat", algorithm=algo,
                              prompt_file=f"experiments/prompts_compatible/{algo}.txt",
                              target_file=f"generated_code/{model}_compat/{fam[algo]}/{algo}.py"))
     for r in rows:
@@ -104,16 +101,25 @@ def extract_code(text, algo):
 
 def cmd_init(a):
     if LOG.exists() and not a.force:
-        sys.exit(f"{LOG} already exists (use --force to overwrite it; that discards what is logged).")
-    rows = planned_rows(a.with_efficiency); write_log(rows)
-    print(f"wrote {LOG.relative_to(ROOT)} with {len(rows)} pending rows")
+        sys.exit(f"{LOG} already exists (use --force to re-sync it with the plan; rows already done are kept).")
+    rows = planned_rows()
+    old = {r["target_file"]: r for r in read_log()} if LOG.exists() else {}
+    rows = [old[r["target_file"]] if old.get(r["target_file"], {}).get("status", "pending") != "pending" else r
+            for r in rows]
+    planned = {r["target_file"] for r in rows}
+    kept = [r for t, r in old.items() if t not in planned and r["status"] != "pending"]
+    if kept:
+        print(f"keeping {len(kept)} logged rows that are no longer planned")
+    rows += kept
+    write_log(rows)
+    print(f"wrote {LOG.relative_to(ROOT)}: {len(rows)} rows, {sum(r['status'] == 'pending' for r in rows)} pending")
 
 
 def cmd_status(a):
     rows = read_log()
     print(f"{'model':8s} {'exp':9s} {'done':>5s} {'total':>6s}")
     for model in MODELS:
-        for exp in ("d", "e", "e-compat"):
+        for exp in EXPERIMENTS:
             sel = [r for r in rows if r["model"] == model and r["experiment"] == exp]
             if not sel:
                 continue
@@ -179,10 +185,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["init", "status", "next"])
     ap.add_argument("--model", choices=MODELS)
-    ap.add_argument("--experiment", choices=["d", "e", "e-compat"], help="restrict 'next' to one experiment")
+    ap.add_argument("--experiment", choices=EXPERIMENTS, help="restrict 'next' to one experiment")
     ap.add_argument("--ui", help="model name exactly as shown in the interface, if not the original one")
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--with-efficiency", action="store_true", help="init: include the 21 efficiency prompts per model")
     a = ap.parse_args()
     if a.command == "next" and not a.model:
         ap.error("next needs --model")
