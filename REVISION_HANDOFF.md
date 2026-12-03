@@ -183,8 +183,8 @@ and R3.4 whenever convenient (the timing comparison waits for the lab PC). Not y
    strassen_algorithm and bubble_sort remain in `experiments/prompts_efficiency/`.
 2. **12 efficiency generations collected** in `generated_code/<model>_eff/`. For Gemini, the authors opened three
    new chats per algorithm by mistake; the first chat of each is used, the other two were not saved (noted in the
-   log). Claude's bubble sort came from a new chat after a rate limit. **Still to fill in the log:** model shown in
-   the UI, date/time and conversation link for all 12 rows.
+   log). Claude's bubble sort came from a new chat after a rate limit. Log filled: model shown in the UI (same models as
+   before), dates (2 Dec; Claude bubble sort 3 Dec); conversation links were not recorded.
 3. **Validation** (`results/validation_new.csv`): Dinic and Strassen correct for all 3 models; bubble sort correct
    for all 3, but **ChatGPT and Claude return `sorted(arr)`** (no exchange sort; the prompt permits it), Gemini's
    is a real bubble sort; **optimal BST wrong for all 3** (see D4).
@@ -206,7 +206,8 @@ and R3.4 whenever convenient (the timing comparison waits for the lab PC). Not y
 
 ### 5.2 At the lab PC (i9-13900F, the original measurement machine)
 
-- [ ] **Line 260:** check whether `C:\Users\<user>\.codecarbon.config` exists (and whether a
+- [x] **Line 260:** (done 3 Dec 2026: no `.codecarbon.config` in `C:\Users\Guest_User`, the account that ran
+      the original benchmarks, nor in the project; `\todo` deleted) check whether `C:\Users\<user>\.codecarbon.config` exists (and whether a
       `.codecarbon.config` existed in the folder the benchmarks were run from). If none, delete the `\todo` at
       line 260. If one sets a location, rewrite that sentence.
 - [ ] `git pull` on `revision-reproducibility`; close all applications; same Python and CodeCarbon versions.
@@ -258,6 +259,10 @@ The letters are .docx; each marker is a single magenta bold run, so it can be re
 
 ## 7. Notes and pitfalls
 
+- **Windows was updated after the original measurements:** the lab PC now runs build 26300.10075 (the paper's
+  data were taken on build 26200). The controls compare implementations within one session, so they are
+  unaffected, but §3.8 must state the build used for the control runs. Pause Windows Update during the runs.
+- The lab PC's P-cores are logical CPUs 0-15 and E-cores 16-31 (checked 3 Dec 2026), so `--affinity 0` is a P-core.
 - **Never ask a model to fix its answer, and never replace a failed generation.** That is what happened with
   the Claude determinant and had to be disclosed.
 - The original machine: Windows 11 Pro, i9-13900F, 64 GB, RTX 4070, Python 3.11.9, CodeCarbon 3.2.9.
