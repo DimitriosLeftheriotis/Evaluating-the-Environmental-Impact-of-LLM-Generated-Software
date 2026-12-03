@@ -1,6 +1,6 @@
 # R1 revision: handoff and status
 
-**Last updated:** 1 December 2026 (decisions D1 and D2 taken and applied; see §3 and §4b), on branch
+**Last updated:** 3 December 2026 (12 efficiency generations collected and validated, decision D4; see §4c), on branch
 `revision-reproducibility`.
 **Supersedes** `claude/REVISION_STATUS.md` and `claude/REVIEWER_POINTS.md`, which are out of date.
 
@@ -73,7 +73,7 @@ their results go in Table 17 (`.tex` lines 995-1005) and §4.11.
 | 5 | Single machine, sessions, randomise order | Limitation stated, design specified | Run **(b)** | 🟡 |
 | 6 | Exclude the incorrect determinant | All rankings recomputed without it | — | ✅ |
 | 7 | Justify model selection | §2.3; `mapping2026` cited with full author list | — | ✅ |
-| 8 | Efficiency-oriented prompts | **D2: 4 cases** (optimal BST n=10³, Dinic n=10³, Strassen n=1024, bubble sort n=10⁵). §3.8(d), Table 17, Appendix A and the reply rewritten; log has the 12 rows; README commands ready | Collect the 12 generations, validate, run **(d)-eff** | 🟡 |
+| 8 | Efficiency-oriented prompts | **D2: 4 cases** (optimal BST n=10³, Dinic n=10³, Strassen n=1024, bubble sort n=10⁵). §3.8(d), Table 17, Appendix A and the reply rewritten; log has the 12 rows; README commands ready | 12 generations collected and validated (9/12 correct; all 3 optimal BST wrong → not timed, **D4**). Run **(d)-eff** (Dinic, Strassen, bubble sort) | 🟡 |
 | 9 | Running-time differences vs real energy savings | Separated (§4.9.5, §5.1, §5.3, §5.6, §6) | — | ✅ |
 
 ### Reviewer 3
@@ -92,8 +92,7 @@ their results go in Table 17 (`.tex` lines 995-1005) and §4.11.
 | 10 | Released code must reproduce the analysis | Package in repo; branch pushed; Data Availability cites release `R1` | At the very end: tag `R1`, make repo public, merge to `main` (§6) | 🟡 |
 
 **Fully done (✅/⬜): 12 of 24** (R1.4 and R2.2 closed by decision D1, text only). Of the 12 open points,
-11 wait on the lab PC runs (R2.8 also needs the 12 efficiency generations collected first) and R3.10 is the
-final release step.
+11 wait on the lab PC runs and R3.10 is the final release step.
 
 ---
 
@@ -119,6 +118,15 @@ validated at all three sizes (`--suite new` does this automatically) but timed o
 paper justifies the choice as: the two cases where a known refinement is unused by all three implementations
 (Strassen crossover, Knuth's rule), the 1.7× Dinic spread, and the longest-running case (bubble sort). Check
 that this rationale matches yours. The other 17 efficiency prompt files were deleted on 1 Dec 2026 (recoverable from commit ad75168).
+
+**D4. Optimal BST in the efficiency experiment.** **Decided 3 Dec 2026: kept in (d) and reported as 0/3
+correct; not timed.** All three efficiency-prompt implementations adopted Knuth's rule and are wrong (ChatGPT:
+IndexError; Claude: interval weight omits a dummy probability, 6-15% off; Gemini: empty subtrees cost 0, 5-15%
+off). The reference was double-checked against a plain O(n^3) DP, and the three original implementations are
+correct. Replacing the case after seeing the result was rejected (cherry-picking). Applied in §3.8(d) (rule:
+incorrect implementations are not timed), Table 17 row (d) (correctness filled, timing still `	odo`), the R2.8
+reply (correctness paragraph; marker now asks only for timing of Dinic, Strassen, bubble sort), and the (d)
+command in `README_REVISION.md` / `run_controls.py`.
 
 **D3. Report the compatible-prompt correctness now?** **Deferred** ("another time"). All three models produce
 correct code once the prompt matches the input type. This can go into §4.1, §4.9.1 and the replies to R1.3
@@ -169,6 +177,18 @@ and R3.4 whenever convenient (the timing comparison waits for the lab PC). Not y
    pending; a 2-block smoke test of `run_controls.py blocks` + `analyze` on Dinic with the `_compat` arms ran
    end to end on the laptop (output only in a temp folder; laptop timings are **not** data).
 
+## 4c. What was done on 2-3 December 2026 (not at the lab PC)
+
+1. **Efficiency prompts trimmed**: the 17 unused prompt files were deleted (`b123d4b`); only optimal_bst, dinic,
+   strassen_algorithm and bubble_sort remain in `experiments/prompts_efficiency/`.
+2. **12 efficiency generations collected** in `generated_code/<model>_eff/`. For Gemini, the authors opened three
+   new chats per algorithm by mistake; the first chat of each is used, the other two were not saved (noted in the
+   log). Claude's bubble sort came from a new chat after a rate limit. **Still to fill in the log:** model shown in
+   the UI, date/time and conversation link for all 12 rows.
+3. **Validation** (`results/validation_new.csv`): Dinic and Strassen correct for all 3 models; bubble sort correct
+   for all 3, but **ChatGPT and Claude return `sorted(arr)`** (no exchange sort; the prompt permits it), Gemini's
+   is a real bubble sort; **optimal BST wrong for all 3** (see D4).
+
 ---
 
 ## 5. Remaining work, in order
@@ -176,12 +196,12 @@ and R3.4 whenever convenient (the timing comparison waits for the lab PC). Not y
 ### 5.1 Before the lab PC (any computer)
 
 - [x] Decide **D1** and **D2** (done 1 Dec 2026). **D3** deferred.
-- [ ] Collect the **12 efficiency generations** (D2). Either run
+- [x] Collect the **12 efficiency generations** (D2). Done 2-3 Dec 2026; see §4c. Either run
       `python experiments/collect_generations.py next --model chatgpt` (and `claude`, `gemini`; Windows only,
       uses PowerShell for the clipboard), or save each answer by hand at the path in the log's `target_file`
       column and fill the row. Rules: same model, new temporary chat per prompt, paste the prompt unchanged,
       first answer only, keep failures. Can be done on any computer.
-- [ ] Validate: `python validation/validate_all.py --repo . --suite new` (results append to
+- [x] Validate: `python validation/validate_all.py --repo . --suite new` (results append to
       `results/validation_new.csv`; already-validated rows are skipped). Commit and push.
 
 ### 5.2 At the lab PC (i9-13900F, the original measurement machine)
@@ -193,7 +213,7 @@ and R3.4 whenever convenient (the timing comparison waits for the lab PC). Not y
 - [ ] Run the control experiments (`README_REVISION.md`, Section 3), preferably over two days. Priority:
   1. **(b) randomised blocks** → R1.2, R2.5, R3.2
   2. **(c) hardware cross-check**, LibreHardwareMonitor running as administrator → R1.1, R2.4, R3.1
-  3. **(d) efficiency prompts** (after 5.1; two commands: 10 blocks of optimal BST/Dinic/bubble sort ≈ 4 h,
+  3. **(d) efficiency prompts** (two commands: 10 blocks of Dinic/bubble sort, < 4 h since optimal BST is dropped,
      5 blocks of Strassen n=1024 ≈ 3-5 h) → R2.8
   4. **(a) calibration**, **(d)-compat** (two commands), **(e) ablations**, **(f) input regimes**
 - [ ] Commit and push everything in `results/controls/`.

@@ -17,3 +17,39 @@ gemini_compat,dinic,1000,benchmark,pass,False,18980.289999999975 vs 18980.29; re
 gemini_compat,matrix_determinant,8,benchmark,pass,False,sign -1 vs -1; logabsdet 20.249037 vs 20.249037; relerr=0.0e+00,NumPy slogdet,0.0
 gemini_compat,matrix_determinant,128,benchmark,pass,False,sign -1 vs -1; logabsdet 472.424770 vs 472.424770; relerr=2.4e-16,NumPy slogdet,0.039
 gemini_compat,matrix_determinant,1024,benchmark,pass,False,sign +1 vs +1; logabsdet 4828.439690 vs 4828.439690; relerr=3.8e-16,NumPy slogdet,20.15
+chatgpt_eff,optimal_bst,10,benchmark,ERROR,,IndexError: list index out of range,,
+chatgpt_eff,optimal_bst,100,benchmark,ERROR,,IndexError: list index out of range,,
+chatgpt_eff,optimal_bst,1000,benchmark,ERROR,,IndexError: list index out of range,,
+chatgpt_eff,dinic,10,benchmark,pass,False,206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.0
+chatgpt_eff,dinic,100,benchmark,pass,False,1851.929999999999 vs 1851.93; relerr=6.1e-16; cut-cert=True,exact integerised max-flow + min-cut,0.005
+chatgpt_eff,dinic,1000,benchmark,pass,False,18980.290000000008 vs 18980.29; relerr=3.8e-16; cut-cert=True,exact integerised max-flow + min-cut,1.683
+chatgpt_eff,strassen_algorithm,8,benchmark,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+chatgpt_eff,strassen_algorithm,128,benchmark,pass,False,rel. Frobenius err=9.5e-16,NumPy A@B,0.058
+chatgpt_eff,bubble_sort,1000,benchmark,pass,False,,equals sorted(),0.0
+chatgpt_eff,bubble_sort,10000,benchmark,pass,False,,equals sorted(),0.001
+chatgpt_eff,bubble_sort,100000,benchmark,pass,False,,equals sorted(),0.01
+chatgpt_eff,strassen_algorithm,1024,benchmark,pass,False,rel. Frobenius err=7.0e-15,NumPy A@B,21.353
+claude_eff,optimal_bst,10,benchmark,FAIL,False,relerr=1.48e-01,Knuth O(n^2),0.0
+claude_eff,optimal_bst,100,benchmark,FAIL,False,relerr=9.34e-02,Knuth O(n^2),0.002
+claude_eff,optimal_bst,1000,benchmark,FAIL,False,relerr=6.15e-02,Knuth O(n^2),0.234
+claude_eff,dinic,10,benchmark,pass,False,206.67999999999998 vs 206.68; relerr=1.4e-16; cut-cert=True,exact integerised max-flow + min-cut,0.0
+claude_eff,dinic,100,benchmark,pass,False,1851.9300000000003 vs 1851.93; relerr=1.2e-16; cut-cert=True,exact integerised max-flow + min-cut,0.004
+claude_eff,dinic,1000,benchmark,pass,False,18980.289999999975 vs 18980.29; relerr=1.3e-15; cut-cert=True,exact integerised max-flow + min-cut,0.705
+claude_eff,strassen_algorithm,8,benchmark,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+claude_eff,strassen_algorithm,128,benchmark,pass,False,rel. Frobenius err=6.7e-16,NumPy A@B,0.058
+claude_eff,strassen_algorithm,1024,benchmark,pass,False,rel. Frobenius err=4.6e-15,NumPy A@B,21.339
+gemini_eff,optimal_bst,10,benchmark,FAIL,False,relerr=1.47e-01,Knuth O(n^2),0.0
+gemini_eff,optimal_bst,100,benchmark,FAIL,False,relerr=7.75e-02,Knuth O(n^2),0.002
+gemini_eff,optimal_bst,1000,benchmark,FAIL,False,relerr=5.15e-02,Knuth O(n^2),0.228
+gemini_eff,dinic,10,benchmark,pass,False,206.68 vs 206.68; relerr=0.0e+00; cut-cert=True,exact integerised max-flow + min-cut,0.0
+gemini_eff,dinic,100,benchmark,pass,False,1851.9299999999996 vs 1851.93; relerr=2.5e-16; cut-cert=True,exact integerised max-flow + min-cut,0.004
+gemini_eff,dinic,1000,benchmark,pass,False,18980.290000000008 vs 18980.29; relerr=3.8e-16; cut-cert=True,exact integerised max-flow + min-cut,0.624
+gemini_eff,strassen_algorithm,8,benchmark,pass,False,rel. Frobenius err=0.0e+00,NumPy A@B,0.0
+gemini_eff,strassen_algorithm,128,benchmark,pass,False,rel. Frobenius err=9.5e-16,NumPy A@B,0.057
+gemini_eff,bubble_sort,1000,benchmark,pass,False,,equals sorted(),0.019
+gemini_eff,bubble_sort,10000,benchmark,pass,False,,equals sorted(),2.057
+gemini_eff,bubble_sort,100000,benchmark,pass,False,,equals sorted(),207.26
+gemini_eff,strassen_algorithm,1024,benchmark,pass,False,rel. Frobenius err=7.0e-15,NumPy A@B,21.018
+claude_eff,bubble_sort,1000,benchmark,pass,False,,equals sorted(),0.0
+claude_eff,bubble_sort,10000,benchmark,pass,False,,equals sorted(),0.001
+claude_eff,bubble_sort,100000,benchmark,pass,False,,equals sorted(),0.009

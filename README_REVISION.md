@@ -52,7 +52,8 @@ index for `--affinity` (on the i9-13900F, Windows typically numbers the P-core t
     #     validate_all.py --suite new first). Strassen n=1024 (~10 min per original run) in separate blocks, as in (b).
     #     Rough cost if the efficient versions are not faster: ~25 min per block for the first command (10 blocks ~4 h),
     #     ~35-60 min per block for the second (5 blocks ~3-5 h).
-    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --cases optimal_bst:1000,dinic:1000,bubble_sort:100000 --out results/controls/efficiency.csv
+    #     optimal_bst is NOT timed: all three *_eff versions fail validation (results/validation_new.csv).
+    python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --cases dinic:1000,bubble_sort:100000 --out results/controls/efficiency.csv
     python experiments/run_controls.py blocks --blocks 5 --affinity 0 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --cases strassen_algorithm:1024 --out results/controls/efficiency_strassen1024.csv
     # (d) compatible prompts (generated_code/<model>_compat/, already collected and validated)
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --arms chatgpt,chatgpt_compat,claude,claude_compat,gemini,gemini_compat --cases dinic:1000 --out results/controls/compat_dinic.csv

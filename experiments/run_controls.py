@@ -23,7 +23,7 @@ Examples (run from the repository root):
   python experiments/run_controls.py blocks --blocks 5 --cases strassen_algorithm:1024 --out results/controls/blocks_strassen1024.csv
   python experiments/run_controls.py ablations --blocks 10 --affinity 0 --out results/controls/ablations.csv
   python experiments/run_controls.py blocks --blocks 10 --cases "bubble_sort:10000:n10000_sorted,bubble_sort:10000:n10000_reversed,dinic:1000:V1000_sparse_connected_seed21" --out results/controls/blocks_inputs.csv
-  python experiments/run_controls.py blocks --blocks 10 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --cases optimal_bst:1000,dinic:1000,bubble_sort:100000 --out results/controls/efficiency.csv
+  python experiments/run_controls.py blocks --blocks 10 --arms chatgpt,chatgpt_eff,claude,claude_eff,gemini,gemini_eff --cases dinic:1000,bubble_sort:100000 --out results/controls/efficiency.csv
   python experiments/run_controls.py analyze --inp results/controls/blocks.csv
 """
 import argparse, copy, csv, importlib.util, json, math, os, platform, random, subprocess, sys, threading, time, uuid
