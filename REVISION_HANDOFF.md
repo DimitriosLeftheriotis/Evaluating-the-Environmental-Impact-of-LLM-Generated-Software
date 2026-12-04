@@ -189,6 +189,16 @@ and R3.4 whenever convenient (the timing comparison waits for the lab PC). Not y
    for all 3, but **ChatGPT and Claude return `sorted(arr)`** (no exchange sort; the prompt permits it), Gemini's
    is a real bubble sort; **optimal BST wrong for all 3** (see D4).
 
+## 4d. Lab PC, day 1 (3-4 December 2026)
+
+Ran (b) randomised blocks (`blocks.csv`, 10 blocks; `blocks_strassen1024.csv`, 5 blocks) and (d) efficiency
+(`efficiency.csv`, 10 blocks Dinic + bubble sort; `efficiency_strassen1024.csv`, 5 blocks), 23:42 to 13:19,
+570 runs, no errors. Effects in `results/controls/*_effects*.csv` (`_ref_claude`/`_ref_gemini` = each efficiency
+version against its own model's original). Windows build 26300.10075, Python 3.11.9, CodeCarbon 3.2.9.
+**`power_plan` column reads "unavailable"** in these four files: `powercfg` prints the plan name in the Greek OEM
+code page and the decode failed. The plan was Balanced (`381b4222-...`, checked 3 Dec before the runs). Fixed
+in `run_controls.py` (`encoding="oem"`) for the later runs. Results not yet written into the paper or letters.
+
 ---
 
 ## 5. Remaining work, in order

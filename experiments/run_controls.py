@@ -51,7 +51,7 @@ def power_plan():
     if platform.system() != "Windows":
         return ""
     try:
-        return subprocess.run(["powercfg", "/getactivescheme"], capture_output=True, text=True, timeout=10).stdout.strip()
+        return subprocess.run(["powercfg", "/getactivescheme"], capture_output=True, text=True, encoding="oem", errors="replace", timeout=10).stdout.strip()
     except Exception as e:
         return f"unavailable: {e}"
 
