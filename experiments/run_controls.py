@@ -14,7 +14,9 @@ Sub-commands
 Platform controls (recorded in every row): process affinity (--affinity, e.g. a P-core index on the
 i9-13900F), Windows power plan, CPU frequency before/after, session id, block, position.
 Optional hardware cross-check: --lhm samples CPU package power from LibreHardwareMonitor (WMI, Windows,
-run LHM as administrator), --marker-file writes wall-clock start/end markers for alignment with an
+run LHM as administrator; WMI was removed from LHM in v0.9.5), --rapl reads the cumulative CPU package energy
+(Intel RAPL) from Windows' built-in "Energy Meter" performance counters (no driver, no administrator rights),
+--marker-file writes wall-clock start/end markers for alignment with an
 external wall-power meter log; --idle-s measures an idle baseline at the start of every block.
 
 Examples (run from the repository root):
@@ -99,6 +101,55 @@ class PkgPowerSampler:
     def mean_power(self, t0, t1):
         pts = [p for t, p in self.samples if t0 <= t <= t1]
         return sum(pts) / len(pts) if pts else float("nan")
+
+
+class RaplCounterSampler:
+    """CPU package energy (J) from Windows' built-in Energy Meter counters (Intel RAPL, cumulative, in pWh).
+
+    A background thread records (wall time, cumulative energy) at `hz`; energy(t0, t1) interpolates the
+    cumulative counter linearly at t0 and t1, waiting (up to 2 s) for a sample after t1."""
+    COUNTER = r"\Energy Meter(RAPL_Package0_PKG)\Energy"
+
+    def __init__(self, hz=20):
+        self.dt = 1.0 / hz; self.samples = []; self._stop = False; self._err = None
+        threading.Thread(target=self._run, daemon=True).start()
+        t = time.time()
+        while len(self.samples) < 2 and time.time() - t < 5:
+            time.sleep(0.05)
+        if len(self.samples) < 2:
+            raise RuntimeError(f"Energy Meter counter unavailable: {self._err}")
+
+    def _run(self):
+        import win32pdh   # pywin32; the PDH query is created and used in this thread only
+        try:
+            q = win32pdh.OpenQuery(); h = win32pdh.AddEnglishCounter(q, self.COUNTER)
+        except Exception as e:
+            self._err = e; return
+        fmt = win32pdh.PDH_FMT_LARGE | win32pdh.PDH_FMT_NOCAP100
+        while not self._stop:
+            try:
+                win32pdh.CollectQueryData(q)
+                self.samples.append((time.time(), win32pdh.GetFormattedCounterValue(h, fmt)[1] * 3.6e-9))  # pWh -> J
+            except Exception as e:
+                self._err = e
+            time.sleep(self.dt)
+
+    def _at(self, t):
+        s = self.samples
+        for i in range(len(s) - 1):
+            if s[i][0] <= t <= s[i + 1][0]:
+                (ta, ea), (tb, eb) = s[i], s[i + 1]
+                return ea + (eb - ea) * (t - ta) / (tb - ta) if tb > ta else ea
+        return float("nan")
+
+    def energy(self, t0, t1):
+        w = time.time()
+        while (not self.samples or self.samples[-1][0] < t1) and time.time() - w < 2:
+            time.sleep(0.01)
+        return self._at(t1) - self._at(t0)
+
+    def mean_power(self, t0, t1):
+        return self.energy(t0, t1) / (t1 - t0) if t1 > t0 else float("nan")
 
 
 # ------------------------------------------------------------------ measurement primitive
@@ -212,7 +263,7 @@ def arms_generated(arms):
 def run_block(a, block, experiment):
     """Executed in a fresh child process (see cmd_blocks)."""
     import variants as V
-    m = meta(a); sampler = PkgPowerSampler() if a.lhm else None
+    m = meta(a); sampler = RaplCounterSampler() if a.rapl else (PkgPowerSampler() if a.lhm else None)
     idle_w = ""
     if a.idle_s and sampler:
         t0 = time.time(); time.sleep(a.idle_s); idle_w = sampler.mean_power(t0, time.time())
@@ -299,7 +350,7 @@ def main():
     ap.add_argument("--tracker", choices=["online", "offline", "none"], default="offline")
     ap.add_argument("--mps", type=float, default=15)
     ap.add_argument("--affinity", type=lambda s: [int(x) for x in s.split(",")], default=None)
-    ap.add_argument("--lhm", action="store_true"); ap.add_argument("--marker-file")
+    ap.add_argument("--lhm", action="store_true"); ap.add_argument("--rapl", action="store_true"); ap.add_argument("--marker-file")
     ap.add_argument("--idle-s", type=float, default=0); ap.add_argument("--pause-s", type=float, default=2)
     ap.add_argument("--between-s", type=float, default=30)
     a = ap.parse_args()
@@ -312,6 +363,8 @@ def main():
         keep += ["--affinity", ",".join(map(str, a.affinity))]
     if a.lhm:
         keep += ["--lhm"]
+    if a.rapl:
+        keep += ["--rapl"]
     if a.marker_file:
         keep += ["--marker-file", a.marker_file]
     a.passthrough = keep
