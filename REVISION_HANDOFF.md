@@ -209,7 +209,18 @@ same log-ratio t-interval as `analyze`, pairing by repetition). One CodeCarbon m
 timed out after 10 s) had no visible effect on the rows around it. **Caveat:** ChatGPT's Fibonacci is unstable
 under repetition (single call 0.23-1.5 s, 62-call region 14-282 s), probably garbage from its self-referencing
 nested helper building up across calls; treat its amplification ratio as unreliable. **Still to run: (c)
-hardware cross-check** (needs LibreHardwareMonitor as administrator). Results not yet written into the paper.
+hardware cross-check** (`--rapl`, see §4f). Results not yet written into the paper.
+
+## 4f. Hardware source for (c) changed (5 December 2026)
+
+LibreHardwareMonitor could not be used: v0.9.5+ has no WMI provider (the script read WMI), and v0.9.4 (last with
+WMI) exposed no CPU power sensor on the lab PC, only "GPU Package" (which the old `--lhm` code would have
+picked up by mistake, since it takes the first sensor with "Package" in its name). Windows itself exposes the
+RAPL counters as performance counters (`\Energy Meter(RAPL_Package0_PKG)\Energy`, cumulative, pWh; `Power` in
+mW). New option `--rapl` (`RaplCounterSampler` in `run_controls.py`, commit c3cc9c6) reads the cumulative energy
+at 20 Hz and interpolates it at each run's start and end. Checked: idle ~44-46 W, one busy core +22 W, energy
+and power counters agree; 1-block smoke test OK. §3.8(c), the three letters and README updated. LHM 0.9.4 and
+0.9.6 are in `C:\Users\Guest_User\Tools\` and are not needed.
 
 ---
 
@@ -235,7 +246,7 @@ hardware cross-check** (needs LibreHardwareMonitor as administrator). Results no
 - [ ] `git pull` on `revision-reproducibility`; close all applications; same Python and CodeCarbon versions.
 - [ ] Run the control experiments (`README_REVISION.md`, Section 3), preferably over two days. Priority:
   1. **(b) randomised blocks** → R1.2, R2.5, R3.2
-  2. **(c) hardware cross-check**, LibreHardwareMonitor running as administrator → R1.1, R2.4, R3.1
+  2. **(c) hardware cross-check** with `--rapl` (see §4f) → R1.1, R2.4, R3.1
   3. **(d) efficiency prompts** (two commands: 10 blocks of Dinic/bubble sort, < 4 h since optimal BST is dropped,
      5 blocks of Strassen n=1024 ≈ 3-5 h) → R2.8
   4. **(a) calibration**, **(d)-compat** (two commands), **(e) ablations**, **(f) input regimes**

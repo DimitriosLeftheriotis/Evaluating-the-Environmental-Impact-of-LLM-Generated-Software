@@ -44,8 +44,10 @@ index for `--affinity` (on the i9-13900F, Windows typically numbers the P-core t
     # (b) randomised blocks, 3 implementations + identical-code control, qualified cases
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --out results/controls/blocks.csv
     python experiments/run_controls.py blocks --blocks 5 --affinity 0 --cases strassen_algorithm:1024 --out results/controls/blocks_strassen1024.csv
-    # (c) hardware cross-check: start LibreHardwareMonitor as administrator, then add --lhm --idle-s 30
-    python experiments/run_controls.py blocks --blocks 5 --affinity 0 --lhm --idle-s 30 --cases lu_decomposition:1024,naive_matrix_multiplication:1024,bubble_sort:100000,lcs:10000,dinic:1000 --out results/controls/hardware.csv
+    # (c) hardware cross-check: --rapl reads the RAPL package-energy counter through Windows' built-in Energy Meter
+    #     performance counters (no driver or admin rights needed; LibreHardwareMonitor >= 0.9.5 has no WMI provider,
+    #     and v0.9.4 exposed no CPU power sensor on the lab PC). --lhm is kept for machines where LHM works.
+    python experiments/run_controls.py blocks --blocks 5 --affinity 0 --rapl --idle-s 30 --cases lu_decomposition:1024,naive_matrix_multiplication:1024,bubble_sort:100000,lcs:10000,dinic:1000 --out results/controls/hardware.csv
     #     or, with an external wall meter: --marker-file results/controls/markers.csv
     # (d) efficiency-oriented prompts for 4 cases (generated_code/<model>_eff/; collect with
     #     experiments/collect_generations.py, protocol in experiments/GENERATION_PROTOCOL.md, validate with
