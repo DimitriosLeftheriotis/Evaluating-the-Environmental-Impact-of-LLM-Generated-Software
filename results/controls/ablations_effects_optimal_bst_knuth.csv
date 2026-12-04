@@ -1,0 +1,28 @@
+case,size,metric,arm,ref,blocks,ratio,lo,hi
+dinic,1000,duration,dinic_representation:edge_list,dinic_representation:dict_of_dicts,10,3.4606474315002598,3.350251159775075,3.574681441481355
+dinic,1000,duration,dinic_representation:orig ChatGPT,dinic_representation:dict_of_dicts,10,2.0822999312325665,2.016443139193251,2.1503075982325544
+dinic,1000,duration,dinic_representation:orig Claude,dinic_representation:dict_of_dicts,10,2.8743199356327653,2.779407880527882,2.972473076102392
+dinic,1000,duration,dinic_representation:orig Gemini,dinic_representation:dict_of_dicts,10,1.7618218788120243,1.7007885585155575,1.8250453985708293
+dinic,1000,energy_kWh,dinic_representation:edge_list,dinic_representation:dict_of_dicts,10,3.5016575891143256,3.431735544479977,3.5730043042288084
+dinic,1000,energy_kWh,dinic_representation:orig ChatGPT,dinic_representation:dict_of_dicts,10,2.1014539088620343,2.0469923040452787,2.157364501246234
+dinic,1000,energy_kWh,dinic_representation:orig Claude,dinic_representation:dict_of_dicts,10,2.901561822174248,2.8474355299336915,2.9567169895134366
+dinic,1000,energy_kWh,dinic_representation:orig Gemini,dinic_representation:dict_of_dicts,10,1.7705477374921537,1.7371593906570522,1.8045778111085604
+dinic,1000,fn_time,dinic_representation:edge_list,dinic_representation:dict_of_dicts,10,3.5172049998531687,3.4568658018172758,3.5785974117042176
+dinic,1000,fn_time,dinic_representation:orig ChatGPT,dinic_representation:dict_of_dicts,10,2.114362717493481,2.0584378836744635,2.1718069496205503
+dinic,1000,fn_time,dinic_representation:orig Claude,dinic_representation:dict_of_dicts,10,2.920308891904561,2.869324675684283,2.972199032200154
+dinic,1000,fn_time,dinic_representation:orig Gemini,dinic_representation:dict_of_dicts,10,1.7747294367914066,1.7504971269905165,1.7992971969219387
+knapsack_01,1000,duration,knapsack_hoist:inside(orig Gemini),knapsack_hoist:hoisted,10,1.238160724872291,1.200907645871332,1.276569423041654
+knapsack_01,1000,energy_kWh,knapsack_hoist:inside(orig Gemini),knapsack_hoist:hoisted,10,1.2372453658642006,1.2012925500996756,1.2742741934305892
+knapsack_01,1000,fn_time,knapsack_hoist:inside(orig Gemini),knapsack_hoist:hoisted,10,1.228715187271905,1.193983786386761,1.2644568784316723
+naive_matrix_multiplication,1024,duration,naive_accumulator:accumulator+rowhoist,naive_accumulator:accumulator,10,1.042374873823419,1.0312803219833173,1.0535887812624873
+naive_matrix_multiplication,1024,duration,naive_accumulator:indexed(orig ChatGPT),naive_accumulator:accumulator,10,1.3287853786502184,1.307977493204845,1.349924285155937
+naive_matrix_multiplication,1024,duration,naive_accumulator:indexed(variant),naive_accumulator:accumulator,10,1.3194570326203412,1.2943733107596531,1.3450268531182263
+naive_matrix_multiplication,1024,energy_kWh,naive_accumulator:accumulator+rowhoist,naive_accumulator:accumulator,10,1.0449885953526812,1.0274981453202492,1.062776774236236
+naive_matrix_multiplication,1024,energy_kWh,naive_accumulator:indexed(orig ChatGPT),naive_accumulator:accumulator,10,1.3260740097342956,1.3041015691153461,1.3484166578264873
+naive_matrix_multiplication,1024,energy_kWh,naive_accumulator:indexed(variant),naive_accumulator:accumulator,10,1.313672905749071,1.284054757442661,1.3439742295228945
+naive_matrix_multiplication,1024,fn_time,naive_accumulator:accumulator+rowhoist,naive_accumulator:accumulator,10,1.0420565491882587,1.0310986245889777,1.0531309283231778
+naive_matrix_multiplication,1024,fn_time,naive_accumulator:indexed(orig ChatGPT),naive_accumulator:accumulator,10,1.3286485636846266,1.3079017763096534,1.3497244500746626
+naive_matrix_multiplication,1024,fn_time,naive_accumulator:indexed(variant),naive_accumulator:accumulator,10,1.3189930449463496,1.293729606718109,1.344749817568267
+optimal_bst,1000,duration,optimal_bst_knuth:knuth,optimal_bst_knuth:cubic(orig ChatGPT),10,0.01806920750192769,0.01607447691880102,0.020311470251690965
+optimal_bst,1000,energy_kWh,optimal_bst_knuth:knuth,optimal_bst_knuth:cubic(orig ChatGPT),10,0.0172653128862007,0.015684837493418997,0.019005044150663362
+optimal_bst,1000,fn_time,optimal_bst_knuth:knuth,optimal_bst_knuth:cubic(orig ChatGPT),10,0.017180033966577635,0.015618905909734436,0.018897198612919972

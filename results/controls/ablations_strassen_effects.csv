@@ -1,0 +1,13 @@
+case,size,metric,arm,ref,blocks,ratio,lo,hi
+strassen_algorithm,1024,duration,strassen_cutoff:cutoff=128,strassen_cutoff:cutoff=1,5,0.04209573270199838,0.0412226654045504,0.04298729095577809
+strassen_algorithm,1024,duration,strassen_cutoff:cutoff=16,strassen_cutoff:cutoff=1,5,0.0477813614574683,0.047328548033357655,0.048238507150485874
+strassen_algorithm,1024,duration,strassen_cutoff:cutoff=32,strassen_cutoff:cutoff=1,5,0.04113683272074075,0.040775018868995296,0.04150185709861092
+strassen_algorithm,1024,duration,strassen_cutoff:cutoff=64,strassen_cutoff:cutoff=1,5,0.04036875350301321,0.03940479405590721,0.04135629428934272
+strassen_algorithm,1024,energy_kWh,strassen_cutoff:cutoff=128,strassen_cutoff:cutoff=1,5,0.05099230241977457,0.029133048686612692,0.08925309994297323
+strassen_algorithm,1024,energy_kWh,strassen_cutoff:cutoff=16,strassen_cutoff:cutoff=1,5,0.04737087967209798,0.04662454135255951,0.04812916493783801
+strassen_algorithm,1024,energy_kWh,strassen_cutoff:cutoff=32,strassen_cutoff:cutoff=1,5,0.04088688137859384,0.04035195072415191,0.041428903407800206
+strassen_algorithm,1024,energy_kWh,strassen_cutoff:cutoff=64,strassen_cutoff:cutoff=1,5,0.04188095812688282,0.03780501305600658,0.046396350955552154
+strassen_algorithm,1024,fn_time,strassen_cutoff:cutoff=128,strassen_cutoff:cutoff=1,5,0.041985223496668035,0.04099934831591849,0.04299480514866509
+strassen_algorithm,1024,fn_time,strassen_cutoff:cutoff=16,strassen_cutoff:cutoff=1,5,0.047776091051623636,0.04732527480215003,0.04823120173555407
+strassen_algorithm,1024,fn_time,strassen_cutoff:cutoff=32,strassen_cutoff:cutoff=1,5,0.041087971407120796,0.04067990918142841,0.0415001269256299
+strassen_algorithm,1024,fn_time,strassen_cutoff:cutoff=64,strassen_cutoff:cutoff=1,5,0.0403633804644196,0.03939600306098509,0.04135451202990011

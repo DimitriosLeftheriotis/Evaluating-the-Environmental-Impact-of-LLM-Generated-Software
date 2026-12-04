@@ -1,0 +1,13 @@
+case,size,metric,arm,ref,blocks,ratio,lo,hi
+matrix_determinant,128,duration,claude_compat,chatgpt_compat,10,1.2764950713025147,0.5457970797346582,2.9854312666014473
+matrix_determinant,128,duration,gemini_compat,chatgpt_compat,10,1.0839410175835358,0.4989239417678691,2.354924330624089
+matrix_determinant,128,energy_kWh,claude_compat,chatgpt_compat,10,1.2903243415069232,0.18116759089357742,9.190037236093197
+matrix_determinant,128,energy_kWh,gemini_compat,chatgpt_compat,10,0.912848999028852,0.15301775268039577,5.445729534196303
+matrix_determinant,128,fn_time,claude_compat,chatgpt_compat,10,1.0172597176833194,1.0025246040155738,1.032211408155197
+matrix_determinant,128,fn_time,gemini_compat,chatgpt_compat,10,1.0006308429103614,0.9849547640090358,1.0165564149444686
+matrix_determinant,1024,duration,claude_compat,chatgpt_compat,10,0.9873221137917757,0.97799299800236,0.9967402204038149
+matrix_determinant,1024,duration,gemini_compat,chatgpt_compat,10,0.9900404016805222,0.9761786976944477,1.0040989413871995
+matrix_determinant,1024,energy_kWh,claude_compat,chatgpt_compat,10,0.9665625918357639,0.9341534003235339,1.0000961765088094
+matrix_determinant,1024,energy_kWh,gemini_compat,chatgpt_compat,10,0.9682064830598494,0.9325599965702056,1.005215532820199
+matrix_determinant,1024,fn_time,claude_compat,chatgpt_compat,10,0.987316318940441,0.9779770635889329,0.9967447601162063
+matrix_determinant,1024,fn_time,gemini_compat,chatgpt_compat,10,0.9893203865652842,0.9748315541690408,1.0040245651547326

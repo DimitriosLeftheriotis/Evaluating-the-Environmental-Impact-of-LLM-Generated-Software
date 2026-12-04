@@ -199,6 +199,18 @@ version against its own model's original). Windows build 26300.10075, Python 3.1
 code page and the decode failed. The plan was Balanced (`381b4222-...`, checked 3 Dec before the runs). Fixed
 in `run_controls.py` (`encoding="oem"`) for the later runs. Results not yet written into the paper or letters.
 
+## 4e. Lab PC, day 2 (4 December 2026)
+
+Ran (a) calibration + amplification (`calibration.csv`, 4.6 h), (d)-compat (`compat_dinic.csv`,
+`compat_determinant.csv`), (e) ablations (`ablations.csv`, `ablations_strassen.csv`) and (f) input regimes
+(`inputs.csv`), 15:54 to 23:42, 2,335 rows, no errors, power plan recorded correctly. Effects in
+`results/controls/*_effects*.csv`; amplification per-call ratios in `amplification_effects.csv` (ad hoc script,
+same log-ratio t-interval as `analyze`, pairing by repetition). One CodeCarbon message at 20:27 (socket count
+timed out after 10 s) had no visible effect on the rows around it. **Caveat:** ChatGPT's Fibonacci is unstable
+under repetition (single call 0.23-1.5 s, 62-call region 14-282 s), probably garbage from its self-referencing
+nested helper building up across calls; treat its amplification ratio as unreliable. **Still to run: (c)
+hardware cross-check** (needs LibreHardwareMonitor as administrator). Results not yet written into the paper.
+
 ---
 
 ## 5. Remaining work, in order
