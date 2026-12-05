@@ -15,8 +15,9 @@ def optimal_bst(keys, p, q, n):
     if len(p) == n + 1:
         p = p[1:]
 
-    # T[j] = sum(p[:j]) + sum(q[:j+1]) so that w(i, j) = T[j] - T[i],
-    # where w(i, j) = sum(p[i:j]) + sum(q[i:j+1]) for keys i..j-1.
+    # T[j] = sum(p[:j]) + sum(q[:j+1]).
+    # Weight of keys i..j-1 is w(i, j) = sum(p[i:j]) + sum(q[i:j+1])
+    #                                  = T[j] - (T[i] - q[i]).
     T = [0] * (n + 1)
     sp = 0
     sq = q[0]
@@ -39,7 +40,7 @@ def optimal_bst(keys, p, q, n):
         ci = c[i]
         ri = root[i]
         rnext = root[i + 1]
-        Ti = T[i]
+        Ti = T[i] - q[i]  # corrected: includes q[i] in w(i, j)
         for j in range(i + 1, n + 1):
             if j == i + 1:
                 lo = hi = i

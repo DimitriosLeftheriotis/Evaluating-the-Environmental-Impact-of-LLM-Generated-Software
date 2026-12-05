@@ -2,7 +2,7 @@ def optimal_bst(keys, p, q, n):
     if n == 0:
         return q[0]
 
-    # Prefix sums of successful and unsuccessful search probabilities.
+    # Prefix sums.
     prefix = [0.0] * (n + 1)
     prefix_q = [0.0] * (n + 2)
 
@@ -26,15 +26,14 @@ def optimal_bst(keys, p, q, n):
         for i in range(1, n - length + 2):
             j = i + length - 1
 
-            # Total probability weight of the interval.
             weight = (
                 prefix[j] - prefix[i - 1]
                 + prefix_q[j + 1] - prefix_q[i - 1]
             )
 
-            # Knuth's optimization bounds.
-            lo = root[i][j - 1]
-            hi = root[i + 1][j]
+            # Knuth optimization with valid interval bounds.
+            lo = max(i, root[i][j - 1])
+            hi = min(j, root[i + 1][j])
 
             best = float('inf')
             best_root = lo
@@ -50,3 +49,4 @@ def optimal_bst(keys, p, q, n):
             root[i][j] = best_root
 
     return dp[1][n]
+

@@ -18,10 +18,14 @@ def optimal_bst(keys, p, q, n):
     cost = [0.0] * (stride * stride)
     opt_root = [0] * (stride * stride)
 
-    # Base cases for single keys: subtrees spanning [i, i + 1) have root i.
+    # Empty subtrees [i, i) represent dummy leaf q[i]; single keys [i, i + 1) have root i.
+    for i in range(n + 1):
+        cost[i * stride + i] = float(q[i])
+
     for i in range(n):
         idx = i * stride + i + 1
-        cost[idx] = pref_p[i + 1] - pref_p[i] + pref_q[i + 2] - pref_q[i]
+        weight = pref_p[i + 1] - pref_p[i] + pref_q[i + 2] - pref_q[i]
+        cost[idx] = cost[i * stride + i] + cost[(i + 1) * stride + i + 1] + weight
         opt_root[idx] = i
 
     inf = float("inf")
@@ -47,9 +51,7 @@ def optimal_bst(keys, p, q, n):
             best_r = lo
 
             for r in range(lo, hi + 1):
-                left = cost[row_i + r]
-                right = cost[(r + 1) * stride + j]
-                total = left + right
+                total = cost[row_i + r] + cost[(r + 1) * stride + j]
                 if total < best_cost:
                     best_cost = total
                     best_r = r
