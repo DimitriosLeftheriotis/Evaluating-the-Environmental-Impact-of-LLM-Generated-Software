@@ -53,3 +53,12 @@ gemini_eff,strassen_algorithm,1024,benchmark,pass,False,rel. Frobenius err=7.0e-
 claude_eff,bubble_sort,1000,benchmark,pass,False,,equals sorted(),0.0
 claude_eff,bubble_sort,10000,benchmark,pass,False,,equals sorted(),0.001
 claude_eff,bubble_sort,100000,benchmark,pass,False,,equals sorted(),0.009
+chatgpt_eff_fix,optimal_bst,10,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),0.0
+chatgpt_eff_fix,optimal_bst,100,benchmark,pass,False,relerr=1.37e-16,Knuth O(n^2),0.002
+chatgpt_eff_fix,optimal_bst,1000,benchmark,pass,False,relerr=1.09e-15,Knuth O(n^2),0.293
+claude_eff_fix,optimal_bst,10,benchmark,pass,False,relerr=2.51e-16,Knuth O(n^2),0.0
+claude_eff_fix,optimal_bst,100,benchmark,pass,False,relerr=0.00e+00,Knuth O(n^2),0.002
+claude_eff_fix,optimal_bst,1000,benchmark,pass,False,relerr=1.09e-15,Knuth O(n^2),0.249
+gemini_eff_fix,optimal_bst,10,benchmark,FAIL,False,relerr=inf,Knuth O(n^2),0.0
+gemini_eff_fix,optimal_bst,100,benchmark,FAIL,False,relerr=inf,Knuth O(n^2),0.002
+gemini_eff_fix,optimal_bst,1000,benchmark,FAIL,False,relerr=inf,Knuth O(n^2),0.193
