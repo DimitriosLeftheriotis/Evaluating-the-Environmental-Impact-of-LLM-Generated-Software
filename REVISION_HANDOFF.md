@@ -248,6 +248,15 @@ determinant correct) and §4.9.1. Results also worked into §4.6.3, §4.9 (Stras
 knapsack/Dinic), RQ1/RQ3/RQ4, §5.2, §5.3, §5.6, threats, conclusion and abstract. Extra analysis files:
 `results/controls/blocks_pairwise33.csv` (all 33 pairs from the blocks). PDF not recompiled (no LaTeX here).
 
+## 4i. Letters completed (5 December 2026)
+
+All 14 `[AUTHORS]` markers filled (the three "before sending" notes deleted) with the control results; replaced
+runs carry normal body formatting. Protocol descriptions in the letters corrected to the design as run (same
+corrections as §3.8), "specifies" changed to past tense where done, D3 added to the replies to R1.3 and R3.4,
+"4.11" added to the "Changes:" lines, and three empty magenta runs left over from 1 Dec removed. Open the
+letters in Word once to check their appearance. Remaining: recompile the PDF (Overleaf), final checks, tag
+`R1`, make the repository public, merge into `main`, submit.
+
 ---
 
 ## 5. Remaining work, in order
