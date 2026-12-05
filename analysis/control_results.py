@@ -189,6 +189,17 @@ def efficiency():
             for m in ("chatgpt", "claude", "gemini"):
                 say(f"  {case:20s} {n:7d} {m:7s} {fmt(*ratio_ci(block_lr(g, m, m + '_eff', 'fn_time')))}  "
                     f"median {g[g.arm == m].fn_time.median():.3f} s -> {g[g.arm == m + '_eff'].fn_time.median():.4f} s")
+    # Post-feedback implementations (5 Dec 2026): the author returned the validation failure to the model in the
+    # same chat (one round; two for Gemini's optimal BST). They are logged under the same *_eff arm names as the
+    # first answers above, so the two are kept apart by file: efficiency.csv holds the first answers.
+    say("\n== (d) Efficiency-oriented prompts after feedback (duration, vs. the same model's original) ==")
+    for f in ("efficiency_bst", "efficiency_bubble"):
+        d = load(f)
+        for (case, n), g in d.groupby(["case", "size"]):
+            for m in ("chatgpt", "claude", "gemini"):
+                if m + "_eff" in set(g.arm):
+                    say(f"  {case:20s} {n:7d} {m:7s} {fmt(*ratio_ci(block_lr(g, m, m + '_eff', 'fn_time')), d=4)}  "
+                        f"median {g[g.arm == m].fn_time.median():.3f} s -> {g[g.arm == m + '_eff'].fn_time.median():.4f} s")
     say("\n== (d) Compatible prompts ==")
     g = load("compat_dinic")
     for m in ("chatgpt", "claude", "gemini"):

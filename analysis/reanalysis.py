@@ -15,7 +15,7 @@ from load_logs import load_runs
 LLMS = ["chatgpt", "claude", "gemini"]
 PAIRS = list(itertools.combinations(LLMS, 2))
 RNG = np.random.default_rng(20261120)
-EXCLUDED_INVALID = {("matrix_determinant", 1024)}      # failed correctness / provenance (Section 3.2)
+EXCLUDED_INVALID = {("matrix_determinant", 1024)}      # first-generation determinant: failed correctness / provenance (Section 3.2)
 
 
 def holm(p):
@@ -152,29 +152,9 @@ def autocorrelation(d, cases, metric="duration"):
     return pd.DataFrame(rows)
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--repo", required=True); ap.add_argument("--out", default="results")
-    a = ap.parse_args(); out = Path(a.out); out.mkdir(exist_ok=True, parents=True)
-    d = load_runs(Path(a.repo))
-    s = summarise(d); cls = classify(s)
-    s["class"] = [cls[(r.algorithm, r["size"])] for _, r in s.iterrows()]
-    s.to_csv(out / "case_summary.csv", index=False)
-    C = sorted([k for k, v in cls.items() if v == "C"], key=lambda k: (k[0], k[1]))
-    Q = [k for k in C if k not in EXCLUDED_INVALID]
-    summary = {"class_counts": pd.Series(cls).value_counts().to_dict(), "classC": C}
-
-    # ---- reproduction of the submitted analysis (12 cases, 36 tests)
-    r12E = pairwise_tests(d, C, "E_mWh"); r12t = pairwise_tests(d, C, "duration")
-    r12E.to_csv(out / "tests_submitted_energy.csv", index=False); r12t.to_csv(out / "tests_submitted_duration.csv", index=False)
-    summary["submitted"] = dict(welch_unadj=int((r12E.p_welch < .05).sum()), welch_holm=int(r12E.holm_welch.sum()),
-                                mwu_unadj=int((r12E.p_mwu < .05).sum()), mwu_holm=int(r12E.holm_mwu.sum()),
-                                agree=int((r12E.holm_welch == r12E.holm_mwu).sum()),
-                                dur_mwu_holm=int(r12t.holm_mwu.sum()), dur_welch_holm=int(r12t.holm_welch.sum()))
-    totals = s.groupby("llm").E_mean.sum() / 1000
-    summary["totals_all63_Wh"] = totals.round(3).to_dict()
-    summary["scores_submitted"] = {k: round(v, 3) for k, v in scores(s, C).items()}
-
-    # ---- qualified primary analysis (class C, correctness-qualified: 11 cases, 33 tests)
+def qualified_block(d, s, Q, out, tag):
+    """Pairwise tests with bootstrap CIs and TOST, scores, totals and sensitivity over the case set Q."""
+    summary = {}
     rQE = pairwise_tests(d, Q, "E_mWh"); rQt = pairwise_tests(d, Q, "duration")
     for r in (rQE, rQt):
         lo, hi, eq5, eq10, ci_lo, ci_hi = [], [], [], [], [], []
@@ -188,7 +168,7 @@ def main():
             l5, h5, e5 = tost_logratio(x, y, 0.05); _, _, e10 = tost_logratio(x, y, 0.10)
             lo.append(l5); hi.append(h5); eq5.append(e5); eq10.append(e10)
         r["boot95_lo"], r["boot95_hi"], r["tost90_lo"], r["tost90_hi"], r["equiv_5pct"], r["equiv_10pct"] = ci_lo, ci_hi, lo, hi, eq5, eq10
-    rQE.to_csv(out / "tests_qualified_energy.csv", index=False); rQt.to_csv(out / "tests_qualified_duration.csv", index=False)
+    rQE.to_csv(out / f"tests_{tag}_energy.csv", index=False); rQt.to_csv(out / f"tests_{tag}_duration.csv", index=False)
     rbE = robust_best(rQE, Q); rbt = robust_best(rQt, Q)
     summary["qualified"] = dict(
         n_cases=len(Q), n_tests=len(rQE),
@@ -220,8 +200,7 @@ def main():
         sub = [k for k in Q if k[0] != alg]
         loo[alg] = {k: round(v, 3) for k, v in scores(s, sub, "E_mean", "algorithm").items()}
     summary["loo_algorithm_scores"] = loo
-    # matrix family without ChatGPT (cross-session) comparisons
-    # family scores (case-weighted) for qualified set
+    # family scores (case-weighted and algorithm-balanced)
     fam = {}
     for f in ["dynamic_programming", "graph", "matrix", "sorting"]:
         sub = [k for k in Q if s[(s.algorithm == k[0])].family.iloc[0] == f]
@@ -230,20 +209,63 @@ def main():
                           case={k: round(v, 3) for k, v in scores(s, sub, "E_mean", "case").items()},
                           algorithm={k: round(v, 3) for k, v in scores(s, sub, "E_mean", "algorithm").items()})
     summary["family_scores_Q"] = fam
-    # totals over qualified set with bootstrap CIs (energy, Wh) and ratio CIs
+    # totals over Q with bootstrap CIs (energy, Wh) and ratio CIs
+    inQ = s.apply(lambda r: (r.algorithm, r["size"]) in Q, axis=1)
     bt = boot_totals(d, Q)
-    point = {m: s[(s.llm == m) & s.apply(lambda r: (r.algorithm, r["size"]) in Q, axis=1)].E_mean.sum() / 1000 for m in LLMS}
+    point = {m: s[(s.llm == m) & inQ].E_mean.sum() / 1000 for m in LLMS}
     summary["totals_Q_Wh"] = {m: dict(point=round(point[m], 3), ci=[round(x / 1000, 3) for x in np.percentile(bt[m], [2.5, 97.5])]) for m in LLMS}
     summary["totals_Q_ratios"] = {f"{a}/{b}": dict(point=round(point[a] / point[b], 4),
                                   ci=[round(x, 4) for x in np.percentile(bt[a] / bt[b], [2.5, 97.5])]) for a, b in PAIRS}
     btt = boot_totals(d, Q, metric="duration")
-    pt = {m: s[(s.llm == m) & s.apply(lambda r: (r.algorithm, r["size"]) in Q, axis=1)].t_mean.sum() for m in LLMS}
+    pt = {m: s[(s.llm == m) & inQ].t_mean.sum() for m in LLMS}
     summary["totals_Q_duration_s"] = {m: dict(point=round(pt[m], 1), ci=[round(x, 1) for x in np.percentile(btt[m], [2.5, 97.5])]) for m in LLMS}
-    # totals excluding Strassen 1024 and excluding all cross-session matrix comparisons
-    Qns = [k for k in Q if k != ("strassen_algorithm", 1024)]
-    summary["totals_Q_noStrassen_Wh"] = {m: round(s[(s.llm == m) & s.apply(lambda r: (r.algorithm, r["size"]) in Qns, axis=1)].E_mean.sum() / 1000, 3) for m in LLMS}
-    Qnm = [k for k in Q if s[s.algorithm == k[0]].family.iloc[0] != "matrix"]
-    summary["totals_Q_noMatrix_Wh"] = {m: round(s[(s.llm == m) & s.apply(lambda r: (r.algorithm, r["size"]) in Qnm, axis=1)].E_mean.sum() / 1000, 3) for m in LLMS}
+    # totals excluding Strassen 1024 and excluding the matrix family
+    def tot(cases):
+        return {m: round(s[(s.llm == m) & s.apply(lambda r: (r.algorithm, r["size"]) in cases, axis=1)].E_mean.sum() / 1000, 3) for m in LLMS}
+    summary["totals_Q_noStrassen_Wh"] = tot([k for k in Q if k != ("strassen_algorithm", 1024)])
+    summary["totals_Q_noMatrix_Wh"] = tot([k for k in Q if s[s.algorithm == k[0]].family.iloc[0] != "matrix"])
+    return summary
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--repo", required=True); ap.add_argument("--out", default="results")
+    a = ap.parse_args(); out = Path(a.out); out.mkdir(exist_ok=True, parents=True)
+
+    # ---- submitted data: first-generation determinants (1890 runs)
+    d0 = load_runs(Path(a.repo), determinant="original")
+    s0 = summarise(d0); cls0 = classify(s0)
+    s0["class"] = [cls0[(r.algorithm, r["size"])] for _, r in s0.iterrows()]
+    s0.to_csv(out / "case_summary_submitted.csv", index=False)
+    C0 = sorted([k for k, v in cls0.items() if v == "C"], key=lambda k: (k[0], k[1]))
+    Q0 = [k for k in C0 if k not in EXCLUDED_INVALID]
+    summary = {"class_counts": pd.Series(cls0).value_counts().to_dict(), "classC": C0}
+
+    # reproduction of the submitted analysis (12 cases, 36 tests)
+    r12E = pairwise_tests(d0, C0, "E_mWh"); r12t = pairwise_tests(d0, C0, "duration")
+    r12E.to_csv(out / "tests_submitted_energy.csv", index=False); r12t.to_csv(out / "tests_submitted_duration.csv", index=False)
+    summary["submitted"] = dict(welch_unadj=int((r12E.p_welch < .05).sum()), welch_holm=int(r12E.holm_welch.sum()),
+                                mwu_unadj=int((r12E.p_mwu < .05).sum()), mwu_holm=int(r12E.holm_mwu.sum()),
+                                agree=int((r12E.holm_welch == r12E.holm_mwu).sum()),
+                                dur_mwu_holm=int(r12t.holm_mwu.sum()), dur_welch_holm=int(r12t.holm_welch.sum()))
+    summary["totals_all63_Wh"] = (s0.groupby("llm").E_mean.sum() / 1000).round(3).to_dict()
+    summary["scores_submitted"] = {k: round(v, 3) for k, v in scores(s0, C0).items()}
+
+    # sensitivity: the submitted data without the determinant at n=1024 (11 cases, 33 tests).
+    # Run first so that its bootstrap draws are the ones reported before the compatible
+    # determinants were measured.
+    summary["excl_determinant"] = qualified_block(d0, s0, Q0, out, "excl_determinant")
+
+    # ---- primary analysis: compatible determinants at every size (5 Dec 2026), other 60 cases as submitted
+    d = load_runs(Path(a.repo), determinant="compatible")
+    s = summarise(d); cls = classify(s)
+    s["class"] = [cls[(r.algorithm, r["size"])] for _, r in s.iterrows()]
+    s.to_csv(out / "case_summary.csv", index=False)
+    Q = sorted([k for k, v in cls.items() if v == "C"], key=lambda k: (k[0], k[1]))
+    summary["revised"] = dict(class_counts=pd.Series(cls).value_counts().to_dict(), classC=Q,
+                              totals_all63_Wh=(s.groupby("llm").E_mean.sum() / 1000).round(3).to_dict(),
+                              determinant_cases={f"{alg}@{n}": cls[(alg, n)] for alg, n in cls if alg == "matrix_determinant"})
+    summary.update(qualified_block(d, s, Q, out, "qualified"))
+
     # dependence diagnostics
     ac = autocorrelation(d, Q); ac.to_csv(out / "dependence_diagnostics.csv", index=False)
     summary["dependence"] = dict(lag1_median=round(ac.lag1.median(), 3), lag1_iqr=[round(x, 3) for x in ac.lag1.quantile([.25, .75])],
@@ -252,18 +274,18 @@ def main():
     x = d[(d.algorithm == "naive_matrix_multiplication") & (d["size"] == 1024) & (d.llm == "gemini")].duration.to_numpy()
     y = d[(d.algorithm == "naive_matrix_multiplication") & (d["size"] == 1024) & (d.llm == "chatgpt")].duration.to_numpy()
     summary["identical_code_gap"] = dict(ratio=round(x.mean() / y.mean(), 4), ci=[round(v, 4) for v in boot_ratio(x, y)])
-    # estimator mechanism: energy-implied CPU integration time
-    d["t_cpu"] = d.cpu_energy * 3.6e6 / d.cpu_power
-    d["gap"] = d.duration - d.t_cpu
+    # estimator mechanism (submitted 1890 runs): energy-implied CPU integration time
+    d0["t_cpu"] = d0.cpu_energy * 3.6e6 / d0.cpu_power
+    d0["gap"] = d0.duration - d0.t_cpu
     bins = [0, 0.005, 0.0125, 0.02, 0.03, 0.04, 0.05, 0.06, 0.1, 1, 10, 1e4]
-    summary["t_cpu_hist"] = {str(k): int(v) for k, v in pd.cut(d.t_cpu, bins).value_counts().sort_index().items()}
-    reg = d[d.t_cpu > 0.045]; unreg = d[d.t_cpu <= 0.045]
+    summary["t_cpu_hist"] = {str(k): int(v) for k, v in pd.cut(d0.t_cpu, bins).value_counts().sort_index().items()}
+    reg = d0[d0.t_cpu > 0.045]; unreg = d0[d0.t_cpu <= 0.045]
     summary["mechanism"] = dict(n_unsampled=len(unreg), n_sampled=len(reg), unsampled_tcpu_max_ms=round(unreg.t_cpu.max() * 1000, 2),
                                 sampled_tcpu_min_ms=round(reg.t_cpu.min() * 1000, 2),
                                 gap_median_s=round(reg.gap.median(), 3), gap_iqr=[round(v, 3) for v in reg.gap.quantile([.25, .75])],
                                 unsampled_duration_median=round(unreg.duration.median(), 3))
     # per-case fraction of sampled runs (explains class A/B)
-    frac = d.assign(sampled=d.t_cpu > 0.045).groupby(["algorithm", "size", "llm"]).sampled.mean().reset_index()
+    frac = d0.assign(sampled=d0.t_cpu > 0.045).groupby(["algorithm", "size", "llm"]).sampled.mean().reset_index()
     frac.to_csv(out / "sampled_fraction.csv", index=False)
     json.dump(summary, open(out / "summary.json", "w"), indent=1, default=str)
     print(json.dumps(summary, indent=1, default=str))

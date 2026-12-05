@@ -13,10 +13,30 @@ the repository root. Measurements in the original campaign used Python 3.11.9 an
 
 `reanalysis.py` reproduces the submitted analysis exactly (36 tests: 24/18 Welch, 26/20 Mann-Whitney,
 32 agreements; totals 10.09/9.79/10.37 Wh; scores 1.16/1.08/1.22) and computes the revision's analyses:
-correctness-qualified family (33 tests), bootstrap CIs, TOST equivalence (5%, 10%), case- and
-algorithm-balanced scores, leave-one-algorithm-out, totals with CIs, dependence diagnostics, the
-identical-code gap and the metering mechanism (t_E = CPU energy / CPU power). Outputs: `results/stats/*.csv`,
-`summary.json`; figures `fig4.pdf` (Figure 1 of the revision) and `fig5.pdf` (Figure 5).
+bootstrap CIs, TOST equivalence (5%, 10%), case- and algorithm-balanced scores, leave-one-algorithm-out,
+totals with CIs, dependence diagnostics, the identical-code gap and the metering mechanism
+(t_E = CPU energy / CPU power). Outputs: `results/stats/*.csv`, `summary.json`; figures `fig4.pdf`
+(Figure 1 of the revision) and `fig5.pdf` (Figure 5).
+
+Determinant. The first-generation determinants failed validation (Section 3.2). In the revision's primary
+analysis (`tests_qualified_*.csv`, `case_summary.csv`, top-level keys of `summary.json`) they are replaced,
+at every size, by the compatible-prompt determinants, measured with the original protocol (same inputs,
+sizes and ten runs, online tracker) on 5 Dec 2026:
+
+    python benchmarks/determinant_compat_runner.py      # writes results/<model>_compat/matrix/matrix_determinant/
+
+This gives 12 resolvable cases and 36 tests. The other 60 cases are the submitted logs. The analysis of the
+submitted data without the determinant at n=1024 (11 cases, 33 tests) is kept as a sensitivity analysis:
+`tests_excl_determinant_*.csv` and `summary.json["excl_determinant"]`. `case_summary_submitted.csv` holds
+the per-case summary of the submitted data. `analysis/load_logs.py` loads either version
+(`load_runs(determinant="original" | "compatible")`).
+
+The submitted pipeline (`analysis/mwu_analysis.py` and `analysis/aggregates.py`, Tables 8 and 9) takes the
+same choice as an optional third argument:
+
+    python -I analysis/mwu_analysis.py results analysis_out/tests              # submitted data
+    python -I analysis/mwu_analysis.py results analysis_out/tests compatible   # compatible determinants
+    python -I analysis/aggregates.py analysis_out/tests
 
 ## 2. Correctness, completion and input-mutation validation
 

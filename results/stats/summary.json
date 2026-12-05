@@ -73,20 +73,370 @@
   "claude": 1.081,
   "gemini": 1.224
  },
+ "excl_determinant": {
+  "qualified": {
+   "n_cases": 11,
+   "n_tests": 33,
+   "welch_unadj": 21,
+   "welch_holm": 15,
+   "mwu_unadj": 23,
+   "mwu_holm": 17,
+   "agree": 29,
+   "dur_welch_holm": 15,
+   "dur_mwu_holm": 18,
+   "equiv5": 14,
+   "equiv10": 19,
+   "dur_equiv5": 17,
+   "dur_equiv10": 21,
+   "robust_best_welch": {
+    "dinic@1000": "gemini",
+    "naive_matrix_multiplication@1024": "claude",
+    "strassen_algorithm@1024": "gemini"
+   },
+   "robust_best_mwu": {
+    "dinic@1000": "gemini",
+    "lcs@10000": "gemini",
+    "naive_matrix_multiplication@1024": "claude",
+    "strassen_algorithm@128": "gemini",
+    "strassen_algorithm@1024": "gemini"
+   },
+   "robust_worst_welch": {
+    "dinic@1000": "claude",
+    "knapsack_01@1000": "gemini",
+    "naive_matrix_multiplication@1024": "gemini",
+    "strassen_algorithm@1024": "claude"
+   },
+   "robust_worst_mwu": {
+    "dinic@1000": "claude",
+    "knapsack_01@1000": "gemini",
+    "naive_matrix_multiplication@1024": "gemini",
+    "strassen_algorithm@1024": "claude"
+   },
+   "robust_best_dur_welch": {
+    "bubble_sort@10000": "chatgpt",
+    "dinic@1000": "gemini",
+    "naive_matrix_multiplication@1024": "claude",
+    "strassen_algorithm@1024": "gemini"
+   },
+   "robust_best_dur_mwu": {
+    "bubble_sort@10000": "chatgpt",
+    "dinic@1000": "gemini",
+    "lcs@10000": "gemini",
+    "naive_matrix_multiplication@1024": "claude",
+    "strassen_algorithm@1024": "gemini"
+   },
+   "wins_energy": {
+    "chatgpt": 3,
+    "claude": 3,
+    "gemini": 5
+   },
+   "wins_duration": {
+    "chatgpt": 4,
+    "claude": 2,
+    "gemini": 5
+   }
+  },
+  "scores_Q": {
+   "case": {
+    "chatgpt": 1.0683,
+    "claude": 1.0891,
+    "gemini": 1.0693
+   },
+   "algorithm": {
+    "chatgpt": 1.0747,
+    "claude": 1.098,
+    "gemini": 1.0837
+   }
+  },
+  "scores_Q_duration": {
+   "case": {
+    "chatgpt": 1.0556,
+    "claude": 1.073,
+    "gemini": 1.0691
+   },
+   "algorithm": {
+    "chatgpt": 1.0647,
+    "claude": 1.0819,
+    "gemini": 1.083
+   }
+  },
+  "loo_algorithm_scores": {
+   "bubble_sort": {
+    "chatgpt": 1.084,
+    "claude": 1.109,
+    "gemini": 1.093
+   },
+   "dinic": {
+    "chatgpt": 1.053,
+    "claude": 1.034,
+    "gemini": 1.095
+   },
+   "edit_distance": {
+    "chatgpt": 1.077,
+    "claude": 1.102,
+    "gemini": 1.095
+   },
+   "knapsack_01": {
+    "chatgpt": 1.081,
+    "claude": 1.111,
+    "gemini": 1.068
+   },
+   "lcs": {
+    "chatgpt": 1.081,
+    "claude": 1.107,
+    "gemini": 1.095
+   },
+   "lu_decomposition": {
+    "chatgpt": 1.084,
+    "claude": 1.111,
+    "gemini": 1.093
+   },
+   "naive_matrix_multiplication": {
+    "chatgpt": 1.054,
+    "claude": 1.111,
+    "gemini": 1.039
+   },
+   "optimal_bst": {
+    "chatgpt": 1.084,
+    "claude": 1.1,
+    "gemini": 1.083
+   },
+   "strassen_algorithm": {
+    "chatgpt": 1.074,
+    "claude": 1.099,
+    "gemini": 1.095
+   }
+  },
+  "family_scores_Q": {
+   "dynamic_programming": {
+    "cases": [
+     "edit_distance@10000",
+     "knapsack_01@1000",
+     "lcs@10000",
+     "optimal_bst@1000"
+    ],
+    "case": {
+     "chatgpt": 1.025,
+     "claude": 1.044,
+     "gemini": 1.073
+    },
+    "algorithm": {
+     "chatgpt": 1.025,
+     "claude": 1.044,
+     "gemini": 1.073
+    }
+   },
+   "graph": {
+    "cases": [
+     "dinic@1000"
+    ],
+    "case": {
+     "chatgpt": 1.264,
+     "claude": 1.772,
+     "gemini": 1.0
+    },
+    "algorithm": {
+     "chatgpt": 1.264,
+     "claude": 1.772,
+     "gemini": 1.0
+    }
+   },
+   "matrix": {
+    "cases": [
+     "lu_decomposition@1024",
+     "naive_matrix_multiplication@1024",
+     "strassen_algorithm@128",
+     "strassen_algorithm@1024"
+    ],
+    "case": {
+     "chatgpt": 1.103,
+     "claude": 1.045,
+     "gemini": 1.113
+    },
+    "algorithm": {
+     "chatgpt": 1.11,
+     "claude": 1.03,
+     "gemini": 1.153
+    }
+   },
+   "sorting": {
+    "cases": [
+     "bubble_sort@10000",
+     "bubble_sort@100000"
+    ],
+    "case": {
+     "chatgpt": 1.0,
+     "claude": 1.01,
+     "gemini": 1.014
+    },
+    "algorithm": {
+     "chatgpt": 1.0,
+     "claude": 1.01,
+     "gemini": 1.014
+    }
+   }
+  },
+  "totals_Q_Wh": {
+   "chatgpt": {
+    "point": 9.578,
+    "ci": [
+     9.54,
+     9.615
+    ]
+   },
+   "claude": {
+    "point": 9.601,
+    "ci": [
+     9.559,
+     9.652
+    ]
+   },
+   "gemini": {
+    "point": 9.436,
+    "ci": [
+     9.407,
+     9.463
+    ]
+   }
+  },
+  "totals_Q_ratios": {
+   "chatgpt/claude": {
+    "point": 0.9975,
+    "ci": [
+     0.9911,
+     1.0036
+    ]
+   },
+   "chatgpt/gemini": {
+    "point": 1.015,
+    "ci": [
+     1.0099,
+     1.0198
+    ]
+   },
+   "claude/gemini": {
+    "point": 1.0175,
+    "ci": [
+     1.012,
+     1.0237
+    ]
+   }
+  },
+  "totals_Q_duration_s": {
+   "chatgpt": {
+    "point": 949.9,
+    "ci": [
+     947.7,
+     951.6
+    ]
+   },
+   "claude": {
+    "point": 956.9,
+    "ci": [
+     954.7,
+     959.1
+    ]
+   },
+   "gemini": {
+    "point": 941.8,
+    "ci": [
+     940.0,
+     943.5
+    ]
+   }
+  },
+  "totals_Q_noStrassen_Wh": {
+   "chatgpt": 3.884,
+   "claude": 3.737,
+   "gemini": 4.077
+  },
+  "totals_Q_noMatrix_Wh": {
+   "chatgpt": 2.804,
+   "claude": 2.832,
+   "gemini": 2.826
+  }
+ },
+ "revised": {
+  "class_counts": {
+   "A": 34,
+   "B": 17,
+   "C": 12
+  },
+  "classC": [
+   [
+    "bubble_sort",
+    10000
+   ],
+   [
+    "bubble_sort",
+    100000
+   ],
+   [
+    "dinic",
+    1000
+   ],
+   [
+    "edit_distance",
+    10000
+   ],
+   [
+    "knapsack_01",
+    1000
+   ],
+   [
+    "lcs",
+    10000
+   ],
+   [
+    "lu_decomposition",
+    1024
+   ],
+   [
+    "matrix_determinant",
+    1024
+   ],
+   [
+    "naive_matrix_multiplication",
+    1024
+   ],
+   [
+    "optimal_bst",
+    1000
+   ],
+   [
+    "strassen_algorithm",
+    128
+   ],
+   [
+    "strassen_algorithm",
+    1024
+   ]
+  ],
+  "totals_all63_Wh": {
+   "chatgpt": 9.772,
+   "claude": 9.801,
+   "gemini": 9.627
+  },
+  "determinant_cases": {
+   "matrix_determinant@8": "A",
+   "matrix_determinant@128": "A",
+   "matrix_determinant@1024": "C"
+  }
+ },
  "qualified": {
-  "n_cases": 11,
-  "n_tests": 33,
+  "n_cases": 12,
+  "n_tests": 36,
   "welch_unadj": 21,
   "welch_holm": 15,
   "mwu_unadj": 23,
-  "mwu_holm": 17,
-  "agree": 29,
+  "mwu_holm": 16,
+  "agree": 31,
   "dur_welch_holm": 15,
-  "dur_mwu_holm": 18,
+  "dur_mwu_holm": 19,
   "equiv5": 14,
-  "equiv10": 19,
-  "dur_equiv5": 17,
-  "dur_equiv10": 21,
+  "equiv10": 20,
+  "dur_equiv5": 19,
+  "dur_equiv10": 24,
   "robust_best_welch": {
    "dinic@1000": "gemini",
    "naive_matrix_multiplication@1024": "claude",
@@ -112,7 +462,6 @@
    "strassen_algorithm@1024": "claude"
   },
   "robust_best_dur_welch": {
-   "bubble_sort@10000": "chatgpt",
    "dinic@1000": "gemini",
    "naive_matrix_multiplication@1024": "claude",
    "strassen_algorithm@1024": "gemini"
@@ -127,83 +476,88 @@
   "wins_energy": {
    "chatgpt": 3,
    "claude": 3,
-   "gemini": 5
+   "gemini": 6
   },
   "wins_duration": {
    "chatgpt": 4,
-   "claude": 2,
+   "claude": 3,
    "gemini": 5
   }
  },
  "scores_Q": {
   "case": {
-   "chatgpt": 1.0683,
-   "claude": 1.0891,
-   "gemini": 1.0693
+   "chatgpt": 1.0637,
+   "claude": 1.0884,
+   "gemini": 1.0634
   },
   "algorithm": {
-   "chatgpt": 1.0747,
-   "claude": 1.098,
-   "gemini": 1.0837
+   "chatgpt": 1.0685,
+   "claude": 1.0962,
+   "gemini": 1.075
   }
  },
  "scores_Q_duration": {
   "case": {
-   "chatgpt": 1.0556,
-   "claude": 1.073,
-   "gemini": 1.0691
+   "chatgpt": 1.0516,
+   "claude": 1.0667,
+   "gemini": 1.067
   },
   "algorithm": {
-   "chatgpt": 1.0647,
-   "claude": 1.0819,
-   "gemini": 1.083
+   "chatgpt": 1.0589,
+   "claude": 1.0734,
+   "gemini": 1.0791
   }
  },
  "loo_algorithm_scores": {
   "bubble_sort": {
-   "chatgpt": 1.084,
-   "claude": 1.109,
-   "gemini": 1.093
+   "chatgpt": 1.076,
+   "claude": 1.106,
+   "gemini": 1.082
   },
   "dinic": {
-   "chatgpt": 1.053,
-   "claude": 1.034,
-   "gemini": 1.095
+   "chatgpt": 1.049,
+   "claude": 1.039,
+   "gemini": 1.084
   },
   "edit_distance": {
-   "chatgpt": 1.077,
-   "claude": 1.102,
-   "gemini": 1.095
+   "chatgpt": 1.07,
+   "claude": 1.099,
+   "gemini": 1.084
   },
   "knapsack_01": {
-   "chatgpt": 1.081,
-   "claude": 1.111,
-   "gemini": 1.068
+   "chatgpt": 1.074,
+   "claude": 1.107,
+   "gemini": 1.06
   },
   "lcs": {
-   "chatgpt": 1.081,
-   "claude": 1.107,
-   "gemini": 1.095
+   "chatgpt": 1.074,
+   "claude": 1.104,
+   "gemini": 1.084
   },
   "lu_decomposition": {
-   "chatgpt": 1.084,
-   "claude": 1.111,
-   "gemini": 1.093
+   "chatgpt": 1.076,
+   "claude": 1.107,
+   "gemini": 1.082
+  },
+  "matrix_determinant": {
+   "chatgpt": 1.075,
+   "claude": 1.098,
+   "gemini": 1.084
   },
   "naive_matrix_multiplication": {
-   "chatgpt": 1.054,
-   "claude": 1.111,
-   "gemini": 1.039
+   "chatgpt": 1.049,
+   "claude": 1.107,
+   "gemini": 1.035
   },
   "optimal_bst": {
-   "chatgpt": 1.084,
-   "claude": 1.1,
-   "gemini": 1.083
+   "chatgpt": 1.076,
+   "claude": 1.098,
+   "gemini": 1.073
   },
   "strassen_algorithm": {
-   "chatgpt": 1.074,
-   "claude": 1.099,
-   "gemini": 1.095
+   "chatgpt": 1.067,
+   "claude": 1.097,
+   "gemini": 1.084
   }
  },
  "family_scores_Q": {
@@ -243,19 +597,20 @@
   "matrix": {
    "cases": [
     "lu_decomposition@1024",
+    "matrix_determinant@1024",
     "naive_matrix_multiplication@1024",
     "strassen_algorithm@128",
     "strassen_algorithm@1024"
    ],
    "case": {
-    "chatgpt": 1.103,
-    "claude": 1.045,
-    "gemini": 1.113
+    "chatgpt": 1.085,
+    "claude": 1.052,
+    "gemini": 1.089
    },
    "algorithm": {
-    "chatgpt": 1.11,
-    "claude": 1.03,
-    "gemini": 1.153
+    "chatgpt": 1.086,
+    "claude": 1.042,
+    "gemini": 1.113
    }
   },
   "sorting": {
@@ -277,77 +632,77 @@
  },
  "totals_Q_Wh": {
   "chatgpt": {
-   "point": 9.578,
+   "point": 9.743,
    "ci": [
-    9.54,
-    9.615
+    9.706,
+    9.782
    ]
   },
   "claude": {
-   "point": 9.601,
+   "point": 9.778,
    "ci": [
-    9.559,
-    9.652
+    9.728,
+    9.834
    ]
   },
   "gemini": {
-   "point": 9.436,
+   "point": 9.6,
    "ci": [
-    9.407,
-    9.463
+    9.571,
+    9.628
    ]
   }
  },
  "totals_Q_ratios": {
   "chatgpt/claude": {
-   "point": 0.9975,
+   "point": 0.9965,
    "ci": [
-    0.9911,
-    1.0036
+    0.9898,
+    1.0029
    ]
   },
   "chatgpt/gemini": {
    "point": 1.015,
    "ci": [
     1.0099,
-    1.0198
+    1.0201
    ]
   },
   "claude/gemini": {
-   "point": 1.0175,
+   "point": 1.0186,
    "ci": [
-    1.012,
-    1.0237
+    1.0126,
+    1.0252
    ]
   }
  },
  "totals_Q_duration_s": {
   "chatgpt": {
-   "point": 949.9,
+   "point": 965.6,
    "ci": [
-    947.7,
-    951.6
+    963.4,
+    967.3
    ]
   },
   "claude": {
-   "point": 956.9,
+   "point": 972.5,
    "ci": [
-    954.7,
-    959.1
+    970.2,
+    974.8
    ]
   },
   "gemini": {
-   "point": 941.8,
+   "point": 958.0,
    "ci": [
-    940.0,
-    943.5
+    956.2,
+    959.8
    ]
   }
  },
  "totals_Q_noStrassen_Wh": {
-  "chatgpt": 3.884,
-  "claude": 3.737,
-  "gemini": 4.077
+  "chatgpt": 4.05,
+  "claude": 3.914,
+  "gemini": 4.24
  },
  "totals_Q_noMatrix_Wh": {
   "chatgpt": 2.804,
@@ -355,18 +710,18 @@
   "gemini": 2.826
  },
  "dependence": {
-  "lag1_median": -0.064,
+  "lag1_median": -0.024,
   "lag1_iqr": [
-   -0.278,
-   0.206
+   -0.236,
+   0.266
   ],
-  "n_trend_p05": 6,
-  "n_series": 33
+  "n_trend_p05": 8,
+  "n_series": 36
  },
  "identical_code_gap": {
   "ratio": 1.223,
   "ci": [
-   1.2186,
+   1.2185,
    1.2274
   ]
  },

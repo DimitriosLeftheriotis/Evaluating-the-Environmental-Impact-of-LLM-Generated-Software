@@ -27,12 +27,14 @@ fig.tight_layout(); fig.savefig(out / "fig4.pdf"); plt.close(fig)
 r = pd.read_csv(Path(sys.argv[3]) / "tests_qualified_energy.csv")
 lab = {"edit_distance": "Edit distance", "knapsack_01": "Knapsack", "lcs": "LCS", "optimal_bst": "Optimal BST",
        "dinic": "Dinic", "lu_decomposition": "LU", "naive_matrix_multiplication": "Naive mult.",
-       "strassen_algorithm": "Strassen", "bubble_sort": "Bubble sort"}
+       "strassen_algorithm": "Strassen", "bubble_sort": "Bubble sort",
+       "matrix_determinant": "Determinant (compat.)"}
 pn = {"chatgpt-claude": "GPT/Cla", "chatgpt-gemini": "GPT/Gem", "claude-gemini": "Cla/Gem"}
 r["label"] = [f"{lab[a]} {n}: {pn[p]}" for a, n, p in zip(r.algorithm, r["size"], r.pair)]
 fig, ax = plt.subplots(figsize=(6.3, 6.4))
 y = np.arange(len(r))[::-1]
 ax.axvspan(1 / 1.05, 1.05, color="0.9", lw=0, label=r"$\pm$5% margin")
+# The compatible determinants were all measured in one session (5 Dec 2026), so they are not marked.
 cross = r.algorithm.isin(["lu_decomposition", "naive_matrix_multiplication", "strassen_algorithm"]) & r.pair.str.startswith("chatgpt")
 for yi, (_, row), cr in zip(y, r.iterrows(), cross):
     ax.plot([row.boot95_lo, row.boot95_hi], [yi, yi], c="k", lw=1)

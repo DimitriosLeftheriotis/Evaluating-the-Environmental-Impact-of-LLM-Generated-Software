@@ -92,6 +92,13 @@ CodeCarbon CPU power outliers: 2 runs ([{'case': 'lu_decomposition', 'arm': 'cla
   strassen_algorithm      1024 claude  0.035 [0.035, 0.036]  median 632.186 s -> 22.4033 s
   strassen_algorithm      1024 gemini  0.038 [0.038, 0.038]  median 579.131 s -> 21.8050 s
 
+== (d) Efficiency-oriented prompts after feedback (duration, vs. the same model's original) ==
+  optimal_bst             1000 chatgpt 0.0185 [0.0180, 0.0190]  median 15.246 s -> 0.2841 s
+  optimal_bst             1000 claude  0.0151 [0.0147, 0.0155]  median 15.625 s -> 0.2334 s
+  optimal_bst             1000 gemini  0.0132 [0.0127, 0.0136]  median 15.526 s -> 0.2080 s
+  bubble_sort           100000 chatgpt 0.9737 [0.9521, 0.9958]  median 231.345 s -> 225.6223 s
+  bubble_sort           100000 claude  1.0244 [1.0140, 1.0348]  median 231.815 s -> 237.5203 s
+
 == (d) Compatible prompts ==
   Dinic chatgpt_compat vs chatgpt: 0.314 [0.303, 0.326]; median 0.615 s
   Dinic claude_compat vs claude: 0.728 [0.695, 0.764]; median 1.935 s

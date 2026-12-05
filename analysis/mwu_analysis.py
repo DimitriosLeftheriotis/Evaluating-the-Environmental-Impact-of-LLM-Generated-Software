@@ -1,7 +1,10 @@
 """Per-run statistical re-analysis of the CodeCarbon logs.
 
-Usage: python -I mwu_analysis.py <results_dir> <out_dir>
+Usage: python -I mwu_analysis.py <results_dir> <out_dir> [original|compatible]
   <results_dir> = results/ folder of the repository (results/<llm>/<family>/<algo>/<algo>_<n>.csv)
+  original   (default) = the submitted data, first-generation determinants
+  compatible = determinant at every size replaced by the compatible-prompt implementations
+               (results/<llm>_compat/matrix/matrix_determinant/, measured 5 Dec 2026)
 """
 import sys, itertools, json
 from pathlib import Path
@@ -10,12 +13,20 @@ import pandas as pd
 from scipy import stats
 
 res_dir, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
+mode = sys.argv[3] if len(sys.argv) > 3 else "original"
+assert mode in ("original", "compatible"), mode
 out_dir.mkdir(parents=True, exist_ok=True)
 LLMS = ["chatgpt", "claude", "gemini"]
 
+# Only the raw logs under results/<llm>/ (results/ also holds validation, controls and stats output).
+files = [f for llm in LLMS for f in (res_dir / llm).rglob("*.csv")]
+if mode == "compatible":
+    files = [f for f in files if f.parent.name != "matrix_determinant"]
+    files += [f for llm in LLMS for f in (res_dir / f"{llm}_compat" / "matrix" / "matrix_determinant").glob("*.csv")]
 rows = []
-for f in sorted(res_dir.rglob("*.csv")):
+for f in sorted(files):
     llm, fam, algo = f.relative_to(res_dir).parts[:3]
+    llm = llm.removesuffix("_compat")
     n = int(f.stem.rsplit("_", 1)[1])
     d = pd.read_csv(f)
     d["llm"], d["family"], d["algorithm"], d["n"] = llm, fam, algo, n
