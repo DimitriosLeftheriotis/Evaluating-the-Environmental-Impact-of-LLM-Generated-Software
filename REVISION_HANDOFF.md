@@ -257,6 +257,24 @@ corrections as §3.8), "specifies" changed to past tense where done, D3 added to
 letters in Word once to check their appearance. Remaining: recompile the PDF (Overleaf), final checks, tag
 `R1`, make the repository public, merge into `main`, submit.
 
+## 4j. Audit corrections (5 December 2026)
+
+Corrected after an audit of the write-up, in the paper and the letters:
+- Significance in the blocks is now Holm-corrected like Table 4: 9 of 33 significant (12 for duration), 8 of the
+  paper's 15 reproduced with the same sign (was wrongly "10 of 15", from unadjusted intervals). Not reproduced:
+  identical-code pair, 3 Strassen n=1024 pairs (5 blocks), 3 differences of 1-4%. All differences >10% between
+  distinct code are reproduced. TOST (90% CI, margin [1/1.05, 1.05]): 14 equivalent.
+- Efficiency prompts: 9 of 12 return correct results but only 7 implement the requested algorithm; the two
+  `sorted()` bubble sorts are "non-compliant", not efficiency gains. "Largest savings" now refers to Strassen.
+- New `analysis/control_results.py` regenerates every number of §4.11 / Table 17 (`--out results/controls`
+  writes `control_results.txt`); it replaced the ad hoc scripts. Numbers corrected from it: slope 37.6 W (was
+  37.8), identical code across days up to 6.5% (was 6%), graph runs 0.7-13 ms (was 1-16), package/duration
+  median 0.995, crossover 21-25-fold, naive mult. package power ~54 W.
+- §3.8(b): power-plan recording failed in the first session (plan checked manually: Balanced).
+- §3.8(d) and the R2.8 reply: provenance of the new generations (dates, one chat per prompt, first answer; the
+  three Gemini chats per efficiency prompt, first one used; links not recorded).
+Do NOT merge into main (author's instruction, 5 Dec 2026).
+
 ---
 
 ## 5. Remaining work, in order

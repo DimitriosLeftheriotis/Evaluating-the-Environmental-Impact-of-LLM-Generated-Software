@@ -1,0 +1,126 @@
+
+== (a) Calibration ==
+empty region, offline: median 2.4 ms, IQR 2.3-2.5 ms (n=40)
+empty region, online: median 192.6 ms, IQR 181.5-208.7 ms (n=40)
+workloads 0-40 ms: 315 of 320 report the floor energy (median 1.41e-08 kWh)
+workloads >= 50 ms: median energy/duration 37.6 W
+  0.05 s, offline, mps 15: busy 5.082e-07, sleep 5.127e-07 kWh
+  1 s, offline, mps 15: busy 1.050e-05, sleep 1.044e-05 kWh
+  30 s, offline, mps 15: busy 3.159e-04, sleep 3.159e-04 kWh
+  energy/duration by measure_power_secs: {1: 37.44, 15: 37.7}
+online minus offline duration (median over workloads): 0.193 s
+
+== (a) Amplification (energy per call, ratio to ChatGPT, paired by repetition) ==
+  counting_sort                claude  0.681 [0.676, 0.686]
+  counting_sort                gemini  0.688 [0.686, 0.691]
+  dijkstra                     claude  1.031 [0.965, 1.102]
+  dijkstra                     gemini  1.592 [1.546, 1.640]
+  edit_distance                claude  1.013 [1.008, 1.019]
+  edit_distance                gemini  1.012 [1.007, 1.018]
+  fibonacci_memoized           claude  0.124 [0.077, 0.201]
+  fibonacci_memoized           gemini  0.124 [0.075, 0.206]
+  heap_sort                    claude  1.010 [0.989, 1.030]
+  heap_sort                    gemini  1.022 [0.996, 1.048]
+  kruskal                      claude  0.815 [0.781, 0.850]
+  kruskal                      gemini  0.719 [0.692, 0.747]
+  lcs                          claude  1.002 [0.997, 1.008]
+  lcs                          gemini  1.005 [1.001, 1.009]
+  matrix_transpose             claude  0.502 [0.467, 0.540]
+  matrix_transpose             gemini  2.192 [2.089, 2.300]
+  merge_sort                   claude  0.998 [0.994, 1.003]
+  merge_sort                   gemini  1.005 [1.000, 1.010]
+  naive_matrix_multiplication  claude  0.687 [0.660, 0.716]
+  naive_matrix_multiplication  gemini  1.002 [0.952, 1.055]
+  prim                         claude  0.274 [0.268, 0.281]
+  prim                         gemini  0.991 [0.967, 1.015]
+cases with a difference >=5% whose CI excludes 1: 6 ['counting_sort', 'dijkstra', 'kruskal', 'matrix_transpose', 'naive_matrix_multiplication', 'prim']
+cases equal within 2.5%: 4 ['edit_distance', 'heap_sort', 'lcs', 'merge_sort']
+CV of energy per call: median 0.89% ; ChatGPT Fibonacci 59.9% ; max excluding Fibonacci 9.25%
+
+== (b) Randomised blocks ==
+identical-code control, fn_time: ratios 0.984-1.022; all CIs contain 1: True
+identical-code control, energy_kWh: ratios 0.963-1.051; all CIs contain 1: True
+energy_kWh: unadjusted CIs excluding 1: 12 of 33; Holm-significant: 9; of the paper's 15: 8; new: [('strassen_algorithm', 128, 'chatgpt', 'claude')]; TOST-equivalent within 5%: 14
+  paper's Holm-significant pairs not significant in the blocks: [('bubble_sort', 100000, 'claude', 'gemini'), ('lcs', 10000, 'chatgpt', 'gemini'), ('lu_decomposition', 1024, 'claude', 'gemini'), ('naive_matrix_multiplication', 1024, 'chatgpt', 'gemini'), ('strassen_algorithm', 1024, 'chatgpt', 'claude'), ('strassen_algorithm', 1024, 'chatgpt', 'gemini'), ('strassen_algorithm', 1024, 'claude', 'gemini')]
+    ('bubble_sort', 100000, 'claude', 'gemini'): 0.963 [0.889, 1.043] (blocks=10, Holm p=1.000)
+    ('lcs', 10000, 'chatgpt', 'gemini'): 1.019 [0.981, 1.058] (blocks=10, Holm p=1.000)
+    ('lu_decomposition', 1024, 'claude', 'gemini'): 1.010 [0.989, 1.031] (blocks=10, Holm p=1.000)
+    ('naive_matrix_multiplication', 1024, 'chatgpt', 'gemini'): 1.011 [0.993, 1.030] (blocks=10, Holm p=1.000)
+    ('strassen_algorithm', 1024, 'chatgpt', 'claude'): 1.025 [0.943, 1.115] (blocks=5, Holm p=1.000)
+    ('strassen_algorithm', 1024, 'chatgpt', 'gemini'): 0.942 [0.892, 0.994] (blocks=5, Holm p=0.851)
+    ('strassen_algorithm', 1024, 'claude', 'gemini'): 0.918 [0.857, 0.984] (blocks=5, Holm p=0.642)
+fn_time: unadjusted CIs excluding 1: 15 of 33; Holm-significant: 12; of the paper's 15: 11; new: [('strassen_algorithm', 128, 'chatgpt', 'claude')]; TOST-equivalent within 5%: 19
+naive multiplication, Gemini/ChatGPT (identical code): energy 1.011 [0.993, 1.030], duration 1.011 [0.993, 1.030]
+naive multiplication, Claude/ChatGPT: 0.753 [0.741, 0.766]; Gemini/Claude: 1.342 [1.326, 1.358]
+
+== (b) Identical code across sessions (median duration per session) ==
+  bubble_sort                   100000 max/min of session medians: 1.014 (long)
+  dinic                           1000 max/min of session medians: 1.117 (short)
+  lcs                            10000 max/min of session medians: 1.014 (long)
+  lu_decomposition                1024 max/min of session medians: 1.065 (long)
+  naive_matrix_multiplication     1024 max/min of session medians: 1.063 (long)
+  strassen_algorithm              1024 max/min of session medians: 1.012 (long)
+  largest spread, long cases (>10 s): 1.065
+  ChatGPT naive multiplication: {'blocks': 85.2, 'hardware': 90.2}
+  Claude/ChatGPT naive multiplication in the (c) session: 0.761 [0.727, 0.797]
+
+== (c) Hardware cross-check (RAPL package energy) ==
+runs: 100, errors: 0, idle baseline per block: [39.0, 33.1, 32.6, 33.3, 44.8] W
+modelled whole-system power: median 36.1 W (normal runs)
+package power by case (median W): {'bubble_sort': 61.1, 'dinic': 55.9, 'lcs': 60.5, 'lu_decomposition': 57.7, 'naive_matrix_multiplication': 53.9}
+  bubble_sort                  claude  modelled 1.039 [0.941, 1.147]  package 1.007 [0.989, 1.024]  duration 1.001  package power 1.005 [0.991, 1.020]
+  bubble_sort                  gemini  modelled 0.996 [0.986, 1.007]  package 1.002 [0.988, 1.017]  duration 0.999  package power 1.004 [0.989, 1.019]
+  dinic                        claude  modelled 1.411 [1.281, 1.556]  package 1.369 [1.228, 1.527]  duration 1.400  package power 0.978 [0.854, 1.120]
+  dinic                        gemini  modelled 0.813 [0.744, 0.889]  package 0.914 [0.807, 1.034]  duration 0.816  package power 1.120 [1.061, 1.183]
+  lcs                          claude  modelled 1.005 [0.992, 1.018]  package 0.958 [0.855, 1.072]  duration 1.003  package power 0.955 [0.857, 1.064]
+  lcs                          gemini  modelled 1.040 [0.946, 1.144]  package 0.957 [0.844, 1.086]  duration 1.004  package power 0.954 [0.847, 1.074]
+  lu_decomposition             claude  modelled 0.961 [0.860, 1.075]  package 0.966 [0.872, 1.071]  duration 0.968  package power 0.998 [0.975, 1.022]
+  lu_decomposition             gemini  modelled 0.765 [0.384, 1.525]  package 0.995 [0.927, 1.067]  duration 0.988  package power 1.007 [0.963, 1.053]
+  naive_matrix_multiplication  claude  modelled 0.762 [0.727, 0.798]  package 0.755 [0.684, 0.833]  duration 0.761  package power 0.991 [0.931, 1.056]
+  naive_matrix_multiplication  gemini  modelled 0.990 [0.955, 1.027]  package 0.970 [0.889, 1.059]  duration 0.985  package power 0.985 [0.919, 1.055]
+package-energy ratio / duration ratio over the 10 comparisons: median 0.995, range 0.954-1.120
+CodeCarbon CPU power outliers: 2 runs ([{'case': 'lu_decomposition', 'arm': 'claude', 'block': 3, 'cpu_W': 51.2}, {'case': 'lu_decomposition', 'arm': 'chatgpt', 'block': 3, 'cpu_W': 51.2}]); their modelled energy / normal: [3.45, 3.4]
+
+== (d) Efficiency-oriented prompts (duration, vs. the same model's original) ==
+  bubble_sort           100000 chatgpt 0.000 [0.000, 0.000]  median 233.601 s -> 0.0104 s
+  bubble_sort           100000 claude  0.000 [0.000, 0.000]  median 233.772 s -> 0.0105 s
+  bubble_sort           100000 gemini  0.887 [0.811, 0.970]  median 233.361 s -> 214.3784 s
+  dinic                   1000 chatgpt 1.039 [0.992, 1.088]  median 1.766 s -> 1.8559 s
+  dinic                   1000 claude  0.303 [0.291, 0.314]  median 2.536 s -> 0.7711 s
+  dinic                   1000 gemini  0.428 [0.414, 0.444]  median 1.557 s -> 0.6615 s
+  strassen_algorithm      1024 chatgpt 0.036 [0.036, 0.037]  median 609.869 s -> 21.9857 s
+  strassen_algorithm      1024 claude  0.035 [0.035, 0.036]  median 632.186 s -> 22.4033 s
+  strassen_algorithm      1024 gemini  0.038 [0.038, 0.038]  median 579.131 s -> 21.8050 s
+
+== (d) Compatible prompts ==
+  Dinic chatgpt_compat vs chatgpt: 0.314 [0.303, 0.326]; median 0.615 s
+  Dinic claude_compat vs claude: 0.728 [0.695, 0.764]; median 1.935 s
+  Dinic gemini_compat vs gemini: 1.266 [1.241, 1.293]; median 2.047 s
+  determinant n=128: medians {'chatgpt_compat': 0.027, 'claude_compat': 0.028, 'gemini_compat': 0.027} s; Claude, Gemini vs ChatGPT: ['1.017 [1.003, 1.032]', '1.001 [0.985, 1.017]']
+  determinant n=1024: medians {'chatgpt_compat': 14.96, 'claude_compat': 14.88, 'gemini_compat': 14.905} s; Claude, Gemini vs ChatGPT: ['0.987 [0.978, 0.997]', '0.989 [0.975, 1.004]']
+
+== (e) Ablations (duration) ==
+  dinic_representation:dict_of_dicts            vs dinic_representation:orig ChatGPT        0.473 [0.460, 0.486]
+  dinic_representation:edge_list                vs dinic_representation:orig ChatGPT        1.663 [1.608, 1.721]
+  dinic_representation:orig Claude              vs dinic_representation:orig ChatGPT        1.381 [1.336, 1.428]
+  dinic_representation:orig Gemini              vs dinic_representation:orig ChatGPT        0.839 [0.819, 0.860]
+  knapsack_hoist:hoisted                        vs knapsack_hoist:inside(orig Gemini)       0.814 [0.791, 0.838]
+  naive_accumulator:accumulator                 vs naive_accumulator:indexed(orig ChatGPT)  0.753 [0.741, 0.765]
+  naive_accumulator:accumulator+rowhoist        vs naive_accumulator:indexed(orig ChatGPT)  0.784 [0.773, 0.796]
+  naive_accumulator:indexed(variant)            vs naive_accumulator:indexed(orig ChatGPT)  0.993 [0.977, 1.008]
+  optimal_bst_knuth:knuth                       vs optimal_bst_knuth:cubic(orig ChatGPT)    0.017 [0.016, 0.019]
+  edge list / dict of dicts within the skeleton: 3.517 [3.457, 3.579]
+  medians: {'dinic_representation:dict_of_dicts': 0.884, 'dinic_representation:edge_list': 3.097, 'dinic_representation:orig ChatGPT': 1.887, 'dinic_representation:orig Claude': 2.556, 'dinic_representation:orig Gemini': 1.576, 'knapsack_hoist:hoisted': 1.107, 'knapsack_hoist:inside(orig Gemini)': 1.339, 'naive_accumulator:accumulator': 68.831, 'naive_accumulator:accumulator+rowhoist': 71.637, 'naive_accumulator:indexed(orig ChatGPT)': 91.391, 'naive_accumulator:indexed(variant)': 90.881, 'optimal_bst_knuth:cubic(orig ChatGPT)': 15.347, 'optimal_bst_knuth:knuth': 0.259}
+  strassen_cutoff:cutoff=128     0.0420 [0.0410, 0.0430]  (23.8-fold)
+  strassen_cutoff:cutoff=16      0.0478 [0.0473, 0.0482]  (20.9-fold)
+  strassen_cutoff:cutoff=32      0.0411 [0.0407, 0.0415]  (24.3-fold)
+  strassen_cutoff:cutoff=64      0.0404 [0.0394, 0.0414]  (24.8-fold)
+
+== (f) Input regimes (duration, vs. ChatGPT) ==
+  bubble_sort[n10000_duplicates_0-100]          median  2217.73 ms | claude 1.005 [0.996, 1.013] | gemini 1.006 [0.992, 1.021] | control_chatgpt_copy 1.005 [0.998, 1.012]
+  bubble_sort[n10000_random_seed1]              median  2251.10 ms | claude 1.004 [0.992, 1.017] | gemini 1.009 [0.991, 1.026] | control_chatgpt_copy 1.006 [0.998, 1.015]
+  bubble_sort[n10000_reversed]                  median  2924.65 ms | claude 1.000 [0.997, 1.003] | gemini 1.003 [0.996, 1.010] | control_chatgpt_copy 1.005 [0.996, 1.014]
+  bubble_sort[n10000_sorted]                    median     0.40 ms | claude 0.986 [0.942, 1.033] | gemini 0.990 [0.888, 1.104] | control_chatgpt_copy 1.001 [0.946, 1.060]
+  dinic[V1000_sparse_connected_seed21]          median    12.78 ms | claude 1.309 [1.158, 1.481] | gemini 0.650 [0.632, 0.668] | control_chatgpt_copy 1.001 [0.984, 1.020]
+  prim[V1000_sparse_connected_seed21]           median     2.02 ms | claude 1.182 [0.684, 2.044] | gemini 0.998 [0.911, 1.094] | control_chatgpt_copy 0.975 [0.870, 1.094]
+  tarjan_scc[V1000_directed_multiSCC_seed31]    median     0.74 ms | claude 1.333 [1.281, 1.387] | gemini 0.920 [0.878, 0.965] | control_chatgpt_copy 1.031 [0.910, 1.168]

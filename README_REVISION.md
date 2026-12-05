@@ -67,6 +67,8 @@ index for `--affinity` (on the i9-13900F, Windows typically numbers the P-core t
     python experiments/run_controls.py blocks --blocks 10 --affinity 0 --cases "bubble_sort:10000:n10000_sorted,bubble_sort:10000:n10000_reversed,bubble_sort:10000:n10000_duplicates_0-100,bubble_sort:10000:n10000_random_seed1,dinic:1000:V1000_sparse_connected_seed21,prim:1000:V1000_sparse_connected_seed21,tarjan_scc:1000:V1000_directed_multiSCC_seed31" --out results/controls/inputs.csv
     # analysis of any block file: block-level ratios with 95% t-intervals across blocks
     python experiments/run_controls.py analyze --inp results/controls/blocks.csv --save results/controls/blocks_effects.csv
+    # every number of Section 4.11 and Table 17 (writes results/controls/control_results.txt and the effect tables)
+    python analysis/control_results.py --out results/controls
 
 Validate every new generation before timing it:
 
@@ -77,7 +79,7 @@ every size, including n = 1024. Fill Table 17 and Section 4.11 with the results;
 delete its item in Section 3.8 and Table 17 and in the response letters.
 
 ## Files
-- analysis/: load_logs.py, reanalysis.py, make_figures.py, make_validation_table.py
+- analysis/: load_logs.py, reanalysis.py, make_figures.py, make_validation_table.py, control_results.py
 - validation/: validate_all.py, references.py (self-tested), first_generation/claude_matrix_determinant_v1.py
 - experiments/: run_controls.py, variants.py, prompts_efficiency/ (4 prompts: optimal_bst, dinic, strassen_algorithm, bubble_sort), prompts_compatible/ (determinant, Dinic)
 - results/: validation_*.csv and logs, stats/, figures/
