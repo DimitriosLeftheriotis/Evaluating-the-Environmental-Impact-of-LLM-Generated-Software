@@ -238,6 +238,16 @@ ChatGPT) in `hardware_effects.csv` (ad hoc script, same method as `analyze`). Fi
 All control measurements are now done. Next: write results into Table 17, §4.11, abstract, §5.1, conclusions,
 the 14 letter markers, and D3.
 
+## 4h. Paper updated with the control results (5 December 2026)
+
+`claude/Manuscript-R1.tex`: all `\todo` markers resolved. §4.11 has one paragraph per experiment (a)-(f) and
+Table 17 is filled. §3.8 now describes the design as run (dates 3-5 Dec, Windows build 26300; blocks in one
+overnight session plus repeated originals on the next two days; no temperature logging; RAPL only, no wall meter;
+two Dinic representations in the skeleton; one instance per input regime). D3 done in §4.1 (compatible Dinic and
+determinant correct) and §4.9.1. Results also worked into §4.6.3, §4.9 (Strassen, optimal BST, naive mult.,
+knapsack/Dinic), RQ1/RQ3/RQ4, §5.2, §5.3, §5.6, threats, conclusion and abstract. Extra analysis files:
+`results/controls/blocks_pairwise33.csv` (all 33 pairs from the blocks). PDF not recompiled (no LaTeX here).
+
 ---
 
 ## 5. Remaining work, in order
