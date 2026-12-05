@@ -222,6 +222,22 @@ at 20 Hz and interpolates it at each run's start and end. Checked: idle ~44-46 W
 and power counters agree; 1-block smoke test OK. §3.8(c), the three letters and README updated. LHM 0.9.4 and
 0.9.6 are in `C:\Users\Guest_User\Tools\` and are not needed.
 
+## 4g. Lab PC, (c) hardware cross-check (5 December 2026)
+
+`hardware.csv`: 5 blocks, 100 runs, 00:48-02:57, no errors, `--rapl`. Effects (block t-intervals, ratios vs
+ChatGPT) in `hardware_effects.csv` (ad hoc script, same method as `analyze`). Findings:
+- CodeCarbon models ~36 W for every case and implementation; RAPL package power is 51-62 W and depends on the
+  code (naive multiplication ~53-54 W, bubble sort/LCS ~60-61 W).
+- Where run times differ a lot, RAPL package energy agrees with CodeCarbon: Claude naive mult. 0.755 vs 0.762,
+  Claude Dinic 1.37 vs 1.41; LU, bubble sort equal under both.
+- Gemini's Dinic draws 12% more package power [6%, 18%]: CodeCarbon 0.81 [0.74, 0.89] vs RAPL package 0.91
+  [0.81, 1.03], i.e. modelled energy overstates the saving of the faster code.
+- Idle baseline varied 33-45 W between blocks, so above-idle values are noisy; use total package energy.
+- CodeCarbon anomaly: in 2 of 100 runs (LU, block 3, ChatGPT and Claude) its CPU power estimate jumped from
+  12.8 W to 51.2 W and its energy was 3.5x normal; RAPL normal. This widens CodeCarbon's LU interval.
+All control measurements are now done. Next: write results into Table 17, §4.11, abstract, §5.1, conclusions,
+the 14 letter markers, and D3.
+
 ---
 
 ## 5. Remaining work, in order
