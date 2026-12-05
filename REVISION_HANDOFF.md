@@ -275,6 +275,25 @@ Corrected after an audit of the write-up, in the paper and the letters:
   three Gemini chats per efficiency prompt, first one used; links not recorded).
 Do NOT merge into main (author's instruction, 5 Dec 2026).
 
+## 4k. Post-feedback efficiency implementations timed (5 December 2026)
+
+Provenance (important for any re-analysis): after the feedback rounds, commit c8c8d69 (author) replaced the
+first answers in `generated_code/{chatgpt,claude,gemini}_eff/` with the post-feedback versions (optimal BST: all
+three; bubble sort: ChatGPT and Claude) and deleted the `_eff_fix`/`_eff_fix2` folders. The first answers remain
+in commit 7216701 and earlier (`_eff`), the post-feedback versions as validated in 7216701 (`_eff_fix`,
+`_eff_fix2`; identical code, checked by hash). Consequently the arm names `*_eff` mean different code in
+different result files:
+- `results/controls/efficiency.csv`, `efficiency_strassen1024.csv` (4 Dec): **first answers** (bubble sort of
+  ChatGPT and Claude = `sorted()`).
+- `results/controls/efficiency_bst.csv`, `efficiency_bubble.csv` (5 Dec, 17:08-20:07): **post-feedback versions**.
+
+Results (duration vs. the same model's original, 10 blocks):
+- optimal BST n=1000: ChatGPT 0.0185 [0.0180, 0.0190] (54x), Claude 0.0151 [0.0147, 0.0155] (66x),
+  Gemini 0.0132 [0.0127, 0.0136] (76x) (Gemini after two rounds).
+- bubble sort n=1e5: ChatGPT 0.974 [0.952, 0.996], Claude 1.024 [1.014, 1.035] (slower than its original);
+  Gemini's first answer (already a bubble sort): 0.887 [0.811, 0.970] (efficiency.csv).
+Not yet in the paper or letters, and not yet in `analysis/control_results.py`.
+
 ---
 
 ## 5. Remaining work, in order
