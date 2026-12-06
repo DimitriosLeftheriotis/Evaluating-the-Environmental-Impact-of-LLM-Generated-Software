@@ -48,4 +48,38 @@ ax.plot([], [], "o", mfc="w", mec="k", ms=3.5, label="models measured on differe
 # Legend above the axes: inside, it hid the first row (Bubble sort 10000: GPT/Cla).
 ax.legend(fontsize=7, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
 fig.tight_layout(); fig.savefig(out / "fig5.pdf"); plt.close(fig)
+
+# Figures 2 and 3 of the paper, regenerated for the primary analysis (the 12 resolvable cases, with the
+# compatible-prompt determinants). The source of the submitted versions is not in the repository.
+c = pd.read_csv(Path(sys.argv[3]) / "case_summary.csv")
+c = c[c["class"] == "C"].copy()
+c["cvE"], c["cvt"] = 100 * c.E_sd / c.E_mean, 100 * c.t_sd / c.t_mean
+mk = {"chatgpt": ("o", "ChatGPT"), "claude": ("s", "Claude"), "gemini": ("^", "Gemini")}
+fig, ax = plt.subplots(figsize=(4.2, 3.6))
+for m, (sym, name) in mk.items():
+    g = c[c.llm == m]
+    ax.scatter(g.cvt, g.cvE, marker=sym, s=18, facecolors="none" if m == "claude" else ("k" if m == "chatgpt" else "0.55"),
+               edgecolors="k", lw=0.7, label=name)
+lim = [0.2, 40]
+ax.plot(lim, lim, "k-", lw=0.6); ax.plot(lim, [3 * v for v in lim], "k:", lw=0.6)
+ax.text(0.25, 0.9, "CV$_E$ = 3 CV$_t$", fontsize=7, rotation=33)
+for _, row in c[c.cvE > 3 * c.cvt].iterrows():
+    ax.annotate(f"{lab[row.algorithm].replace(' (compat.)', '')}, {mk[row.llm][1]}", (row.cvt, row.cvE),
+                fontsize=6, xytext=(3, -7 if row.llm == "chatgpt" else 2), textcoords="offset points")
+ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(lim); ax.set_ylim(lim)
+ax.set_xlabel("CV of duration (%)"); ax.set_ylabel("CV of energy (%)")
+ax.legend(fontsize=7, frameon=False, loc="lower right")
+fig.tight_layout(); fig.savefig(out / "fig2.pdf"); plt.close(fig)
+
+c["case"] = [f"{lab[a].replace(' (compat.)', '')}, {n}" for a, n in zip(c.algorithm, c["size"])]
+order = c.drop_duplicates("case")[["family", "algorithm", "size", "case"]].sort_values(["family", "algorithm", "size"]).case
+w = c.pivot(index="case", columns="llm", values="E_mean").loc[order]
+ov = 100 * (w.div(w.min(axis=1), axis=0) - 1)
+fig, ax = plt.subplots(figsize=(6.3, 2.9))
+x = np.arange(len(ov))
+for i, (m, col) in enumerate(zip(("chatgpt", "claude", "gemini"), ("k", "w", "0.6"))):
+    ax.bar(x + (i - 1) * 0.27, ov[m], 0.27, color=col, edgecolor="k", lw=0.6, label=mk[m][1])
+ax.set_xticks(x); ax.set_xticklabels(ov.index, rotation=40, ha="right", fontsize=7)
+ax.set_ylabel("Energy above per-case best (%)"); ax.legend(fontsize=7, frameon=False)
+fig.tight_layout(); fig.savefig(out / "fig3.pdf"); plt.close(fig)
 print("figures written")
