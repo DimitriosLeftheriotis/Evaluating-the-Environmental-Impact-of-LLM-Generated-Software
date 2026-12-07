@@ -287,6 +287,12 @@ different result files:
   ChatGPT and Claude = `sorted()`).
 - `results/controls/efficiency_bst.csv`, `efficiency_bubble.csv` (5 Dec, 17:08-20:07): **post-feedback versions**.
 
+The move was intended (author, 7 Dec 2026). `generated_code/generation_log.csv` was updated to match: the
+`eff_fix`/`eff_fix2` rows now point to the `*_eff` files. The five superseded `eff` rows, and Gemini's first-round
+optimal BST, give their `git show c8c8d69^:` paths. The current `*_eff` files are identical to the timed
+post-feedback code, apart from one trailing blank line in ChatGPT's optimal BST. Still open: the date and chat of the
+feedback rounds (`\todo` in §3.8(e) of the manuscript, and the "to record" notes in the log).
+
 Results (duration vs. the same model's original, 10 blocks):
 - optimal BST n=1000: ChatGPT 0.0185 [0.0180, 0.0190] (54x), Claude 0.0151 [0.0147, 0.0155] (66x),
   Gemini 0.0132 [0.0127, 0.0136] (76x) (Gemini after two rounds).
