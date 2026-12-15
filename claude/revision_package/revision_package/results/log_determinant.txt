@@ -1,8 +1,0 @@
-FAIL         claude[first-generation] matrix_determinant           8       benchmark                        out=-inf; ref=-6.2236e+08
-TIMEOUT      claude[first-generation] matrix_determinant           128     benchmark                        no result within 120 s
-FAIL         chatgpt                  matrix_determinant           128     benchmark[scaled]                out=nan; ref=-1.0000e+00
-pass         claude                   matrix_determinant           128     benchmark[scaled]                out=-1.000000e+00; ref=-1.000000e+00; |dlog|=1.6e-14
-FAIL         gemini                   matrix_determinant           128     benchmark[scaled]                out=-inf; ref=-1.0000e+00
-FAIL         chatgpt                  matrix_determinant           1024    benchmark[scaled]                out=nan; ref=1.0000e+00
-pass         claude                   matrix_determinant           1024    benchmark[scaled]                out=1.000000e+00; ref=1.000000e+00; |dlog|=3.1e-13
-FAIL         gemini                   matrix_determinant           1024    benchmark[scaled]                out=0.0; ref=1.0000e+00

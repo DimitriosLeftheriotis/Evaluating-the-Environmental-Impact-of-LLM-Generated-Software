@@ -1,7 +1,6 @@
 # Revision package (R1)
 
-Copy the folders `analysis/`, `validation/`, `experiments/` and this README into the root of the
-repository (next to `data/`, `generated_code/`, `results/`, `benchmarks/`). All commands below are run from
+Analyses, validation and control experiments added in the first revision. All commands below are run from
 the repository root. Measurements in the original campaign used Python 3.11.9 and CodeCarbon 3.2.9.
 
     pip install -r requirements.txt

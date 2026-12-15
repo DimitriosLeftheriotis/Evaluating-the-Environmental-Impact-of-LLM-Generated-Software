@@ -1,3 +1,21 @@
 __pycache__/
 *.pyc
 analysis_out/
+
+# Editor settings
+.vscode/
+
+# Peer-review material (manuscript drafts, reviewer comments, response letters, notes); kept locally only
+claude/
+Manuscript-*
+Reviewer Comments.md
+Revision Plan - Reviewer Comments.md
+REVIEWER_STATUS.md
+REVISION_HANDOFF.md
+
+# Early informal notes, superseded by the paper
+experimental_results_interpretation.*
+style.css
+
+# Stray images
+*.jpg
