@@ -1,0 +1,615 @@
+{
+ "n_cases": 12,
+ "with_gpu": {
+  "welch_unadj": 21,
+  "welch_holm": 15,
+  "mwu_unadj": 23,
+  "mwu_holm": 16,
+  "agree": 31,
+  "best_welch": {
+   "dinic@1000": "gemini",
+   "naive_matrix_multiplication@1024": "claude",
+   "strassen_algorithm@1024": "gemini"
+  },
+  "best_mwu": {
+   "dinic@1000": "gemini",
+   "lcs@10000": "gemini",
+   "naive_matrix_multiplication@1024": "claude",
+   "strassen_algorithm@128": "gemini",
+   "strassen_algorithm@1024": "gemini"
+  },
+  "worst_welch": {
+   "dinic@1000": "claude",
+   "knapsack_01@1000": "gemini",
+   "naive_matrix_multiplication@1024": "gemini",
+   "strassen_algorithm@1024": "claude"
+  },
+  "worst_mwu": {
+   "dinic@1000": "claude",
+   "knapsack_01@1000": "gemini",
+   "naive_matrix_multiplication@1024": "gemini",
+   "strassen_algorithm@1024": "claude"
+  },
+  "order": {
+   "bubble_sort@10000": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "bubble_sort@100000": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "dinic@1000": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "edit_distance@10000": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "knapsack_01@1000": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "lcs@10000": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "lu_decomposition@1024": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "matrix_determinant@1024": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "naive_matrix_multiplication@1024": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "optimal_bst@1000": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "strassen_algorithm@128": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "strassen_algorithm@1024": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ]
+  },
+  "means_mWh": {
+   "bubble_sort@10000": {
+    "chatgpt": 21.65245388939935,
+    "claude": 22.093020108257576,
+    "gemini": 22.084597185400323
+   },
+   "bubble_sort@100000": {
+    "chatgpt": 2238.00525922936,
+    "claude": 2238.31191650439,
+    "gemini": 2258.2369197880603
+   },
+   "dinic@1000": {
+    "chatgpt": 22.737026949327944,
+    "claude": 31.88231579025138,
+    "gemini": 17.994869606502895
+   },
+   "edit_distance@10000": {
+    "chatgpt": 182.46710438721,
+    "claude": 184.51295290241,
+    "gemini": 172.82748932239002
+   },
+   "knapsack_01@1000": {
+    "chatgpt": 12.511487624415448,
+    "claude": 12.218371179349324,
+    "gemini": 14.845295580460284
+   },
+   "lcs@10000": {
+    "chatgpt": 140.55800286234,
+    "claude": 141.55348226968,
+    "gemini": 137.43037760462
+   },
+   "lu_decomposition@1024": {
+    "chatgpt": 220.21875508666,
+    "claude": 218.97627343587,
+    "gemini": 222.20796694668002
+   },
+   "matrix_determinant@1024": {
+    "chatgpt": 165.67006737466,
+    "claude": 176.44270499471,
+    "gemini": 163.24986249005002
+   },
+   "naive_matrix_multiplication@1024": {
+    "chatgpt": 842.95962881121,
+    "claude": 669.66067771915,
+    "gemini": 1012.3815718440198
+   },
+   "optimal_bst@1000": {
+    "chatgpt": 186.28470673118,
+    "claude": 201.08786000286,
+    "gemini": 203.01854196923
+   },
+   "strassen_algorithm@128": {
+    "chatgpt": 17.087554488944797,
+    "claude": 16.907862147691038,
+    "gemini": 15.525610730701121
+   },
+   "strassen_algorithm@1024": {
+    "chatgpt": 5693.10812062231,
+    "claude": 5864.2684206574795,
+    "gemini": 5359.87119959254
+   }
+  },
+  "wins": {
+   "chatgpt": 3,
+   "claude": 3,
+   "gemini": 6
+  },
+  "score_case": {
+   "chatgpt": 1.0637044980774932,
+   "claude": 1.0884119269473729,
+   "gemini": 1.0633830486928844
+  },
+  "score_alg": {
+   "chatgpt": 1.0685476167228416,
+   "claude": 1.096242417673888,
+   "gemini": 1.074986824906884
+  },
+  "totals_Wh": {
+   "chatgpt": [
+    9.743,
+    [
+     9.705,
+     9.782
+    ]
+   ],
+   "claude": [
+    9.778,
+    [
+     9.73,
+     9.833
+    ]
+   ],
+   "gemini": [
+    9.6,
+    [
+     9.571,
+     9.628
+    ]
+   ]
+  },
+  "total_ratios": {
+   "chatgpt/claude": [
+    0.9965,
+    [
+     0.9897,
+     1.0028
+    ]
+   ],
+   "chatgpt/gemini": [
+    1.015,
+    [
+     1.01,
+     1.0201
+    ]
+   ],
+   "claude/gemini": [
+    1.0186,
+    [
+     1.0127,
+     1.0251
+    ]
+   ]
+  }
+ },
+ "without_gpu": {
+  "welch_unadj": 22,
+  "welch_holm": 17,
+  "mwu_unadj": 25,
+  "mwu_holm": 21,
+  "agree": 32,
+  "best_welch": {
+   "bubble_sort@10000": "chatgpt",
+   "dinic@1000": "gemini",
+   "naive_matrix_multiplication@1024": "claude",
+   "strassen_algorithm@128": "gemini",
+   "strassen_algorithm@1024": "gemini"
+  },
+  "best_mwu": {
+   "bubble_sort@10000": "chatgpt",
+   "dinic@1000": "gemini",
+   "lcs@10000": "gemini",
+   "naive_matrix_multiplication@1024": "claude",
+   "strassen_algorithm@128": "gemini",
+   "strassen_algorithm@1024": "gemini"
+  },
+  "worst_welch": {
+   "dinic@1000": "claude",
+   "knapsack_01@1000": "gemini",
+   "naive_matrix_multiplication@1024": "gemini",
+   "strassen_algorithm@128": "claude",
+   "strassen_algorithm@1024": "claude"
+  },
+  "worst_mwu": {
+   "dinic@1000": "claude",
+   "knapsack_01@1000": "gemini",
+   "naive_matrix_multiplication@1024": "gemini",
+   "strassen_algorithm@128": "claude",
+   "strassen_algorithm@1024": "claude"
+  },
+  "order": {
+   "bubble_sort@10000": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "bubble_sort@100000": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "dinic@1000": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "edit_distance@10000": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "knapsack_01@1000": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "lcs@10000": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "lu_decomposition@1024": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "matrix_determinant@1024": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "naive_matrix_multiplication@1024": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "optimal_bst@1000": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "strassen_algorithm@128": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "strassen_algorithm@1024": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ]
+  },
+  "means_mWh": {
+   "bubble_sort@10000": {
+    "chatgpt": 19.392757637204276,
+    "claude": 19.95407395265773,
+    "gemini": 19.95398436980187
+   },
+   "bubble_sort@100000": {
+    "chatgpt": 2047.41119008749,
+    "claude": 2044.75945610694,
+    "gemini": 2058.65748234682
+   },
+   "dinic@1000": {
+    "chatgpt": 17.12449468152591,
+    "claude": 24.173698512251818,
+    "gemini": 13.558393835100045
+   },
+   "edit_distance@10000": {
+    "chatgpt": 135.655011382045,
+    "claude": 140.27027861946036,
+    "gemini": 129.76745487444458
+   },
+   "knapsack_01@1000": {
+    "chatgpt": 9.392846240616034,
+    "claude": 9.248841025950478,
+    "gemini": 11.240209363058735
+   },
+   "lcs@10000": {
+    "chatgpt": 105.28250241980072,
+    "claude": 105.95773157094231,
+    "gemini": 103.17871131444845
+   },
+   "lu_decomposition@1024": {
+    "chatgpt": 200.16462793229158,
+    "claude": 200.49081420307138,
+    "gemini": 202.56381234249974
+   },
+   "matrix_determinant@1024": {
+    "chatgpt": 148.1958033953248,
+    "claude": 156.49896681759654,
+    "gemini": 146.6822103470974
+   },
+   "naive_matrix_multiplication@1024": {
+    "chatgpt": 763.54459305699,
+    "claude": 607.48037797489,
+    "gemini": 928.89817172395
+   },
+   "optimal_bst@1000": {
+    "chatgpt": 139.19664128302435,
+    "claude": 151.40476470087634,
+    "gemini": 152.82114070028612
+   },
+   "strassen_algorithm@128": {
+    "chatgpt": 14.28746891554363,
+    "claude": 15.07302734648454,
+    "gemini": 13.948720580311257
+   },
+   "strassen_algorithm@1024": {
+    "chatgpt": 5173.4761771392305,
+    "claude": 5383.46050823361,
+    "gemini": 4899.47441460866
+   }
+  },
+  "wins": {
+   "chatgpt": 3,
+   "claude": 3,
+   "gemini": 6
+  },
+  "score_case": {
+   "chatgpt": 1.0540901206313398,
+   "claude": 1.0899333717174584,
+   "gemini": 1.0654064942056503
+  },
+  "score_alg": {
+   "chatgpt": 1.0610172751871223,
+   "claude": 1.0978207425432371,
+   "gemini": 1.0770895473015802
+  },
+  "totals_Wh": {
+   "chatgpt": [
+    8.773,
+    [
+     8.748,
+     8.798
+    ]
+   ],
+   "claude": [
+    8.859,
+    [
+     8.822,
+     8.9
+    ]
+   ],
+   "gemini": [
+    8.681,
+    [
+     8.665,
+     8.696
+    ]
+   ]
+  },
+  "total_ratios": {
+   "chatgpt/claude": [
+    0.9903,
+    [
+     0.9849,
+     0.9953
+    ]
+   ],
+   "chatgpt/gemini": [
+    1.0106,
+    [
+     1.0072,
+     1.0141
+    ]
+   ],
+   "claude/gemini": [
+    1.0205,
+    [
+     1.0159,
+     1.0257
+    ]
+   ]
+  }
+ },
+ "changes": {
+  "welch": {
+   "gained": [
+    "bubble_sort@10000 chatgpt-claude",
+    "bubble_sort@10000 chatgpt-gemini",
+    "strassen_algorithm@128 chatgpt-claude",
+    "strassen_algorithm@128 chatgpt-gemini"
+   ],
+   "lost": [
+    "bubble_sort@100000 claude-gemini",
+    "lu_decomposition@1024 claude-gemini"
+   ]
+  },
+  "mwu": {
+   "gained": [
+    "bubble_sort@10000 chatgpt-claude",
+    "bubble_sort@10000 chatgpt-gemini",
+    "bubble_sort@100000 claude-gemini",
+    "optimal_bst@1000 chatgpt-gemini",
+    "strassen_algorithm@128 chatgpt-claude"
+   ],
+   "lost": []
+  }
+ },
+ "sign_reversals_among_significant": 0,
+ "ranking_changes": {
+  "bubble_sort@100000": [
+   [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ]
+  ],
+  "lu_decomposition@1024": [
+   [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ]
+  ],
+  "strassen_algorithm@128": [
+   [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ]
+  ]
+ },
+ "noGPU_vs_duration": {
+  "bubble_sort@10000": [
+   [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ]
+  ],
+  "bubble_sort@100000": [
+   [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ]
+  ],
+  "edit_distance@10000": [
+   [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ]
+  ],
+  "matrix_determinant@1024": [
+   [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ]
+  ]
+ },
+ "GPU_vs_duration": {
+  "bubble_sort@10000": [
+   [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ]
+  ],
+  "edit_distance@10000": [
+   [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ]
+  ],
+  "lu_decomposition@1024": [
+   [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ]
+  ],
+  "matrix_determinant@1024": [
+   [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ]
+  ],
+  "strassen_algorithm@128": [
+   [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ]
+  ]
+ }
+}
