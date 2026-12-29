@@ -30,6 +30,12 @@ submitted data without the determinant at n=1024 (11 cases, 33 tests) is kept as
 the per-case summary of the submitted data. `analysis/load_logs.py` loads either version
 (`load_runs(determinant="original" | "compatible")`).
 
+GPU sensitivity. All implementations are CPU-based, so the primary analysis is repeated on CPU + RAM energy only:
+
+    python analysis/gpu_sensitivity.py --repo . --out results/stats
+
+Outputs: `tests_qualified_energy_noGPU.csv` and `gpu_sensitivity.json`.
+
 The submitted pipeline (`analysis/mwu_analysis.py` and `analysis/aggregates.py`, Tables 8 and 9) takes the
 same choice as an optional third argument:
 
