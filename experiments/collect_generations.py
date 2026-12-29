@@ -3,7 +3,7 @@
 The generations are obtained by hand in the public web interfaces (as the original code was).
 This helper removes the bookkeeping: it puts the next prompt on the clipboard, reads the answer's
 code back from the clipboard, saves it to the right path unchanged, and logs the conversation in
-generated_code/generation_log.csv. The protocol is in experiments/GENERATION_PROTOCOL.md.
+generated_code/generation_log.csv.
 
     python experiments/collect_generations.py init                 # create the log (18 rows)
     python experiments/collect_generations.py init --force         # re-sync the log with the plan (keeps done rows)
